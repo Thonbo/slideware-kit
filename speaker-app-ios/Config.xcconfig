@@ -1,0 +1,9 @@
+// Settings a fork changes. Open the project in Xcode once, pick your Team under
+// Signing & Capabilities, and Xcode writes it into the project; or set it here.
+
+// Must be unique to you: a free Apple ID cannot sign an id another team has taken.
+SLIDEWARE_BUNDLE_ID = org.slideware.speaker.$(USER)
+
+// Your Apple ID's team id (Xcode → Settings → Accounts). Optional: leave empty and
+// choose the team in Xcode instead.
+DEVELOPMENT_TEAM =
