@@ -57,9 +57,8 @@ export function PairOverlay({ code, status, phone, onClose, onNewCode }: PairOve
     return loopPairSound(code, sound as PairSoundMode)
   }, [broadcasting, code, sound])
 
-  const line = !pairingConfigured
-    ? 'Pairing is off — add your Supabase project to .env (docs/phone-link.md)'
-    : phone ? 'Phone connected' : status === 'joined' ? 'Waiting for your phone…' : 'Connecting…'
+  // No backend configured: say nothing technical on stage (the console explains setup).
+  const line = phone ? 'Phone connected' : !pairingConfigured || status === 'joined' ? 'Waiting for your phone…' : 'Connecting…'
 
   return (
     <div
