@@ -12,3 +12,4 @@ decks/*/dist-*
 .env
 speaker-app/pairing.properties
 speaker-app-ios/**/xcuserdata
+release/
