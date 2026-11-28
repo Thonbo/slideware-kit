@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slideware deck</title>
+    <meta name="description" content="Slideware deck" />
+    <!-- All fonts now self-hosted as WOFF2 in /public/fonts/ -->
+  </head>
+  <body>
+    <!-- Y-axis motion blur filters — animated via GSAP attr tweens in deck-controller -->
+    <svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="mblur-out" x="0%" y="-200%" width="100%" height="500%">
+          <feGaussianBlur id="mblur-out-fe" in="SourceGraphic" stdDeviation="0 0"/>
+        </filter>
+        <filter id="mblur-in" x="0%" y="-200%" width="100%" height="500%">
+          <feGaussianBlur id="mblur-in-fe" in="SourceGraphic" stdDeviation="0 0"/>
+        </filter>
+      </defs>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

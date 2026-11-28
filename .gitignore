@@ -1,0 +1,14 @@
+node_modules
+dist
+site
+*.tsbuildinfo
+.DS_Store
+speaker-app/.gradle
+speaker-app/build
+speaker-app/app/build
+speaker-app/local.properties
+decks/*/dist-*
+.cache
+.env
+speaker-app/pairing.properties
+speaker-app-ios/**/xcuserdata

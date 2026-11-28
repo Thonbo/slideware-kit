@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  listen.html — the Speaker app's ear for sound pairing.
+
+  Runs in a hidden WebView: opens the microphone, feeds it to ggwave (the same
+  codec the deck plays with, packages/slideware/src/engine/pair-sound.ts) and
+  reports a decoded `SLW:<CODE>` to the app through window.Android.onCode().
+  Also usable on its own in desktop Chrome for testing (it then logs instead).
+
+  Mic processing is turned OFF (echo cancellation, noise suppression, auto gain):
+  all three are tuned for voice and smear the chirp's tones.
+-->
+<html><head><meta charset="utf-8"><title>listen</title></head>
+<body>
+<script src="ggwave.js"></script>
+<script>
+(function () {
+  var bridge = window.Android || { onCode: function (c) { console.log('CODE ' + c) }, onStatus: function (s) { console.log('STATUS ' + s) } }
+  var ALPHABET = /^SLW:([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6})$/
+  var ctx, stream, proc, gg, inst, done = false
+
+  function stop() {
+    done = true
+    try { proc && proc.disconnect() } catch (_) {}
+    try { stream && stream.getTracks().forEach(function (t) { t.stop() }) } catch (_) {}
+    try { ctx && ctx.close() } catch (_) {}
+  }
+  window.stopListening = stop
+
+  /**
+   * Native feed: the app records the mic itself (AudioRecord, 48 kHz, unprocessed
+   * source when available) and pushes float32 samples here as base64. Android's
+   * WebView mic stream is band-limited to ~8 kHz, which kills the near-ultrasound
+   * ("Silent") chirp; native capture keeps the full band.
+   */
+  window.startNative = function (rate) {
+    done = false
+    ggwave_factory().then(function (m) {
+      gg = m
+      var params = gg.getDefaultParameters()
+      params.sampleRateInp = rate
+      params.sampleRateOut = rate
+      inst = gg.init(params)
+      bridge.onStatus('listening')
+    }).catch(function (err) { bridge.onStatus('error: ' + err) })
+  }
+  window.feed = function (b64) {
+    if (done || !gg) return
+    var bin = atob(b64), bytes = new Uint8Array(bin.length)
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+    var res = gg.decode(inst, new Int8Array(bytes.buffer))
+    if (res && res.length > 0) {
+      var text = new TextDecoder().decode(res)
+      var m = text.match(ALPHABET)
+      if (m) { done = true; bridge.onCode(m[1]) }
+    }
+  }
+
+  window.startListening = function () {
+    done = false
+    bridge.onStatus('starting')
+    ggwave_factory().then(function (g) {
+      gg = g
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+    }).then(function (s) {
+      stream = s
+      ctx = new AudioContext()
+      var params = gg.getDefaultParameters()
+      params.sampleRateInp = ctx.sampleRate
+      params.sampleRateOut = ctx.sampleRate
+      inst = gg.init(params)
+      var src = ctx.createMediaStreamSource(stream)
+      proc = ctx.createScriptProcessor(1024, 1, 1)
+      proc.onaudioprocess = function (e) {
+        if (done) return
+        var data = e.inputBuffer.getChannelData(0)
+        var res = gg.decode(inst, new Int8Array(new Float32Array(data).buffer))
+        if (res && res.length > 0) {
+          var text = new TextDecoder().decode(res)
+          var m = text.match(ALPHABET)
+          if (m) { stop(); bridge.onCode(m[1]) }
+        }
+      }
+      src.connect(proc)
+      proc.connect(ctx.destination) // ScriptProcessor only runs while connected; output is silence
+      bridge.onStatus('listening')
+    }).catch(function (err) {
+      bridge.onStatus('error: ' + (err && err.name || err))
+    })
+  }
+})()
+</script>
+</body></html>

@@ -1,0 +1,248 @@
+/*
+ * tokens.css
+ *
+ * Two-layer CSS custom property mapping.
+ *
+ * Layer 1 — Foundation: raw scale values. Never referenced directly in components.
+ * Layer 2 — Semantic:   meaning-based aliases. These are what components use.
+ *
+ * Switching theme = swapping the class on <html>.
+ * Only the semantic layer needs to be overridden in theme classes.
+ * Foundation layer is shared across all themes.
+ */
+
+/* ─── Layer 1: Foundation ─────────────────────────────────────────────────── */
+
+:root {
+  /* Color — gray scale */
+  --color-gray-50:  #f9f9f9;
+  --color-gray-100: #ebebeb;
+  --color-gray-200: #d3d3d3;
+  --color-gray-400: #9b9b9b;
+  --color-gray-600: #5e5e5e;
+  --color-gray-800: #2a2a2a;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
+
+  /* Color — accent (violet) */
+  --color-accent-400: #a78bfa;
+  --color-accent-600: #7c3aed;
+  --color-accent-700: #6329c4;
+  --color-accent-800: #3f1587;
+
+  /* Color — neutral (warm grays for slide chrome) */
+  --color-neutral-100: #f8f8f6;
+  --color-neutral-200: #eeeded;
+  --color-neutral-300: #cdcdcc;
+
+  /* Color — ghost & decorative */
+  --color-ghost: rgba(0, 0, 0, 0.09);
+  --color-icon-ghost: var(--color-neutral-200);
+
+  /* Space */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* Typography */
+  --font-display: 'BentonModDispExCond', 'Barlow Condensed', Georgia, serif; /* Benton is licensed — drop the woff2 into public/fonts and fonts.css if you hold a licence */
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-ghost: 'BentonModDisp', 'Barlow Condensed', Georgia, serif;
+  --font-ghost-style: italic;
+  --font-ghost-weight: 900;
+
+  /* ── Type scale ──────────────────────────────────────────────────────────
+   * 4 canonical sizes for big-room legibility.
+   * Nothing below 28px — back-row minimum.
+   */
+  --text-label:       28px;
+  --text-label-sm:    20px;
+  --text-body:        40px;
+  --text-subheading:  88px;
+  --text-heading:    140px;
+
+  /* Aliases — slide files reference these; they map to the 4 steps above */
+  --text-sm:   var(--text-label);
+  --text-base: var(--text-body);
+  --text-lg:   var(--text-body);
+  --text-xl:   var(--text-subheading);
+  --text-2xl:  var(--text-subheading);
+  --text-3xl:  var(--text-subheading);
+  --text-4xl:  var(--text-heading);
+  --text-5xl:  var(--text-heading);
+
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  --leading-display: 0.9;
+  --leading-tight:   1.05;
+  --leading-normal:  1.45;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide:   0.04em;
+
+  /* Motion */
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-deck:   650ms;
+  --duration-slow:   900ms;
+
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inOut: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Blur */
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+
+  /* Elevation */
+  --shadow-card:   0 4px 32px rgba(0, 0, 0, 0.4);
+  --shadow-active: 0 24px 80px rgba(0, 0, 0, 0.6);
+
+  /* Stage field behind the cards — and the cover's ground. The cover is not a
+     card: it sits directly on the stage, so the stage must CONTRAST with the
+     card surface (dark stage behind light cards, or the reverse). Every theme
+     sets --stage-background and the --cover-* text colours as a pair. */
+  --cover-text-primary:   #f0ece8;
+  --cover-text-secondary: #b0a898;
+  --cover-ghost:          rgba(255, 255, 255, 0.12);
+  /* Stage field behind the cards. Themeable so each deck can set its own. */
+  --stage-background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.7) 100%),
+    var(--color-accent-600);
+}
+
+/* ─── Layer 2: Semantic — Default theme ───────────────────────────────────── */
+
+:root,
+html.theme-default {
+  --color-surface:        #ffffff;
+  --color-surface-raised: var(--color-neutral-200);
+  --color-surface-muted:  var(--color-neutral-300);
+
+  --color-text-primary:   #111111;
+  --color-text-secondary: #444444;
+  --color-text-muted:     #888888;
+
+  --color-border:         #e0e0e0;
+  --color-border-subtle:  #f0f0f0;
+
+  --color-emphasis:       var(--color-accent-600);
+  --color-emphasis-strong: var(--color-accent-700);
+  --color-bg-accent-tint: rgba(124, 58, 237, 0.25);
+
+  --card-background:      #ffffff;
+  --card-border:          #e0e0e0;
+  --card-shadow:          var(--shadow-active);
+  --card-radius:          var(--radius-xl);
+
+}
+
+/* ─── Layer 2: Semantic — Dark Orange theme ───────────────────────────────── */
+
+html.theme-dark-orange {
+  --font-display: 'Barlow Condensed', Impact, sans-serif;
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-ghost: 'Barlow Condensed', Impact, sans-serif;
+  --font-ghost-style: normal;
+  --font-ghost-weight: 900;
+
+  --color-ghost:        rgba(255, 255, 255, 0.06);
+  --color-neutral-100:  #141414;
+  --color-neutral-200:  rgba(255, 140, 50, 0.12);
+  --color-neutral-300:  rgba(255, 140, 50, 0.08);
+  --color-icon-ghost:   #2a2420;
+
+  --color-surface:        #1a1a1a;
+  --color-surface-raised: #242424;
+  --color-surface-muted:  #2e2e2e;
+
+  --color-text-primary:   #f0ece8;
+  --color-text-secondary: #b0a898;
+  --color-text-muted:     #6b6560;
+
+  --color-border:         #333;
+  --color-border-subtle:  #252525;
+
+  --color-accent-400: #ffb366;
+  --color-accent-600: #f07020;
+  --color-accent-700: #c2560f;
+  --color-accent-800: #8f3c06;
+
+  --color-emphasis:       #f07020;
+  --color-emphasis-strong: #ff8c32;
+  --color-bg-accent-tint: rgba(240, 112, 32, 0.20);
+
+  --card-background:      #141414;
+  --card-border:          #333;
+  --card-shadow:          0 24px 80px rgba(240, 112, 32, 0.08);
+  --card-radius:          var(--radius-xl);
+
+}
+
+/* ─── Layer 2: Semantic — Modernist theme (deck) ───────────────────
+ * Colours lifted from the deck's own design system
+ * (_ds/modernist-…/styles.css): off-white ground, near-black ink, the one
+ * signal red. Zero-radius geometry is part of that system, so the card radius
+ * goes flat too. Only the semantic layer is overridden — the shell's chrome,
+ * transitions and layout are untouched.
+ */
+html.theme-modernist {
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-ghost:       rgba(32, 30, 29, 0.09);
+  --color-icon-ghost:  #eae7e7;
+
+  --color-surface:        #f4f5f6;   /* Dark 5%  */
+  --color-surface-raised: #dfe1e3;   /* Dark 15% */
+  --color-surface-muted:  #d5d8d9;   /* Dark 20% */
+
+  --color-text-primary:   #2c3a42;   /* Dark 100% */
+  --color-text-secondary: #566168;   /* Dark 80%  */
+  --color-text-muted:     #80898e;   /* Dark 60%  */
+
+  --color-border:         #d5d8d9;
+  --color-border-subtle:  #dfe1e3;
+
+  --color-accent-400: #ffb100;   /* Warm Orange gradient, light end */
+  --color-accent-600: #ff6600;   /* Primary Orange */
+  --color-accent-700: #c25000;   /* derived dark step — the guide has none */
+
+  --color-emphasis:        #ff6600;
+  --color-emphasis-strong: #c25000;
+  --color-bg-accent-tint:  rgba(255, 102, 0, 0.20);
+
+  --card-background: #f4f5f6;
+  --card-border:     #d5d8d9;
+  --card-shadow:     0 24px 80px rgba(45, 43, 43, 0.22);
+  --card-radius:     24px; /* the card is deck furniture, not deck content */
+
+  /* Dark ramp (design guide p.9): Dark 85% at the centre falling to
+     Dark 100% at the corners. A charcoal that belongs to the brand rather than
+     an invented grey, and the ground the guide names for backgrounds. */
+  --stage-background:
+    radial-gradient(ellipse at center,
+      #566168 0%,
+      #3b484f 38%,
+      #263137 70%,
+      #151d21 90%,
+      #0d1315 100%);
+}

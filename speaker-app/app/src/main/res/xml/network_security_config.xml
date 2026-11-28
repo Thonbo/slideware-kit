@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- LAN-only relay: allow cleartext. Nothing in this app talks to the internet. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,137 @@
+/*
+ * tailwind.css
+ *
+ * Tailwind v4 entry point. The @theme block maps every token from tokens.css
+ * into Tailwind's utility layer — no duplication of raw values.
+ *
+ * Naming follows Tailwind v4 conventions:
+ *   --color-*       → bg-*, text-*, border-*, ring-*, etc.
+ *   --spacing-*     → p-*, m-*, gap-*, w-*, h-*, etc.
+ *   --radius-*      → rounded-*
+ *   --font-family-* → font-*
+ *   --font-size-*   → text-*  (custom scale — overrides default)
+ *
+ * Usage examples:
+ *   bg-surface            → background: var(--color-surface)
+ *   text-accent-600       → color: var(--color-accent-600)
+ *   text-text-secondary   → color: var(--color-text-secondary)
+ *   p-space-16            → padding: 64px
+ *   gap-space-8           → gap: 32px
+ *   rounded-radius-xl     → border-radius: 32px
+ *   font-mono             → font-family: JetBrains Mono
+ *   text-label            → font-size: 28px  (annotations, credits)
+ *   text-body             → font-size: 40px  (bullets, prose)
+ *   text-subheading       → font-size: 88px  (sub-headlines)
+ *   text-heading          → font-size: 140px (main titles)
+ */
+
+@import "tailwindcss";
+/* The package lives outside the deck folder, so Tailwind must be told to scan it. */
+@source "..";
+
+@theme {
+  /* ─── Primitive colors ──────────────────────────────────────────────────── */
+
+  --color-gray-50:  #f9f9f9;
+  --color-gray-100: #ebebeb;
+  --color-gray-200: #d3d3d3;
+  --color-gray-400: #9b9b9b;
+  --color-gray-600: #5e5e5e;
+  --color-gray-800: #2a2a2a;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
+
+  --color-accent-400: #a78bfa;
+  --color-accent-600: #7c3aed;
+  --color-accent-700: #6329c4;
+
+  /* Neutral (warm grays for slide chrome) */
+  --color-neutral-100: #f8f8f6;
+  --color-neutral-200: #eeeded;
+  --color-neutral-300: #cdcdcc;
+
+  --color-ghost: rgba(0, 0, 0, 0.07);
+
+  /* ─── Semantic colors (default theme) ──────────────────────────────────── */
+
+  --color-surface:        #ffffff;
+  --color-surface-raised: #eeeded;
+  --color-surface-muted:  #cdcdcc;
+
+  --color-text-primary:   #111111;
+  --color-text-secondary: #444444;
+  --color-text-muted:     #888888;
+
+  --color-border:        #e0e0e0;
+  --color-border-subtle: #f0f0f0;
+
+  --color-emphasis:        #7c3aed;
+  --color-emphasis-strong: #6329c4;
+
+  /* ─── Spacing ────────────────────────────────────────────────────────────
+   * Named space-* to avoid collision with Tailwind's built-in numeric scale.
+   * Use: p-space-16, gap-space-8, mt-space-3, etc.
+   * ────────────────────────────────────────────────────────────────────── */
+
+  --spacing-space-1:  4px;
+  --spacing-space-2:  8px;
+  --spacing-space-3:  12px;
+  --spacing-space-4:  16px;
+  --spacing-space-6:  24px;
+  --spacing-space-8:  32px;
+  --spacing-space-12: 48px;
+  --spacing-space-16: 64px;
+  --spacing-space-24: 96px;
+
+  /* ─── Border radius ─────────────────────────────────────────────────────
+   * Named radius-* to co-exist with Tailwind's default rounded-* scale.
+   * Use: rounded-radius-sm, rounded-radius-xl, etc.
+   * ────────────────────────────────────────────────────────────────────── */
+
+  --radius-radius-sm: 6px;
+  --radius-radius-md: 12px;
+  --radius-radius-lg: 20px;
+  --radius-radius-xl: 32px;
+
+  /* ─── Typography ────────────────────────────────────────────────────────
+   * Font families match the CSS custom properties in tokens.css.
+   * Font sizes use a custom scale — these replace Tailwind's default text-*
+   * values. Use: text-sm, text-base, text-3xl, text-5xl, etc.
+   * ────────────────────────────────────────────────────────────────────── */
+
+  --font-family-display: 'BentonModDispExCond', Georgia, serif;
+  --font-family-sans:    'Montserrat', system-ui, sans-serif;
+  --font-family-mono:    'JetBrains Mono', monospace;
+
+  /* 4 canonical sizes — big-room legibility, nothing below 28px */
+  --font-size-label:      28px;   /* annotations, credits, small tags     */
+  --font-size-body:       40px;   /* bullets, prose, supporting content   */
+  --font-size-subheading: 88px;   /* sub-headlines, section markers       */
+  --font-size-heading:   140px;   /* main titles, hero text               */
+
+  /* Aliases so old utility classes (text-sm, text-3xl, etc.) still work */
+  --font-size-sm:   28px;
+  --font-size-base: 40px;
+  --font-size-lg:   40px;
+  --font-size-xl:   88px;
+  --font-size-2xl:  88px;
+  --font-size-3xl:  88px;
+  --font-size-4xl: 140px;
+  --font-size-5xl: 140px;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-display: 0.9;
+  --line-height-tight:   1.05;
+  --line-height-normal:  1.45;
+
+  /* ─── Shadows ───────────────────────────────────────────────────────────
+   * Use: shadow-card, shadow-active
+   * ────────────────────────────────────────────────────────────────────── */
+
+  --shadow-card:   0 4px 32px rgb(0 0 0 / 0.4);
+  --shadow-active: 0 24px 80px rgb(0 0 0 / 0.6);
+}

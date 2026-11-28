@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-routed entry points: /notes (presenter window) and /export (capture view)
+[[redirects]]
+  from = "/notes"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/export"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

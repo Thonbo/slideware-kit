@@ -1,0 +1,4717 @@
+{
+  "name": "Comp 2",
+  "id": 66,
+  "width": 1920,
+  "height": 1080,
+  "frameRate": 30,
+  "duration": 11.6,
+  "totalFrames": 348,
+  "bgColor": [
+    0,
+    0,
+    0
+  ],
+  "layers": [
+    {
+      "index": 1,
+      "name": "Shape Layer 1 Comp 2",
+      "type": "AVLayer",
+      "enabled": true,
+      "solo": false,
+      "locked": false,
+      "shy": false,
+      "threeD": true,
+      "blendMode": 5212,
+      "inPoint": 0,
+      "outPoint": 1.6,
+      "startTime": 0,
+      "properties": [
+        {
+          "name": "Marker",
+          "matchName": "ADBE Marker",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": {
+            "chapter": "",
+            "comment": "",
+            "cuePointName": "",
+            "duration": 0,
+            "eventCuePoint": true,
+            "frameTarget": "",
+            "label": 0,
+            "protectedRegion": false,
+            "url": ""
+          }
+        },
+        {
+          "name": "Time Remap",
+          "matchName": "ADBE Time Remapping",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": 0
+        },
+        {
+          "name": "Motion Trackers",
+          "matchName": "ADBE MTrackers",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Masks",
+          "matchName": "ADBE Mask Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Effects",
+          "matchName": "ADBE Effect Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            {
+              "name": "Hue/Saturation",
+              "matchName": "ADBE HUE SATURATION",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Channel Control",
+                  "matchName": "ADBE HUE SATURATION-0002",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "error at 2",
+                  "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+                },
+                {
+                  "name": "Master Hue",
+                  "matchName": "ADBE HUE SATURATION-0004",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Master Saturation",
+                  "matchName": "ADBE HUE SATURATION-0005",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Master Lightness",
+                  "matchName": "ADBE HUE SATURATION-0006",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": -58
+                },
+                {
+                  "name": "Colorize",
+                  "matchName": "ADBE HUE SATURATION-0007",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Colorize Hue",
+                  "matchName": "ADBE HUE SATURATION-0008",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Colorize Saturation",
+                  "matchName": "ADBE HUE SATURATION-0009",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 25
+                },
+                {
+                  "name": "Colorize Lightness",
+                  "matchName": "ADBE HUE SATURATION-0010",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Compositing Options",
+                  "matchName": "ADBE Effect Built In Params",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Masks",
+                      "matchName": "ADBE Effect Mask Parade",
+                      "propertyType": "6214",
+                      "type": "group",
+                      "children": [
+                        
+                      ]
+                    },
+                    {
+                      "name": "Effect Opacity",
+                      "matchName": "ADBE Effect Mask Opacity",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "GPU Rendering",
+                      "matchName": "ADBE Force CPU GPU",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transform",
+          "matchName": "ADBE Transform Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            {
+              "name": "Position",
+              "matchName": "ADBE Position",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "value": [
+                960,
+                1654.10349999858,
+                120
+              ],
+              "keyframes": [
+                {
+                  "time": 0.23333333333333,
+                  "frame": 7,
+                  "value": [
+                    960,
+                    1654.10349999858,
+                    120
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 0,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 2439.13846154025,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    -272.517242431641,
+                    0
+                  ]
+                },
+                {
+                  "time": 0.66666666666667,
+                  "frame": 20,
+                  "value": [
+                    960,
+                    597.143499997804,
+                    120
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 2439.13846154025,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 412.511284684096,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    -20.4017772674561,
+                    0
+                  ]
+                },
+                {
+                  "time": 1,
+                  "frame": 30,
+                  "value": [
+                    960,
+                    536.164124997804,
+                    0
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 412.511284684096,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 0,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    -3.02883672714233,
+                    2.73552584648132
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "X Position",
+              "matchName": "ADBE Position_0",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 960
+            },
+            {
+              "name": "error at 4",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "error at 5",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                100,
+                100,
+                100
+              ]
+            },
+            {
+              "name": "Orientation",
+              "matchName": "ADBE Orientation",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "error at 8",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "Y Rotation",
+              "matchName": "ADBE Rotate Y",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Z Rotation",
+              "matchName": "ADBE Rotate Z",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Envir Appear in Reflect",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Layer Styles",
+          "matchName": "ADBE Layer Styles",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Blending Options",
+              "matchName": "ADBE Blend Options Group",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Global Light Angle",
+                  "matchName": "ADBE Global Angle2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Global Light Altitude",
+                  "matchName": "ADBE Global Altitude2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Advanced Blending",
+                  "matchName": "ADBE Adv Blend Group",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Fill Opacity",
+                      "matchName": "ADBE Layer Fill Opacity2",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "Red",
+                      "matchName": "ADBE R Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Green",
+                      "matchName": "ADBE G Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blue",
+                      "matchName": "ADBE B Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blend Interior Styles as Group",
+                      "matchName": "ADBE Blend Interior",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 0
+                    },
+                    {
+                      "name": "Use Blend Ranges from Source",
+                      "matchName": "ADBE Blend Ranges",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Drop Shadow",
+              "matchName": "dropShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "dropShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "dropShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "dropShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "dropShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "dropShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "dropShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "dropShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "dropShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "dropShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Layer Knocks Out Drop Shadow",
+                  "matchName": "dropShadow/layerConceals",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Inner Shadow",
+              "matchName": "innerShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "innerShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "innerShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "innerShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Outer Glow",
+              "matchName": "outerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "outerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "outerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "outerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "outerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "outerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "outerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “outerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "outerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "outerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "outerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "outerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "outerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "outerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Inner Glow",
+              "matchName": "innerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "innerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "innerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “innerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "innerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "innerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Source",
+                  "matchName": "innerGlow/innerGlowSource",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "innerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "innerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Bevel and Emboss",
+              "matchName": "bevelEmboss/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Style",
+                  "matchName": "bevelEmboss/bevelStyle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 2
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "bevelEmboss/bevelTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Depth",
+                  "matchName": "bevelEmboss/strengthRatio",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Direction",
+                  "matchName": "bevelEmboss/bevelDirection",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Size",
+                  "matchName": "bevelEmboss/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Soften",
+                  "matchName": "bevelEmboss/softness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "bevelEmboss/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "bevelEmboss/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Altitude",
+                  "matchName": "bevelEmboss/localLightingAltitude",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Highlight Mode",
+                  "matchName": "bevelEmboss/highlightMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Highlight Color",
+                  "matchName": "bevelEmboss/highlightColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Highlight Opacity",
+                  "matchName": "bevelEmboss/highlightOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Shadow Mode",
+                  "matchName": "bevelEmboss/shadowMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Shadow Color",
+                  "matchName": "bevelEmboss/shadowColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Shadow Opacity",
+                  "matchName": "bevelEmboss/shadowOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                }
+              ]
+            },
+            {
+              "name": "Satin",
+              "matchName": "chromeFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "chromeFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "chromeFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "chromeFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "chromeFX/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 19
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "chromeFX/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Size",
+                  "matchName": "chromeFX/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 14
+                },
+                {
+                  "name": "Invert",
+                  "matchName": "chromeFX/invert",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Color Overlay",
+              "matchName": "solidFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "solidFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "solidFill/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "solidFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                }
+              ]
+            },
+            {
+              "name": "Gradient Overlay",
+              "matchName": "gradientFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "gradientFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "gradientFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "gradientFill/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “gradientFill/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "gradientFill/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "gradientFill/angle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 90
+                },
+                {
+                  "name": "Style",
+                  "matchName": "gradientFill/type",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Reverse",
+                  "matchName": "gradientFill/reverse",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Align with Layer",
+                  "matchName": "gradientFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "gradientFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "gradientFill/offset",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pattern Overlay",
+              "matchName": "patternFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "patternFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "patternFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Link with Layer",
+                  "matchName": "patternFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "patternFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "patternFill/phase",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Stroke",
+              "matchName": "frameFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "frameFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "frameFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Size",
+                  "matchName": "frameFX/size",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 3
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "frameFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Position",
+                  "matchName": "frameFX/style",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Plane Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Curvature",
+              "matchName": "ADBE Plane Curvature",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Segments",
+              "matchName": "ADBE Plane Subdivision",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Extrsn Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Bevel Style",
+              "matchName": "ADBE Bevel Styles",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Direction",
+              "matchName": "ADBE Bevel Direction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Depth",
+              "matchName": "ADBE Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 2
+            },
+            {
+              "name": "Hole Bevel Depth",
+              "matchName": "ADBE Hole Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Extrusion Depth",
+              "matchName": "ADBE Extrsn Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "Material Options",
+          "matchName": "ADBE Material Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Casts Shadows",
+              "matchName": "ADBE Casts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Light Transmission",
+              "matchName": "ADBE Light Transmission",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Accepts Shadows",
+              "matchName": "ADBE Accepts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Accepts Lights",
+              "matchName": "ADBE Accepts Lights",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Shadow Color",
+              "matchName": "ADBE Shadow Color",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Appears in Reflections",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Ambient",
+              "matchName": "ADBE Ambient Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Diffuse",
+              "matchName": "ADBE Diffuse Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Intensity",
+              "matchName": "ADBE Specular Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Shininess",
+              "matchName": "ADBE Shininess Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 5
+            },
+            {
+              "name": "Metal",
+              "matchName": "ADBE Metal Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Intensity",
+              "matchName": "ADBE Reflection Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Reflection Sharpness",
+              "matchName": "ADBE Glossiness Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Rolloff",
+              "matchName": "ADBE Fresnel Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency",
+              "matchName": "ADBE Transparency Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency Rolloff",
+              "matchName": "ADBE Transp Rolloff",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Index of Refraction",
+              "matchName": "ADBE Index of Refraction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Audio",
+          "matchName": "ADBE Audio Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Audio Levels",
+              "matchName": "ADBE Audio Levels",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Data",
+          "matchName": "ADBE Data Group",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Essential Properties",
+          "matchName": "ADBE Layer Overrides",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Sets",
+          "matchName": "ADBE Layer Sets",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Replace Source",
+          "matchName": "ADBE Source Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Item Cache Entry",
+              "matchName": "ADBE Layer Source Alternate",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “ADBE Layer Source Alternate”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        
+      ],
+      "sourceComp": "Shape Layer 1 Comp 2",
+      "sourceCompId": 31
+    },
+    {
+      "index": 2,
+      "name": "Shape Layer 1 Comp 1",
+      "type": "AVLayer",
+      "enabled": true,
+      "solo": false,
+      "locked": false,
+      "shy": false,
+      "threeD": true,
+      "blendMode": 5212,
+      "inPoint": 0,
+      "outPoint": 1.6,
+      "startTime": 0,
+      "properties": [
+        {
+          "name": "Marker",
+          "matchName": "ADBE Marker",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": {
+            "chapter": "",
+            "comment": "",
+            "cuePointName": "",
+            "duration": 0,
+            "eventCuePoint": true,
+            "frameTarget": "",
+            "label": 0,
+            "protectedRegion": false,
+            "url": ""
+          }
+        },
+        {
+          "name": "Time Remap",
+          "matchName": "ADBE Time Remapping",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": 0
+        },
+        {
+          "name": "Motion Trackers",
+          "matchName": "ADBE MTrackers",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Masks",
+          "matchName": "ADBE Mask Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Effects",
+          "matchName": "ADBE Effect Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            {
+              "name": "Fast Box Blur",
+              "matchName": "ADBE Box Blur2",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blur Radius",
+                  "matchName": "ADBE Box Blur2-0001",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Iterations",
+                  "matchName": "ADBE Box Blur2-0002",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 3
+                },
+                {
+                  "name": "Blur Dimensions",
+                  "matchName": "ADBE Box Blur2-0003",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Repeat Edge Pixels",
+                  "matchName": "ADBE Box Blur2-0004",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": true,
+                  "value": 0
+                },
+                {
+                  "name": "Compositing Options",
+                  "matchName": "ADBE Effect Built In Params",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Masks",
+                      "matchName": "ADBE Effect Mask Parade",
+                      "propertyType": "6214",
+                      "type": "group",
+                      "children": [
+                        
+                      ]
+                    },
+                    {
+                      "name": "Effect Opacity",
+                      "matchName": "ADBE Effect Mask Opacity",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "GPU Rendering",
+                      "matchName": "ADBE Force CPU GPU",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Hue/Saturation",
+              "matchName": "ADBE HUE SATURATION",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Channel Control",
+                  "matchName": "ADBE HUE SATURATION-0002",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "error at 2",
+                  "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+                },
+                {
+                  "name": "Master Hue",
+                  "matchName": "ADBE HUE SATURATION-0004",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Master Saturation",
+                  "matchName": "ADBE HUE SATURATION-0005",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Master Lightness",
+                  "matchName": "ADBE HUE SATURATION-0006",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": -57
+                },
+                {
+                  "name": "Colorize",
+                  "matchName": "ADBE HUE SATURATION-0007",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Colorize Hue",
+                  "matchName": "ADBE HUE SATURATION-0008",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Colorize Saturation",
+                  "matchName": "ADBE HUE SATURATION-0009",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 25
+                },
+                {
+                  "name": "Colorize Lightness",
+                  "matchName": "ADBE HUE SATURATION-0010",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Compositing Options",
+                  "matchName": "ADBE Effect Built In Params",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Masks",
+                      "matchName": "ADBE Effect Mask Parade",
+                      "propertyType": "6214",
+                      "type": "group",
+                      "children": [
+                        
+                      ]
+                    },
+                    {
+                      "name": "Effect Opacity",
+                      "matchName": "ADBE Effect Mask Opacity",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "GPU Rendering",
+                      "matchName": "ADBE Force CPU GPU",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transform",
+          "matchName": "ADBE Transform Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            {
+              "name": "Position",
+              "matchName": "ADBE Position",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "value": [
+                960,
+                540,
+                0
+              ],
+              "keyframes": [
+                {
+                  "time": 0,
+                  "frame": 0,
+                  "value": [
+                    960,
+                    540,
+                    0
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 0,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 439.362939371873,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "time": 0.57893880208333,
+                  "frame": 17,
+                  "value": [
+                    960,
+                    586.916666666667,
+                    250
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 439.362939371873,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 2572.27058368766,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "time": 1,
+                  "frame": 30,
+                  "value": [
+                    960,
+                    1670,
+                    250
+                  ],
+                  "inInterp": "linear",
+                  "outInterp": "linear",
+                  "roving": false,
+                  "selected": false,
+                  "inEase": [
+                    {
+                      "speed": 2572.27058368766,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "outEase": [
+                    {
+                      "speed": 0,
+                      "influence": 16.666666667
+                    }
+                  ],
+                  "inSpatialTangent": [
+                    0,
+                    -440.857513427734,
+                    0
+                  ],
+                  "outSpatialTangent": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "X Position",
+              "matchName": "ADBE Position_0",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 960
+            },
+            {
+              "name": "error at 4",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "error at 5",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                100,
+                100,
+                100
+              ]
+            },
+            {
+              "name": "Orientation",
+              "matchName": "ADBE Orientation",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "error at 8",
+              "error": "Error: After Effects error: This property does not have a spatial PropertyValueType (ThreeD_SPATIAL or TwoD_SPATIAL)."
+            },
+            {
+              "name": "Y Rotation",
+              "matchName": "ADBE Rotate Y",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Z Rotation",
+              "matchName": "ADBE Rotate Z",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Envir Appear in Reflect",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Layer Styles",
+          "matchName": "ADBE Layer Styles",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Blending Options",
+              "matchName": "ADBE Blend Options Group",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Global Light Angle",
+                  "matchName": "ADBE Global Angle2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Global Light Altitude",
+                  "matchName": "ADBE Global Altitude2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Advanced Blending",
+                  "matchName": "ADBE Adv Blend Group",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Fill Opacity",
+                      "matchName": "ADBE Layer Fill Opacity2",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "Red",
+                      "matchName": "ADBE R Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Green",
+                      "matchName": "ADBE G Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blue",
+                      "matchName": "ADBE B Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blend Interior Styles as Group",
+                      "matchName": "ADBE Blend Interior",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 0
+                    },
+                    {
+                      "name": "Use Blend Ranges from Source",
+                      "matchName": "ADBE Blend Ranges",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Drop Shadow",
+              "matchName": "dropShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "dropShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "dropShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "dropShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "dropShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "dropShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "dropShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "dropShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "dropShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "dropShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Layer Knocks Out Drop Shadow",
+                  "matchName": "dropShadow/layerConceals",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Inner Shadow",
+              "matchName": "innerShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "innerShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "innerShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "innerShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Outer Glow",
+              "matchName": "outerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "outerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "outerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "outerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "outerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "outerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "outerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “outerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "outerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "outerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "outerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "outerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "outerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "outerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Inner Glow",
+              "matchName": "innerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "innerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "innerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “innerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "innerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "innerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Source",
+                  "matchName": "innerGlow/innerGlowSource",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "innerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "innerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Bevel and Emboss",
+              "matchName": "bevelEmboss/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Style",
+                  "matchName": "bevelEmboss/bevelStyle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 2
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "bevelEmboss/bevelTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Depth",
+                  "matchName": "bevelEmboss/strengthRatio",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Direction",
+                  "matchName": "bevelEmboss/bevelDirection",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Size",
+                  "matchName": "bevelEmboss/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Soften",
+                  "matchName": "bevelEmboss/softness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "bevelEmboss/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "bevelEmboss/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Altitude",
+                  "matchName": "bevelEmboss/localLightingAltitude",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Highlight Mode",
+                  "matchName": "bevelEmboss/highlightMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Highlight Color",
+                  "matchName": "bevelEmboss/highlightColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Highlight Opacity",
+                  "matchName": "bevelEmboss/highlightOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Shadow Mode",
+                  "matchName": "bevelEmboss/shadowMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Shadow Color",
+                  "matchName": "bevelEmboss/shadowColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Shadow Opacity",
+                  "matchName": "bevelEmboss/shadowOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                }
+              ]
+            },
+            {
+              "name": "Satin",
+              "matchName": "chromeFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "chromeFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "chromeFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "chromeFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "chromeFX/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 19
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "chromeFX/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Size",
+                  "matchName": "chromeFX/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 14
+                },
+                {
+                  "name": "Invert",
+                  "matchName": "chromeFX/invert",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Color Overlay",
+              "matchName": "solidFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "solidFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "solidFill/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "solidFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                }
+              ]
+            },
+            {
+              "name": "Gradient Overlay",
+              "matchName": "gradientFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "gradientFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "gradientFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "gradientFill/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “gradientFill/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "gradientFill/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "gradientFill/angle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 90
+                },
+                {
+                  "name": "Style",
+                  "matchName": "gradientFill/type",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Reverse",
+                  "matchName": "gradientFill/reverse",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Align with Layer",
+                  "matchName": "gradientFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "gradientFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "gradientFill/offset",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pattern Overlay",
+              "matchName": "patternFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "patternFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "patternFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Link with Layer",
+                  "matchName": "patternFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "patternFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "patternFill/phase",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Stroke",
+              "matchName": "frameFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "frameFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "frameFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Size",
+                  "matchName": "frameFX/size",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 3
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "frameFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Position",
+                  "matchName": "frameFX/style",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Plane Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Curvature",
+              "matchName": "ADBE Plane Curvature",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Segments",
+              "matchName": "ADBE Plane Subdivision",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Extrsn Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Bevel Style",
+              "matchName": "ADBE Bevel Styles",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Direction",
+              "matchName": "ADBE Bevel Direction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Depth",
+              "matchName": "ADBE Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 2
+            },
+            {
+              "name": "Hole Bevel Depth",
+              "matchName": "ADBE Hole Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Extrusion Depth",
+              "matchName": "ADBE Extrsn Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "Material Options",
+          "matchName": "ADBE Material Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Casts Shadows",
+              "matchName": "ADBE Casts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Light Transmission",
+              "matchName": "ADBE Light Transmission",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Accepts Shadows",
+              "matchName": "ADBE Accepts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Accepts Lights",
+              "matchName": "ADBE Accepts Lights",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Shadow Color",
+              "matchName": "ADBE Shadow Color",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Appears in Reflections",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Ambient",
+              "matchName": "ADBE Ambient Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Diffuse",
+              "matchName": "ADBE Diffuse Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Intensity",
+              "matchName": "ADBE Specular Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Shininess",
+              "matchName": "ADBE Shininess Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 5
+            },
+            {
+              "name": "Metal",
+              "matchName": "ADBE Metal Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Intensity",
+              "matchName": "ADBE Reflection Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Reflection Sharpness",
+              "matchName": "ADBE Glossiness Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Rolloff",
+              "matchName": "ADBE Fresnel Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency",
+              "matchName": "ADBE Transparency Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency Rolloff",
+              "matchName": "ADBE Transp Rolloff",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Index of Refraction",
+              "matchName": "ADBE Index of Refraction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Audio",
+          "matchName": "ADBE Audio Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Audio Levels",
+              "matchName": "ADBE Audio Levels",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Data",
+          "matchName": "ADBE Data Group",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Essential Properties",
+          "matchName": "ADBE Layer Overrides",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Sets",
+          "matchName": "ADBE Layer Sets",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Replace Source",
+          "matchName": "ADBE Source Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Item Cache Entry",
+              "matchName": "ADBE Layer Source Alternate",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “ADBE Layer Source Alternate”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        
+      ],
+      "sourceComp": "Shape Layer 1 Comp 1",
+      "sourceCompId": 14
+    },
+    {
+      "index": 3,
+      "name": "Black Solid 1",
+      "type": "AVLayer",
+      "enabled": true,
+      "solo": false,
+      "locked": false,
+      "shy": false,
+      "threeD": false,
+      "blendMode": 5212,
+      "inPoint": 0,
+      "outPoint": 1.6,
+      "startTime": 0,
+      "properties": [
+        {
+          "name": "Marker",
+          "matchName": "ADBE Marker",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": {
+            "chapter": "",
+            "comment": "",
+            "cuePointName": "",
+            "duration": 0,
+            "eventCuePoint": true,
+            "frameTarget": "",
+            "label": 0,
+            "protectedRegion": false,
+            "url": ""
+          }
+        },
+        {
+          "name": "Time Remap",
+          "matchName": "ADBE Time Remapping",
+          "propertyType": "6212",
+          "type": "property",
+          "isModified": false,
+          "value": 0
+        },
+        {
+          "name": "Motion Trackers",
+          "matchName": "ADBE MTrackers",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Masks",
+          "matchName": "ADBE Mask Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Effects",
+          "matchName": "ADBE Effect Parade",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Transform",
+          "matchName": "ADBE Transform Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            {
+              "name": "Position",
+              "matchName": "ADBE Position",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                960,
+                540,
+                0
+              ]
+            },
+            {
+              "name": "X Position",
+              "matchName": "ADBE Position_0",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "value": 0
+            },
+            {
+              "name": "Y Position",
+              "matchName": "ADBE Position_1",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "value": 0
+            },
+            {
+              "name": "Z Position",
+              "matchName": "ADBE Position_2",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                100,
+                100,
+                100
+              ]
+            },
+            {
+              "name": "Orientation",
+              "matchName": "ADBE Orientation",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "X Rotation",
+              "matchName": "ADBE Rotate X",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Y Rotation",
+              "matchName": "ADBE Rotate Y",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Rotation",
+              "matchName": "ADBE Rotate Z",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Envir Appear in Reflect",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Layer Styles",
+          "matchName": "ADBE Layer Styles",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Blending Options",
+              "matchName": "ADBE Blend Options Group",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Global Light Angle",
+                  "matchName": "ADBE Global Angle2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Global Light Altitude",
+                  "matchName": "ADBE Global Altitude2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Advanced Blending",
+                  "matchName": "ADBE Adv Blend Group",
+                  "propertyType": "6213",
+                  "type": "group",
+                  "children": [
+                    {
+                      "name": "Fill Opacity",
+                      "matchName": "ADBE Layer Fill Opacity2",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 100
+                    },
+                    {
+                      "name": "Red",
+                      "matchName": "ADBE R Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Green",
+                      "matchName": "ADBE G Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blue",
+                      "matchName": "ADBE B Channel Blend",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    },
+                    {
+                      "name": "Blend Interior Styles as Group",
+                      "matchName": "ADBE Blend Interior",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 0
+                    },
+                    {
+                      "name": "Use Blend Ranges from Source",
+                      "matchName": "ADBE Blend Ranges",
+                      "propertyType": "6212",
+                      "type": "property",
+                      "isModified": false,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Drop Shadow",
+              "matchName": "dropShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "dropShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "dropShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "dropShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "dropShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "dropShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "dropShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "dropShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "dropShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "dropShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Layer Knocks Out Drop Shadow",
+                  "matchName": "dropShadow/layerConceals",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Inner Shadow",
+              "matchName": "innerShadow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerShadow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerShadow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerShadow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "innerShadow/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "innerShadow/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "innerShadow/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerShadow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerShadow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerShadow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Outer Glow",
+              "matchName": "outerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "outerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "outerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "outerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "outerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "outerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "outerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “outerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "outerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "outerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Spread",
+                  "matchName": "outerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "outerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "outerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "outerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Inner Glow",
+              "matchName": "innerGlow/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "innerGlow/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "innerGlow/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Noise",
+                  "matchName": "innerGlow/noise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Color Type",
+                  "matchName": "innerGlow/AEColorChoice",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "innerGlow/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    0.74509803921569,
+                    1
+                  ]
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "innerGlow/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “innerGlow/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "innerGlow/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "innerGlow/glowTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Source",
+                  "matchName": "innerGlow/innerGlowSource",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Choke",
+                  "matchName": "innerGlow/chokeMatte",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Size",
+                  "matchName": "innerGlow/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Range",
+                  "matchName": "innerGlow/inputRange",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Jitter",
+                  "matchName": "innerGlow/shadingNoise",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Bevel and Emboss",
+              "matchName": "bevelEmboss/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Style",
+                  "matchName": "bevelEmboss/bevelStyle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 2
+                },
+                {
+                  "name": "Technique",
+                  "matchName": "bevelEmboss/bevelTechnique",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Depth",
+                  "matchName": "bevelEmboss/strengthRatio",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Direction",
+                  "matchName": "bevelEmboss/bevelDirection",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Size",
+                  "matchName": "bevelEmboss/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Soften",
+                  "matchName": "bevelEmboss/softness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Use Global Light",
+                  "matchName": "bevelEmboss/useGlobalAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "bevelEmboss/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 120
+                },
+                {
+                  "name": "Altitude",
+                  "matchName": "bevelEmboss/localLightingAltitude",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 30
+                },
+                {
+                  "name": "Highlight Mode",
+                  "matchName": "bevelEmboss/highlightMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Highlight Color",
+                  "matchName": "bevelEmboss/highlightColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Highlight Opacity",
+                  "matchName": "bevelEmboss/highlightOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                },
+                {
+                  "name": "Shadow Mode",
+                  "matchName": "bevelEmboss/shadowMode",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Shadow Color",
+                  "matchName": "bevelEmboss/shadowColor",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Shadow Opacity",
+                  "matchName": "bevelEmboss/shadowOpacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 75
+                }
+              ]
+            },
+            {
+              "name": "Satin",
+              "matchName": "chromeFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "chromeFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 5
+                },
+                {
+                  "name": "Color",
+                  "matchName": "chromeFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "chromeFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 50
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "chromeFX/localLightingAngle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 19
+                },
+                {
+                  "name": "Distance",
+                  "matchName": "chromeFX/distance",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 11
+                },
+                {
+                  "name": "Size",
+                  "matchName": "chromeFX/blur",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 14
+                },
+                {
+                  "name": "Invert",
+                  "matchName": "chromeFX/invert",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Color Overlay",
+              "matchName": "solidFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "solidFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "solidFill/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "solidFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                }
+              ]
+            },
+            {
+              "name": "Gradient Overlay",
+              "matchName": "gradientFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "gradientFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "gradientFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Colors",
+                  "matchName": "gradientFill/gradient",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “gradientFill/gradient”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+                },
+                {
+                  "name": "Gradient Smoothness",
+                  "matchName": "gradientFill/gradientSmoothness",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Angle",
+                  "matchName": "gradientFill/angle",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 90
+                },
+                {
+                  "name": "Style",
+                  "matchName": "gradientFill/type",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Reverse",
+                  "matchName": "gradientFill/reverse",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 0
+                },
+                {
+                  "name": "Align with Layer",
+                  "matchName": "gradientFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "gradientFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "gradientFill/offset",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pattern Overlay",
+              "matchName": "patternFill/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "patternFill/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "patternFill/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Link with Layer",
+                  "matchName": "patternFill/align",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Scale",
+                  "matchName": "patternFill/scale",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Offset",
+                  "matchName": "patternFill/phase",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Stroke",
+              "matchName": "frameFX/enabled",
+              "propertyType": "6213",
+              "type": "group",
+              "children": [
+                {
+                  "name": "Blend Mode",
+                  "matchName": "frameFX/mode2",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                },
+                {
+                  "name": "Color",
+                  "matchName": "frameFX/color",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "name": "Size",
+                  "matchName": "frameFX/size",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 3
+                },
+                {
+                  "name": "Opacity",
+                  "matchName": "frameFX/opacity",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 100
+                },
+                {
+                  "name": "Position",
+                  "matchName": "frameFX/style",
+                  "propertyType": "6212",
+                  "type": "property",
+                  "isModified": false,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Plane Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Curvature",
+              "matchName": "ADBE Plane Curvature",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Segments",
+              "matchName": "ADBE Plane Subdivision",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "name": "Geometry Options",
+          "matchName": "ADBE Extrsn Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Bevel Style",
+              "matchName": "ADBE Bevel Styles",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Direction",
+              "matchName": "ADBE Bevel Direction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Bevel Depth",
+              "matchName": "ADBE Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 2
+            },
+            {
+              "name": "Hole Bevel Depth",
+              "matchName": "ADBE Hole Bevel Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Extrusion Depth",
+              "matchName": "ADBE Extrsn Depth",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "name": "Material Options",
+          "matchName": "ADBE Material Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Casts Shadows",
+              "matchName": "ADBE Casts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Light Transmission",
+              "matchName": "ADBE Light Transmission",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Accepts Shadows",
+              "matchName": "ADBE Accepts Shadows",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Accepts Lights",
+              "matchName": "ADBE Accepts Lights",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Shadow Color",
+              "matchName": "ADBE Shadow Color",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Appears in Reflections",
+              "matchName": "ADBE Appears in Reflections",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            },
+            {
+              "name": "Ambient",
+              "matchName": "ADBE Ambient Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Diffuse",
+              "matchName": "ADBE Diffuse Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Intensity",
+              "matchName": "ADBE Specular Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 50
+            },
+            {
+              "name": "Specular Shininess",
+              "matchName": "ADBE Shininess Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 5
+            },
+            {
+              "name": "Metal",
+              "matchName": "ADBE Metal Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Intensity",
+              "matchName": "ADBE Reflection Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Reflection Sharpness",
+              "matchName": "ADBE Glossiness Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 100
+            },
+            {
+              "name": "Reflection Rolloff",
+              "matchName": "ADBE Fresnel Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency",
+              "matchName": "ADBE Transparency Coefficient",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Transparency Rolloff",
+              "matchName": "ADBE Transp Rolloff",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 0
+            },
+            {
+              "name": "Index of Refraction",
+              "matchName": "ADBE Index of Refraction",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Audio",
+          "matchName": "ADBE Audio Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Audio Levels",
+              "matchName": "ADBE Audio Levels",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": false,
+              "value": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Data",
+          "matchName": "ADBE Data Group",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Essential Properties",
+          "matchName": "ADBE Layer Overrides",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Sets",
+          "matchName": "ADBE Layer Sets",
+          "propertyType": "6214",
+          "type": "group",
+          "children": [
+            
+          ]
+        },
+        {
+          "name": "Replace Source",
+          "matchName": "ADBE Source Options Group",
+          "propertyType": "6213",
+          "type": "group",
+          "children": [
+            {
+              "name": "Item Cache Entry",
+              "matchName": "ADBE Layer Source Alternate",
+              "propertyType": "6212",
+              "type": "property",
+              "isModified": true,
+              "valueError": "Error: After Effects error: Can not get or set a value from this property (matchname is “ADBE Layer Source Alternate”). This property’s propertyValueType is PropertyValueType.NO_VALUE."
+            }
+          ]
+        }
+      ],
+      "errors": [
+        
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "$metadata": {
+    "tokenSetOrder": ["foundation", "semantic"],
+    "description": "Slideware default theme — W3C DTCG source of truth. Foundation + semantic tokens."
+  },
+  "color": {
+    "gray": {
+      "50":  { "$value": "#f9f9f9", "$type": "color" },
+      "100": { "$value": "#ebebeb", "$type": "color" },
+      "200": { "$value": "#d3d3d3", "$type": "color" },
+      "400": { "$value": "#9b9b9b", "$type": "color" },
+      "600": { "$value": "#5e5e5e", "$type": "color" },
+      "800": { "$value": "#2a2a2a", "$type": "color" },
+      "900": { "$value": "#171717", "$type": "color" },
+      "950": { "$value": "#0a0a0a", "$type": "color" }
+    },
+    "accent": {
+      "400": { "$value": "#a78bfa", "$type": "color", "$description": "Primary accent — violet light" },
+      "600": { "$value": "#7c3aed", "$type": "color", "$description": "Primary accent — violet" },
+      "700": { "$value": "#6329c4", "$type": "color", "$description": "Primary accent — violet deep" }
+    },
+    "neutral": {
+      "100": { "$value": "#f8f8f6", "$type": "color", "$description": "Warm white — card background" },
+      "200": { "$value": "#eeeded", "$type": "color", "$description": "Warm light — raised surfaces" },
+      "300": { "$value": "#cdcdcc", "$type": "color", "$description": "Warm mid — muted surfaces" }
+    },
+    "ghost": { "$value": "rgba(0, 0, 0, 0.07)", "$type": "color", "$description": "Ghost number overlay" },
+    "iconGhost": { "$value": "#cdcdcc", "$type": "color", "$description": "Background Lucide icons" },
+    "surface": { "$value": "#ffffff", "$type": "color", "$description": "Page/scene background" },
+    "surfaceRaised": { "$value": "#eeeded", "$type": "color", "$description": "Card backgrounds" },
+    "surfaceMuted": { "$value": "#cdcdcc", "$type": "color", "$description": "Recessed elements" },
+    "textPrimary": { "$value": "#111111", "$type": "color", "$description": "Main legible content" },
+    "textSecondary": { "$value": "#444444", "$type": "color", "$description": "Supporting text" },
+    "textMuted": { "$value": "#888888", "$type": "color", "$description": "De-emphasized text" },
+    "border": { "$value": "#e0e0e0", "$type": "color", "$description": "Visible dividers" },
+    "borderSubtle": { "$value": "#f0f0f0", "$type": "color", "$description": "Structural guides" },
+    "emphasis": { "$value": "#7c3aed", "$type": "color", "$description": "Accent — highlight, active state" },
+    "emphasisStrong": { "$value": "#6329c4", "$type": "color", "$description": "Stronger accent — hover, pressed" },
+    "bgAccentTint": { "$value": "rgba(124, 58, 237, 0.12)", "$type": "color", "$description": "Stage background accent glow" }
+  },
+  "space": {
+    "1":  { "$value": "4px",  "$type": "dimension" },
+    "2":  { "$value": "8px",  "$type": "dimension" },
+    "3":  { "$value": "12px", "$type": "dimension" },
+    "4":  { "$value": "16px", "$type": "dimension" },
+    "6":  { "$value": "24px", "$type": "dimension" },
+    "8":  { "$value": "32px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" },
+    "16": { "$value": "64px", "$type": "dimension" },
+    "24": { "$value": "96px", "$type": "dimension" }
+  },
+  "radius": {
+    "sm":  { "$value": "6px",  "$type": "dimension" },
+    "md":  { "$value": "12px", "$type": "dimension" },
+    "lg":  { "$value": "20px", "$type": "dimension" },
+    "xl":  { "$value": "32px", "$type": "dimension" }
+  },
+  "typography": {
+    "family": {
+      "display": { "$value": "'BentonModDispExCond', Georgia, serif", "$type": "fontFamily", "$description": "Headlines, hero text" },
+      "sans":    { "$value": "'Montserrat', system-ui, sans-serif",   "$type": "fontFamily", "$description": "Body text, labels, UI" },
+      "mono":    { "$value": "'JetBrains Mono', monospace",           "$type": "fontFamily", "$description": "Code, slide IDs, metadata" },
+      "ghost":   { "$value": "'BentonModDisp', Georgia, serif",       "$type": "fontFamily", "$description": "Decorative ghost numbers" }
+    },
+    "size": {
+      "label":      { "$value": "28px",  "$type": "dimension", "$description": "Annotations, credits, small tags" },
+      "body":       { "$value": "40px",  "$type": "dimension", "$description": "Bullets, prose, supporting content" },
+      "subheading": { "$value": "88px",  "$type": "dimension", "$description": "Sub-headlines, section markers" },
+      "heading":    { "$value": "140px", "$type": "dimension", "$description": "Main titles, hero text" }
+    },
+    "weight": {
+      "regular":  { "$value": "400", "$type": "fontWeight" },
+      "medium":   { "$value": "500", "$type": "fontWeight" },
+      "semibold": { "$value": "600", "$type": "fontWeight" },
+      "bold":     { "$value": "700", "$type": "fontWeight" }
+    },
+    "leading": {
+      "display": { "$value": "0.9",  "$type": "number", "$description": "Headings — extremely tight" },
+      "tight":   { "$value": "1.05", "$type": "number", "$description": "Sub-headings" },
+      "normal":  { "$value": "1.45", "$type": "number", "$description": "Body text, labels, prose" }
+    },
+    "tracking": {
+      "tight":  { "$value": "-0.02em", "$type": "dimension", "$description": "Headings" },
+      "normal": { "$value": "0em",     "$type": "dimension" },
+      "wide":   { "$value": "0.04em",  "$type": "dimension" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast":   { "$value": "150ms", "$type": "duration", "$description": "Hover, focus, micro-interactions" },
+      "normal": { "$value": "300ms", "$type": "duration", "$description": "Panel open/close, toggle" },
+      "deck":   { "$value": "650ms", "$type": "duration", "$description": "Reference baseline for card transitions" },
+      "slow":   { "$value": "900ms", "$type": "duration", "$description": "Scenic, ambient" }
+    },
+    "easing": {
+      "out":   { "$value": "cubic-bezier(0.16, 1, 0.3, 1)",   "$type": "cubicBezier", "$description": "Power3 out — snappy entrance" },
+      "inOut": { "$value": "cubic-bezier(0.45, 0, 0.55, 1)",   "$type": "cubicBezier", "$description": "Smooth symmetric — repositioning" }
+    }
+  },
+  "blur": {
+    "sm": { "$value": "4px",  "$type": "dimension", "$description": "Subtle depth hint" },
+    "md": { "$value": "8px",  "$type": "dimension", "$description": "Transition state" },
+    "lg": { "$value": "16px", "$type": "dimension", "$description": "Maximum — backdrop, deep background" }
+  },
+  "elevation": {
+    "card":   { "$value": "0 4px 32px rgba(0,0,0,0.4)",  "$type": "shadow", "$description": "Resting card" },
+    "active": { "$value": "0 24px 80px rgba(0,0,0,0.6)", "$type": "shadow", "$description": "Active/top card" }
+  },
+  "card": {
+    "background": { "$value": "#ffffff", "$type": "color" },
+    "border":     { "$value": "#e0e0e0", "$type": "color" },
+    "shadow":     { "$value": "0 24px 80px rgba(0,0,0,0.6)", "$type": "shadow" },
+    "radius":     { "$value": "32px", "$type": "dimension" }
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair your phone — Slides</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<style>
+  :root { --bg:#0b0b0c; --card:#141416; --text:#efebe5; --muted:#9a948c; --accent:#a78bfa; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--text);
+         font: 400 16px/1.5 system-ui, -apple-system, 'Inter', sans-serif; }
+  main { width: min(420px, 100%); background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 28px; padding: 32px 24px; text-align: center; }
+  .eyebrow { font: 500 12px/1 ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .code { font: 600 clamp(40px, 13vw, 52px)/1 ui-monospace, monospace; letter-spacing: .12em; margin: 22px 0 8px; }
+  p { color: var(--muted); }
+  .btn { display: block; margin-top: 24px; padding: 16px 20px; border-radius: 999px; background: var(--text); color: var(--bg);
+         font-weight: 600; text-decoration: none; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .small { margin-top: 18px; font-size: 14px; }
+  .bad { color: #f87171; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Pair your phone</div>
+  <div class="code" id="code">— — —</div>
+  <p id="hint">Opening Slideware Speaker…</p>
+  <a class="btn" id="open" href="#">Open in Slideware Speaker</a>
+  <p class="small">No app? Install <strong>Slideware Speaker</strong> (Android APK or iOS, see the repo) and enter the code above. It works on any network.</p>
+</main>
+<script>
+  // This page is the QR target. With the app installed, Android opens the app
+  // directly (App Link, see /.well-known/assetlinks.json); this page is what a
+  // browser shows otherwise, with an explicit "open in app" intent link.
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z2-9]/g, '').slice(0, 6)
+  var el = document.getElementById('code'), hint = document.getElementById('hint'), btn = document.getElementById('open')
+  if (code.length === 6) {
+    el.textContent = code.slice(0, 3) + ' ' + code.slice(3)
+    hint.textContent = 'Tap below to connect your phone to the deck.'
+    btn.href = 'intent://pair' + location.search + '#Intent;scheme=slideware;package=com.thonbo.slideware.speaker;end'
+  } else {
+    el.textContent = '?'
+    hint.innerHTML = '<span class="bad">No pairing code in this link.</span> Press Q in the deck to show one.'
+    btn.style.display = 'none'
+  }
+</script>
+</body>
+</html>

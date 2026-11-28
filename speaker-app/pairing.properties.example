@@ -1,0 +1,6 @@
+# Copy to pairing.properties (git-ignored) to bake a default backend into your own build.
+# Not needed for the published APK: it learns the backend from the deck's QR code.
+PAIR_SUPABASE_URL=https://<your-project-ref>.supabase.co
+PAIR_SUPABASE_KEY=sb_publishable_...
+# Optional: a domain you control, serving /.well-known/assetlinks.json, for camera-scan App Links.
+PAIR_LINK_HOST=

@@ -1,0 +1,17 @@
+{
+  "name": "deck-template",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "relay": "node ../../relay/server.mjs"
+  },
+  "dependencies": {
+    "@thonbo/slideware": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

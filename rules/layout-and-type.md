@@ -1,0 +1,42 @@
+# Layout and type
+
+## The canvas
+- Slides are designed at **1920x1080** and scaled to the card. The card can be wider or taller than 16:9; `useSlideArea()` gives its real size in slide units.
+- Default slide padding is 120 px. The logo sits **40 px from the outer slide edge**, bottom-left, not from the padding box.
+- Keep titles in design-area pixels. Never use `vw` or `clamp()` inside a slide.
+
+## Type: four sizes, nothing below 28 px
+| Token | px | Use |
+|---|---|---|
+| `--text-heading` | 140 | Hero titles |
+| `--text-subheading` | 88 | Section headlines, headlines over a diagram |
+| `--text-body` | 40 | Bullets, prose |
+| `--text-label` | 28 | Labels, credits, tags. The back-row minimum. |
+
+`--text-label-sm` (20 px) is for deck chrome only, never slide content.
+
+Display face: condensed serif (Benton Modern Display Ex Cond, licensed; Barlow
+Condensed is the free fallback) or the design system's display font. Body face:
+a geometric sans (Montserrat or Poppins).
+
+## Colour
+- Never hard-code hex in a slide. Use semantic tokens: `--color-surface`, `--color-text-primary`, `--color-emphasis` and so on.
+- Never reference foundation tokens (`--color-gray-800`) from a slide. A theme overrides the semantic layer only.
+- One accent per slide. The accent marks the single thing to look at.
+
+## Full-image slides
+They must fill the card at **any** window shape. No bars, no white edges. There are two patterns:
+1. **Photo slides**: keep the designed box and grow it in fill mode about a pivot, only as far as the card needs. Place the picture at `((1920 - area.w)/2, (1080 - area.h)/2)` with size `area.w x area.h` (see `decks/_template/src/slides/04-full-bleed-photo.tsx`).
+2. **Whole-frame slides** (Figma exports, chapter fronts): scale the frame uniformly to fit, and fill the rest of the card with the slide's background colour.
+
+Test every image slide at 16:9, 2000x860 and 800x700 with `?preview=<id>`.
+
+## The cover and the stage
+The cover is not a card. It sits directly on the **stage**, the field behind every card,
+so the stage is effectively the deck's background.
+- `--stage-background` must **contrast** with the card surface: a dark, saturated stage behind light cards, or a light stage behind dark cards.
+- Cover text uses `--cover-text-primary` / `--cover-text-secondary` / `--cover-ghost`, set per theme as a pair with the stage.
+- Never put a card-coloured panel behind the cover. If the cover can't be told apart from the first slide, the stage is wrong.
+
+## Logo
+Every slide renders `<Logo />` as the last child of its root `position: relative` div. Use the colour prop on dark slides. Use an inline SVG with `currentColor` and no clipPath ids, because duplicate ids break in the card stack.

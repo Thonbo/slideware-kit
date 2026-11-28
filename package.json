@@ -1,0 +1,24 @@
+{
+  "name": "slideware",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "decks/*",
+    "relay"
+  ],
+  "scripts": {
+    "new": "bash scripts/new-deck.sh",
+    "relay": "node relay/server.mjs",
+    "storybook": "npm run storybook -w @thonbo/slideware",
+    "build:site": "node scripts/build-site.mjs",
+    "pdfs": "node scripts/render-pdfs.mjs",
+    "serve:site": "node scripts/serve-site.mjs 8091",
+    "ae": "node scripts/ae-to-gsap.mjs",
+    "covers": "node scripts/shoot-covers.mjs"
+  },
+  "devDependencies": {
+    "csstype": "^3.2.3",
+    "playwright-core": "^1.62.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": false,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@engine/*": [
+        "../../packages/slideware/src/engine/*"
+      ],
+      "@components/*": [
+        "../../packages/slideware/src/components/*"
+      ],
+      "@styles/*": [
+        "../../packages/slideware/src/styles/*"
+      ],
+      "@design-system/*": [
+        "../../packages/slideware/src/design-system/*"
+      ],
+      "@presentation/*": [
+        "./src/presentation/*"
+      ],
+      "@slides/*": [
+        "./src/slides/*"
+      ],
+      "@deck/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "vite/client"
+    ]
+  },
+  "include": [
+    "src",
+    "src/**/*.mdx",
+    "../../packages/slideware/src/"
+  ]
+}

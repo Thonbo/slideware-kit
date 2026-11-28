@@ -1,0 +1,44 @@
+{
+  "name": "@thonbo/slideware",
+  "version": "0.1.0",
+  "description": "Slide engine + design system for web talks: z-stacked GSAP card deck, presenter view, builds, pen, relay link, themes.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./vite": "./vite.ts",
+    "./engine/*": "./src/engine/*",
+    "./components/*": "./src/components/*",
+    "./styles/*": "./src/styles/*"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@mdx-js/react": "^3.1.0",
+    "ggwave": "^0.4.0",
+    "gsap": "^3.12.7",
+    "lucide-react": "^1.67.0",
+    "motion": "^11.18.2",
+    "qrcode-generator": "^1.4.4"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@mdx-js/rollup": "^3.1.0",
+    "@storybook/react-vite": "^10.3.5",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^10.3.5",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.14"
+  }
+}

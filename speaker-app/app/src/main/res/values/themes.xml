@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Speaker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0E0E10</item>
+        <item name="android:statusBarColor">#FF0E0E10</item>
+        <item name="android:navigationBarColor">#FF0E0E10</item>
+        <!-- The app is designed dark; never let the OS (or OnePlus) recolour it. -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

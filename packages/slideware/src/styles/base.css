@@ -1,0 +1,150 @@
+/* base.css — reset + root layout */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The field is painted on BOTH html and body, deliberately.
+   A background on the root element is propagated to the canvas, which sits
+   outside every blending group — so a descendant using mix-blend-mode has
+   nothing to blend against and simply paints over the top. Repeating it on
+   body gives blended elements (the cover artwork) a real backdrop, while the
+   html copy still covers overscroll. */
+html {
+  background: var(--stage-background);
+}
+body {
+  background: var(--stage-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
+  line-height: var(--leading-tight);
+}
+
+h1 {
+  line-height: var(--leading-display);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe mode — further reduce motion when manually triggered */
+[data-safe-mode] *,
+[data-safe-mode] *::before,
+[data-safe-mode] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  filter: none !important;
+}
+
+/* ─── Touch layout ────────────────────────────────────────────────────────────
+ * Phone-sized screens get a different arrangement to the desktop pill row.
+ *
+ * The card is nearly viewport-width in portrait, so anything floating over its
+ * middle lands on the slide's own copy. Everything therefore hugs an edge: the
+ * navigation is a half-pill anchored flush to the bottom-LEFT corner — square
+ * against both edges it touches, rounded only where it meets open space, so it
+ * reads as attached to the screen rather than floating on the slide. Fullscreen
+ * moves to the top right, on its own, well away from the thumb path.
+ *
+ * The nav's own positions are inline styles from the component, so overriding
+ * them needs !important. Scoped to this media query only.
+ */
+@media (max-width: 900px), (pointer: coarse) {
+  /* Softer corners at this size — a 40px radius on a small card eats real
+     estate and reads as a bubble rather than a page. */
+  html.theme-modernist { --card-radius: 14px; }
+  [data-card-clip] { border-radius: 14px !important; }
+
+  .deck-chrome {
+    position: fixed !important;
+    /* inset:0 must survive — the component's inline bottom/left would otherwise
+       collapse this to content height and edge anchoring would resolve against
+       a few pixels instead of the viewport. */
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;          /* the toast slide-away is opacity here */
+    pointer-events: none;                /* the stage below stays tappable */
+    opacity: 1;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  .deck-chrome[data-ui-hidden='true'] { opacity: 0; }
+
+  /* The navigation itself becomes the half-pill, flush into the bottom-left. */
+  .deck-nav {
+    position: absolute;
+    left: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    width: max-content;
+    gap: 4px !important;
+    padding: 5px 12px 5px 6px;
+    /* No backdrop-filter here: like filter, it makes the element a containing
+       block for position:fixed descendants, which pinned the fullscreen button
+       inside this pill instead of the viewport. A near-opaque fill does the
+       same job without that side effect. */
+    background: var(--color-surface);
+    border-radius: 0 999px 0 0;          /* square where it meets the screen edges */
+    box-shadow: 0 -2px 18px rgba(0, 0, 0, 0.28);
+    pointer-events: auto;
+  }
+
+  /* Buttons first, counter after — furthest left is the most reachable. */
+  .deck-nav-prev { order: 1; gap: 4px !important; }
+  .deck-nav-next { order: 2; gap: 4px !important; }
+  .deck-nav-count { order: 3; margin-left: 6px; font-size: 15px !important; letter-spacing: 1.5px !important; }
+  .deck-nav-divider { display: none; }
+
+  /* One control per side: a stacked pair overran the card's margin onto its
+     content. First/last stay on desktop and in the slide menu. */
+  .deck-nav-prev > :first-child,
+  .deck-nav-next > :last-child { display: none !important; } /* NavButton sets display inline */
+
+  /* Smaller than desktop so the pill stays inside the card's padding, but not
+     below the 36px that stays comfortably tappable at this density. */
+  .deck-nav button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  /* Fullscreen alone, top right. */
+  .deck-nav-extra {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    pointer-events: auto;
+  }
+}
