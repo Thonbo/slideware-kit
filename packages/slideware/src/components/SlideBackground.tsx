@@ -1,5 +1,5 @@
 /**
- * SlideBackground — flat anthropic background color.
+ * SlideBackground — flat warm-neutral background color.
  *
  * Replaced the gradient blur orbs with the clean Figma slide background.
  */

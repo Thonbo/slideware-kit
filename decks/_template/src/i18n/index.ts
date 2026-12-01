@@ -6,11 +6,9 @@ import { DA } from './da'
  *   (no query)   -> English  (default)
  *   ?lang=da     -> Danish
  *
- * English is both the default and the single source of truth: the slide markup
- * is generated from Deck v2.dc.html, and the Figma file holds the same English
- * copy, so the two can be diffed against each other directly. Danish is a
- * lookup table applied at render time (see ../../i18n/da.json), never a second
- * set of slides — one HTML source, one Figma file, one translation map.
+ * English is both the default and the single source of truth. A second language
+ * is a lookup table applied at render time (`da.ts`), never a second set of
+ * slides: one source, one translation map.
  *
  * Translation happens on TEXT NODES after the markup is in the DOM, not by
  * string-replacing the markup. That matters: matching whole text nodes makes a

@@ -55,7 +55,7 @@ export const Colors: StoryObj = {
         { name: 'accent-700', value: '#6329c4' },
         { name: 'accent-800', value: '#3f1587' },
       ]} />
-      <ColorGroup title="Anthropic" colors={[
+      <ColorGroup title="Warm neutrals" colors={[
         { name: 'ghost', value: 'rgba(0,0,0,0.07)' },
         { name: 'bg', value: '#f8f8f7' },
         { name: 'highlight', value: '#efeeeb' },
