@@ -28,6 +28,7 @@ that shows your notes and works as a clicker. One engine, many decks.
 - **Copy is verbatim from the source of truth**, typos included. List source quirks in the hand-off; never fix them only in code. Flag anything you wrote yourself.
 - **One idea per slide.** A heavy idea is one slide with builds, not three slides. Headlines state the point, not the topic. Depth goes in the notes.
 - **Four type sizes, nothing below 28 px, tokens only** (no hex in slides).
+- **Icons are Lucide only** (`lucide-react`): `SlideIcon` for the ghost corner icon, direct imports inline. See `rules/layout-and-type.md`.
 - **Every slide gets** a registry entry, a chapter, a duration, a speaker note and a thumbnail. Durations sum to about 85% of the slot.
 - **Three window shapes**: check `?preview=<id>` at 16:9, 2000x860 and 800x700. Full-image slides crop and fill the card; nothing spills.
 - **The cover sits on the stage**, so the stage background must contrast with the card surface.
