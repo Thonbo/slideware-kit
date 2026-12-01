@@ -68,7 +68,7 @@ When the user asks (never on your own), and only after their yes:
 ## Boundaries
 - **Copy is verbatim from the source of truth**, typos included. List the typos for the user to fix at the source.
 - **One idea per slide. Four type sizes, nothing below 28 px. Tokens only**, never hex colours in slides.
-- **Icons come from Lucide only** (`lucide-react`). Use `SlideIcon` for the ghosted corner icon, and import inline icons from `lucide-react`. Never draw your own.
+- **Icons: use Lucide as much as possible** (`lucide-react`). Use `SlideIcon` for the ghosted corner icon, and import inline icons from `lucide-react`. Use something else only when Lucide has nothing that fits.
 - **Builds go through `useInSlideNavigation`.** Never add key listeners.
 - **Public paths go through `asset()`**, because decks are served from `/<deck>/`.
 - **Full-image slides fill the card at any window shape**: they crop, never letterbox or spill.

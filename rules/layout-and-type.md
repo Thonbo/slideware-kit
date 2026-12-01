@@ -11,10 +11,10 @@
 - Default slide padding is 120 px. The logo sits **40 px from the outer slide edge**, bottom-left, not from the padding box.
 - Keep titles in design-area pixels. Never use `vw` or `clamp()` inside a slide.
 
-## Icons: Lucide only
-- Every icon comes from **Lucide** (`lucide-react`, already installed; browse names at lucide.dev/icons). No other icon sets, no hand-drawn SVG icons, no emoji standing in for icons.
+## Icons: Lucide first
+- Reach for **Lucide** first (`lucide-react`, already installed; browse names at lucide.dev/icons). Use something else when Lucide has nothing that fits, such as a brand logo or a specific product icon. Keep it in the same outlined style where you can.
 - **Ghost icon** in the bottom-right corner: `<SlideIcon icon="telescope" />` (480 px, stroke 2, `--color-icon-ghost`). Its list of names is fixed; a new one is added in `packages/slideware/src/components/SlideIcon.tsx`, which is an engine change.
-- **Inline icons**: `import { Cable } from 'lucide-react'`. Keep `strokeWidth={2}` (the outlined Lucide default), colour through `currentColor` or a colour token, and size them to the text they sit with, never under 28 px. One icon style per deck.
+- **Inline icons**: `import { Cable } from 'lucide-react'`. Keep `strokeWidth={2}` (the outlined Lucide default), colour through `currentColor` or a colour token, and size them to the text they sit with, never under 28 px.
 - The Foundation page in Storybook shows the ghost spec (`npm run storybook`).
 
 ## Type: four sizes, nothing below 28 px
