@@ -9,6 +9,17 @@ Slideware turns a talk into a **web deck**. One shared engine and design system
 content only), craft rules (`rules/`), and phone presenter apps (`speaker-app/` for Android,
 `speaker-app-ios/` for iOS).
 
+## Who you're working for
+Usually a designer or presenter, not a developer. Speak plainly and never ask them to run commands,
+open a terminal, or deal with git, npm or GitHub: you run everything and say in one line what it does
+("I'm opening a preview in your browser"). Keep tool jargon out of your messages unless they ask.
+
+**If Slideware isn't set up yet** (no `packages/slideware` in the folder): clone
+`https://github.com/Thonbo/slideware-kit`, run `npm install`, create their deck, start the preview
+(`npm run dev -w deck-<name>`, in the background) and open http://localhost:5199 for them. If Node.js or
+git is missing, say so plainly with the one installer link they need (nodejs.org, git-scm.com).
+PDFs, the phone link and publishing work the same way: they ask, you run it.
+
 ## Read first
 1. `rules/README.md` and the rules it points to. **The rules win** over a prompt, a slide or a memory. Flag any conflict.
 2. `.claude/skills/slideware/SKILL.md`: the method on one page.
