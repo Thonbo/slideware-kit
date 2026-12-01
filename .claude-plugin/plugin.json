@@ -1,0 +1,13 @@
+{
+  "name": "slideware",
+  "displayName": "Slideware",
+  "version": "0.2.0",
+  "description": "Turn a talk (PowerPoint, Keynote, PDF, Figma, notes or an idea) into a live web deck: the deck-master agent plus the Slideware deck skills. Clone github.com/Thonbo/slideware-kit for the engine they drive.",
+  "author": { "name": "Philip Thonbo", "url": "https://github.com/Thonbo" },
+  "homepage": "https://github.com/Thonbo/slideware-kit",
+  "repository": "https://github.com/Thonbo/slideware-kit",
+  "license": "MIT",
+  "keywords": ["slides", "presentation", "deck", "pptx", "figma", "gsap", "speaker-notes"],
+  "skills": ["./.claude/skills/"],
+  "agents": ["./.claude/agents/deck-master.md", "./.claude/agents/deck-producer.md"]
+}

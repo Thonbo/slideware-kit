@@ -1,0 +1,12 @@
+{
+  "name": "slideware-kit",
+  "owner": { "name": "Philip Thonbo", "url": "https://github.com/Thonbo" },
+  "description": "Slideware: talks as web decks, built with an AI coding agent.",
+  "plugins": [
+    {
+      "name": "slideware",
+      "source": "./",
+      "description": "The deck-master agent and the Slideware deck skills. Needs the slideware-kit repo cloned for the engine."
+    }
+  ]
+}

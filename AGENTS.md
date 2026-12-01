@@ -1,0 +1,79 @@
+# AGENTS.md — Slideware
+
+Instructions for any coding agent working in this repo: Claude Code, OpenAI Codex, GitHub Copilot,
+or another agent that reads `AGENTS.md`. This file is the single source of truth. `CLAUDE.md` and
+`.github/copilot-instructions.md` point here.
+
+Slideware turns a talk into a **web deck**. One shared engine and design system
+(`packages/slideware`, the workspace package `@thonbo/slideware`), one folder per talk (`decks/<name>/`,
+content only), craft rules (`rules/`), and phone presenter apps (`speaker-app/` for Android,
+`speaker-app-ios/` for iOS).
+
+## Read first
+1. `rules/README.md` and the rules it points to. **The rules win** over a prompt, a slide or a memory. Flag any conflict.
+2. `.claude/skills/slideware/SKILL.md`: the method on one page.
+3. The skill file for the step you are on (table below). The skill files are plain Markdown, so any agent can follow them.
+4. For an existing deck: `decks/<name>/CLAUDE.md` (source of truth, theme, languages), its registry and its notes.
+
+## Making a deck
+**Ask once, up front**, only what you can't infer from what you were given:
+1. the **source of truth**: a `.pptx`, `.key` or `.pdf` file, a figma.com link, a manuscript or notes, or "just the idea"
+2. the **theme**: `default`, `dark-orange`, `modernist`, or "bring our own"
+3. the **slot length** in minutes
+4. the **language** of the slides and of the speaker notes
+
+Then:
+- `npm run new -- <name> "Title" <theme>` creates `decks/<name>/` from `decks/_template`. Write the four answers into its `CLAUDE.md`.
+- Show an **outline table** (slide · idea · pattern · builds · seconds), with durations adding up to about 85% of the slot. Wait for one nod.
+- Write every slide, registry entry and speaker note in **one pass**, breadth first.
+- Check, then report (see "Done means").
+
+| Step | Skill file (`.claude/skills/<name>/SKILL.md`) |
+|---|---|
+| New deck | `deck-new` |
+| PowerPoint, Keynote, PDF, Figma | `deck-import` (`bash scripts/import-slides.sh <file> <deck>`) |
+| Notes, manuscript, outline, an idea | `deck-content-fast` |
+| In-slide animation, After Effects → GSAP | `deck-builds` |
+| A new look, tokens, components | `deck-design-system` |
+| Speaker notes and timing | `deck-speaker-notes` |
+| Rehearse, phone app, PDF, publish | `deck-ship` |
+| Where code belongs | `deck-structure` |
+
+`decks/_template` has one working example of every pattern: framed image, image + text, full-bleed
+photo, the headline components, reveal, morph, chart and After Effects builds, and the theme switcher.
+Copy from it rather than inventing.
+
+## Boundaries
+- **Copy is verbatim from the source of truth**, typos included. List the typos for the user to fix at the source.
+- **One idea per slide. Four type sizes, nothing below 28 px. Tokens only**, never hex colours in slides.
+- **Builds go through `useInSlideNavigation`.** Never add key listeners.
+- **Public paths go through `asset()`**, because decks are served from `/<deck>/`.
+- **Full-image slides fill the card at any window shape**: they crop, never letterbox or spill.
+- **The cover contrasts with the slides**: it sits on the stage, so `--stage-background` must contrast with the card surface.
+- **Imports are rebuilt as live slides**, with the original page as the visual reference, not pasted as images (unless the user asks for the fast path).
+- **Decks hold content; the engine is shared.** A content task never edits `packages/slideware`. If a slide needs an engine change, say so. When the user agrees, make it, then build every deck (`npm run build:site`).
+- **Never publish, deploy, push or commit without the user's explicit yes.** Building locally is fine.
+- **Secrets never go in the repo.** The pairing backend lives in `.env`, release signing in `speaker-app/signing.properties`, and passwords on the host. All three are git-ignored.
+
+## Commands
+```bash
+npm install
+npm run new -- <name> "Title" <theme>    # new deck from decks/_template
+npm run dev -w deck-<name>                # http://localhost:5199, ?preview=<slide-id> for one slide
+npm run build -w deck-<name>
+npm run build:site                        # every deck → site/public/<deck>/
+npm run pdfs                              # site/public/<deck>/deck.pdf
+npm run ae -- <comp.json> <out.ts>        # After Effects → GSAP
+npm run relay                             # local phone link (same Wi-Fi)
+npm run storybook                         # the design system at :6006
+```
+
+## Done means
+- `npm run build -w deck-<name>` passes and `npx tsc --noEmit -p decks/<name>` is clean.
+- Every new or changed slide is checked with `?preview=<id>` at 1920x1080, 2000x860 and 800x700: nothing spills, nothing is under 28 px, and the console is clean.
+- Every slide has a registry entry, a chapter, a duration, a speaker note and a thumbnail.
+- The report lists: total time against the slot, source typos kept, anything you wrote yourself, images still to make, and what you could not check.
+
+## Conventions
+- Em dashes, not double hyphens. One spelling convention per deck.
+- Speaker notes follow `rules/speaker-notes.md`, in the language the presenter will speak.

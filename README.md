@@ -36,6 +36,22 @@ You use them by cloning this repo: every deck imports them from the workspace. T
 Publish: `npm run build:site`, then deploy `site/public/` to any static host.
 Phone: `docs/phone-link.md`.
 
+## Using it with Claude Code, Codex or Copilot
+Everything an agent needs is in `AGENTS.md`, one file for all three. The skill files in `.claude/skills/`
+are plain Markdown that any agent can read.
+- **Claude Code**: open the cloned repo and talk to `deck-master`. Or install the agent and skills as a plugin,
+  then use them in a clone of this repo:
+  ```
+  /plugin marketplace add Thonbo/slideware-kit
+  /plugin install slideware@slideware-kit
+  ```
+  Inside the repo you don't need the plugin. With it, the same agent also shows as `slideware:deck-master`.
+- **OpenAI Codex**: open the repo. Codex reads `AGENTS.md` by itself. Start with "Make a deck from `talk.pptx`".
+- **GitHub Copilot** (agent mode): open the repo in VS Code. Copilot reads `.github/copilot-instructions.md`,
+  which points to `AGENTS.md`.
+
+The engine and design system live in this repo, so every route starts with a clone.
+
 ## What to expect
 - **Your source stays the source.** Copy is taken word for word, typos included. Claude lists the typos
   for you to fix at the source rather than quietly correcting them in code.
