@@ -54,6 +54,17 @@ Then:
 photo, the headline components, reveal, morph, chart and After Effects builds, and the theme switcher.
 Copy from it rather than inventing.
 
+## Putting a deck online, or sharing it
+When the user asks (never on your own), and only after their yes:
+- **Online:** build with `npm run build:site` and deploy `site/public/` to a free static host. Use the one they
+  have, or suggest **Netlify** (supports a password per deck through an edge function or site password),
+  **Vercel**, or **GitHub Pages**. Walk them through creating the account in plain words. Sign-ins and
+  passwords are theirs to type, never yours.
+- **Working together:** put the repo, or just the deck, on GitHub under their account, then tell them the
+  one sentence a colleague says to their own assistant to get it ("Set up Slideware from <their repo> and
+  open the <deck> deck").
+- **Just presenting:** nothing to host. The preview on their own computer (`npm run dev -w deck-<name>`) is the deck.
+
 ## Boundaries
 - **Copy is verbatim from the source of truth**, typos included. List the typos for the user to fix at the source.
 - **One idea per slide. Four type sizes, nothing below 28 px. Tokens only**, never hex colours in slides.

@@ -28,6 +28,21 @@ Your assistant sets everything up, asks you four questions once (your source, th
 have, and the language), shows you an outline, and then makes the slides. It opens a preview for you
 and never publishes anything without your yes.
 
+## How I make a deck from scratch
+*Philip, who made Slideware.*
+
+1. **Walk and talk.** I charge my phone and earbuds and go for a walk by the harbour or in the forest.
+   I open ChatGPT in voice mode and braindump the talk out loud. I bounce ideas, ask it to put structure
+   around my thoughts, and tell it to roast them.
+2. **Write it down.** After an hour or so of fresh air I'm back at my desk, and I ask ChatGPT to turn the
+   whole conversation into a Markdown file.
+3. **Hand it over.** I open the deck-master agent, which knows the Slideware method, the template and my
+   design system. I give it the Markdown file, and it builds the deck.
+4. **Show it.** Present it from your own computer, or ask the agent to put it online. Netlify, Vercel and
+   GitHub Pages are all free, and Netlify can password-protect a deck.
+5. **Work on it together.** Ask the agent to put the presentation on GitHub. Others can then get it from
+   there with their own assistant, and the agent knows how.
+
 ## What you get
 
 | | | | |
