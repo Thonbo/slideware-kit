@@ -92,8 +92,9 @@ For every slide, in the same edit batch:
 4. Leave thumbnails for the end and shoot them together (`rules/ship.md`).
 
 **Breadth first.** Every slide to "good" before polishing any one. Don't ask about wording: the source is the wording;
-with no source, write it and flag it. Don't render images mid-flow: use a placeholder and list each image with a
-one-line brief, then batch the renders through the deck's image tool.
+with no source, write it and flag it. Don't render images mid-flow: use a placeholder, list each image with a
+one-line brief in the markdown's Images section, then render them in one batch (`rules/images.md`, "Bulk
+generation": Codex through its tool call on the ChatGPT plan, never the API key; or the ElevenLabs MCP).
 
 ## 5. Check, then report
 `npm run build -w deck-<name>` once for the batch, then the checks and the report in `AGENTS.md`. Include the total

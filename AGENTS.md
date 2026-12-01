@@ -80,7 +80,7 @@ When the user asks (never on your own), and only after their yes:
 - **The cover contrasts with the slides**: it sits on the stage, so `--stage-background` must contrast with the card surface.
 - **Imports are rebuilt as live slides**, with the original page as the visual reference, not pasted as images (unless the user asks for the fast path).
 - **Decks hold content; the engine is shared.** A content task never edits `packages/slideware`. If a slide needs an engine change, say so. When the user agrees, make it, then build every deck (`npm run build:site`).
-- **Images** go through the image tool the user has set up (named in the deck's `CLAUDE.md`). No fonts or images in the repo without a licence that allows it.
+- **Images** are generated in one batch through the route the user already pays for (`rules/images.md`, "Bulk generation"). Codex: always `npm run image` (the Codex tool call on their ChatGPT plan), **never** `OPENAI_API_KEY` or the OpenAI Images API. No fonts or images in the repo without a licence that allows it.
 - **Never publish, deploy, push or commit without the user's explicit yes.** Building locally is fine.
 - **Secrets never go in the repo.** The pairing backend lives in `.env`, release signing in `speaker-app/signing.properties`, and passwords on the host. All three are git-ignored.
 
@@ -93,6 +93,7 @@ npm run build -w deck-<name>
 npm run build:site                        # every deck → site/public/<deck>/
 npm run pdfs                              # site/public/<deck>/deck.pdf
 npm run ae -- <comp.json> <out.ts>        # After Effects → GSAP
+npm run image -- <out.jpg> "<prompt>" [ref] # image via Codex on your ChatGPT plan (never the API key)
 npm run relay                             # local phone link (same Wi-Fi)
 npm run storybook                         # the design system at :6006
 ```

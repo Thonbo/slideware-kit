@@ -14,7 +14,8 @@
     "pdfs": "node scripts/render-pdfs.mjs",
     "serve:site": "node scripts/serve-site.mjs 8091",
     "ae": "node scripts/ae-to-gsap.mjs",
-    "covers": "node scripts/shoot-covers.mjs"
+    "covers": "node scripts/shoot-covers.mjs",
+    "image": "bash scripts/gen-image.sh"
   },
   "devDependencies": {
     "csstype": "^3.2.3",

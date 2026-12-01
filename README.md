@@ -105,6 +105,7 @@ npm run dev -w deck-my-talk                  # http://localhost:5199, ?preview=<
 npm run build:site                           # every deck → site/public/<deck>/ (any static host)
 npm run pdfs                                 # site/public/<deck>/deck.pdf
 npm run relay                                # local phone link on a shared Wi-Fi
+npm run image -- <out.jpg> "<prompt>"          # image via Codex on your ChatGPT plan (never the API key)
 npm run storybook                            # the design system at :6006
 ```
 
