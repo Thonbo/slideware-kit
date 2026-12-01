@@ -2,6 +2,12 @@
 
 ## The canvas
 - Slides are designed at **1920x1080** and scaled to the card. The card can be wider or taller than 16:9; `useSlideArea()` gives its real size in slide units.
+- **Images that touch an edge reach the card's real edge**, not the 1920x1080 frame. Size and place them with
+  `useSlideArea()` (overhang `(area.w - 1920) / 2` and `(area.h - 1080) / 2`), crop with `object-fit: cover`,
+  and stop two things from clipping them: no `overflow: hidden` on the slide's wrapper (the card clips at its
+  real edge) and `maxWidth`/`maxHeight: 'none'` on the image (the global `img` rule caps it). Patterns:
+  `decks/_template` slides 04 (full-bleed) and 06 (image + text). Check at 2000x860 and 800x700 in the full
+  deck, not only `?preview=`. A framed image inside the slide needs none of this.
 - Default slide padding is 120 px. The logo sits **40 px from the outer slide edge**, bottom-left, not from the padding box.
 - Keep titles in design-area pixels. Never use `vw` or `clamp()` inside a slide.
 
