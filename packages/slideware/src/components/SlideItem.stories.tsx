@@ -1,12 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SlideItem } from './SlideItem'
 
-const meta: Meta<typeof SlideItem> = {
-  title: 'Components/SlideItem',
+const meta = {
+  title: 'Slides/SlideItem',
   component: SlideItem,
-  args: { label: 'Section label', heading: 'One idea,\nstated plainly.', statementLabel: 'Remember', statementText: 'The line the room should leave with' },
-}
+  parameters: {
+    layout: 'centered',
+    backgrounds: { default: 'slide', values: [{ name: 'slide', value: '#f8f8f7' }] },
+  },
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{
+        width: 1440,
+        height: 840,
+        display: 'flex',
+        alignItems: 'center',
+        padding: '120px 240px',
+        overflow: 'hidden',
+      }}>
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof SlideItem>
+
 export default meta
-export const Default: StoryObj<typeof SlideItem> = {}
-export const WithGhostNumber: StoryObj<typeof SlideItem> = { args: { ghostNumber: 3 } }
-export const NoStatementLabel: StoryObj<typeof SlideItem> = { args: { statementLabel: undefined } }
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    ghostNumber: 1,
+    label: 'Blank Canvas',
+    heading: 'Prompt the vision / style',
+    statementLabel: 'WHY',
+    statementText: 'Quickstart: "The System", start small',
+  },
+}

@@ -8,6 +8,7 @@ import { slidewareConfig } from '../vite'
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx|mdx)'],
   framework: { name: '@storybook/react-vite', options: {} },
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   // The engine's fonts.css loads /fonts/… (each deck serves the template's fonts there).
   staticDirs: [{ from: '../../../decks/_template/public/fonts', to: '/fonts' }],
   viteFinal: async base => {

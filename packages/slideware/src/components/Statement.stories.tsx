@@ -1,12 +1,41 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Statement } from './Statement'
 
-const meta: Meta<typeof Statement> = {
-  title: 'Components/Statement',
+const meta = {
+  title: 'Slides/Statement',
   component: Statement,
-  args: { label: 'Remember', text: 'The line the room should leave with.' },
-  decorators: [Story => <div style={{ width: 1100 }}><Story /></div>],
-}
+  parameters: {
+    layout: 'padded',
+    backgrounds: { default: 'slide', values: [{ name: 'slide', value: '#f8f8f7' }] },
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    text: { control: 'text' },
+  },
+} satisfies Meta<typeof Statement>
+
 export default meta
-export const WithLabel: StoryObj<typeof Statement> = {}
-export const NoLabel: StoryObj<typeof Statement> = { args: { label: undefined } }
+type Story = StoryObj<typeof meta>
+
+/** Label baseline-aligned with single-line body text. */
+export const Default: Story = {
+  args: {
+    label: 'BY',
+    text: 'Philip Illum Thonbo',
+  },
+}
+
+/** Label baseline stays on the first line when body wraps to two lines. */
+export const MultiLine: Story = {
+  args: {
+    label: 'WHY',
+    text: 'FASTER TOKENS, STYLES,\nSCREENS, COMPONENTS',
+  },
+}
+
+/** Label-less variant for standalone body statements. */
+export const WithoutLabel: Story = {
+  args: {
+    text: 'Priorities | Data | Design | Architecture',
+  },
+}

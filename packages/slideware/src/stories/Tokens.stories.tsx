@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
  * (paintbrush) and every swatch, size and font below follows: that is the whole
  * "bring your own design system" idea. Slides use these variables only, never raw values.
  */
-const meta: Meta = { title: 'Foundations/Tokens', parameters: { layout: 'fullscreen' } }
+const meta: Meta = { title: 'Foundation/Theme tokens', parameters: { layout: 'fullscreen' } }
 export default meta
 
 const label = { fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--color-text-secondary)' } as const

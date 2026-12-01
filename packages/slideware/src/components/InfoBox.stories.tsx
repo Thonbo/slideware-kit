@@ -2,19 +2,30 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { InfoBox } from './InfoBox'
 
 const meta: Meta<typeof InfoBox> = {
-  title: 'Components/InfoBox',
+  title: 'Components/Info Box',
   component: InfoBox,
-  args: { number: '01', children: 'A numbered callout.' },
-  decorators: [Story => <div style={{ width: 760 }}><Story /></div>],
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 1000, padding: 40 }}>
+        <Story />
+      </div>
+    ),
+  ],
 }
+
 export default meta
-export const Single: StoryObj<typeof InfoBox> = {}
-export const List: StoryObj<typeof InfoBox> = {
-  render: () => (
-    <div style={{ width: 760, display: 'grid', gap: 24 }}>
-      <InfoBox number="01">Export the comp as JSON.</InfoBox>
-      <InfoBox number="02">Convert it with one command.</InfoBox>
-      <InfoBox number="03">Play it as a build step.</InfoBox>
-    </div>
-  ),
+type Story = StoryObj<typeof InfoBox>
+
+export const Default: Story = {
+  args: {
+    number: '01',
+    children: (
+      <>
+        LLM's need a lot of structure and description
+        <br />
+        That takes a lot of time and effort
+      </>
+    ),
+  },
 }

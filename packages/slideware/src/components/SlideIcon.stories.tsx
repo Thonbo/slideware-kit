@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SlideIcon } from './SlideIcon'
 
 const meta: Meta<typeof SlideIcon> = {
-  title: 'Components/SlideIcon',
+  title: 'Slides/SlideIcon',
   component: SlideIcon,
   args: { icon: 'telescope' },
   argTypes: {
