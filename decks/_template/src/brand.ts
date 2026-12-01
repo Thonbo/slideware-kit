@@ -15,5 +15,7 @@ export const BRAND = {
   /** Accent used for the full-stop in the wordmark. Falls back to the theme emphasis colour. */
   wordmarkAccent: 'var(--color-emphasis)',
   /** Language of the speaker notes. The deck chrome is English. */
+  /** Show the "Next Theme" button in the control bar. Off by default; on here because the template demos live theme switching. */
+  themeSwitcher: true,
   notesLang: 'en' as 'en' | 'da',
 } as const

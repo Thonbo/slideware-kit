@@ -1,4 +1,5 @@
 import type { SlideRegistryEntry } from '@engine/types'
+import { asset } from '@engine/asset'
 import { SPEAKER_NOTES } from './speaker-notes'
 
 /**
@@ -33,19 +34,59 @@ const entry = (
   ...opts,
 })
 
+const thumb = (id: string) => ({ thumbnail: asset(`thumbs/${id}.jpg`) })
+
 const allSlides: SlideRegistryEntry[] = [
   entry('01-statement', 'Statement', () => import('../slides/01-statement'), 'Opening', {
     presenter: { estimatedDuration: 60, cues: ['Let the headline sink in'] },
+    ...thumb('01-statement'),
   }),
   entry('02-big-number', 'Big number', () => import('../slides/02-big-number'), 'Opening', {
     transitionPreset: 'card-stack',
     presenter: { estimatedDuration: 45 },
+    ...thumb('02-big-number'),
   }),
-  entry('03-builds', 'Builds', () => import('../slides/03-builds'), 'Body', {
-    presenter: { estimatedDuration: 90, cues: ['Three clicks, then onward'] },
+  entry('05-framed-image', 'Framed image', () => import('../slides/05-framed-image'), 'Layouts', {
+    presenter: { estimatedDuration: 45 },
+    ...thumb('05-framed-image'),
   }),
-  entry('04-full-bleed-photo', 'Full-bleed photo', () => import('../slides/04-full-bleed-photo'), 'Body', {
+  entry('06-image-text', 'Image + text', () => import('../slides/06-image-text'), 'Layouts', {
+    presenter: { estimatedDuration: 45 },
+    ...thumb('06-image-text'),
+  }),
+  entry('07-components', 'Components', () => import('../slides/07-components'), 'Layouts', {
+    presenter: { estimatedDuration: 60 },
+    ...thumb('07-components'),
+  }),
+  entry('04-full-bleed-photo', 'Full-bleed photo', () => import('../slides/04-full-bleed-photo'), 'Layouts', {
     performance: { weight: 'medium', hasSafeMode: false },
+    presenter: { estimatedDuration: 30 },
+    ...thumb('04-full-bleed-photo'),
+  }),
+  entry('03-builds', 'Builds', () => import('../slides/03-builds'), 'Builds', {
+    presenter: { estimatedDuration: 90, cues: ['Three clicks, then onward'] },
+    ...thumb('03-builds'),
+  }),
+  entry('08-morph', 'Morph', () => import('../slides/08-morph'), 'Builds', {
+    presenter: { estimatedDuration: 75, cues: ['Two clicks, three states'] },
+    ...thumb('08-morph'),
+  }),
+  entry('09-chart-draw', 'Chart draw-in', () => import('../slides/09-chart-draw'), 'Builds', {
+    presenter: { estimatedDuration: 75, cues: ['Two clicks: bars, then line'] },
+    ...thumb('09-chart-draw'),
+  }),
+  entry('10-after-effects', 'After Effects', () => import('../slides/10-after-effects'), 'Builds', {
+    performance: { weight: 'medium', hasSafeMode: false },
+    presenter: { estimatedDuration: 75, cues: ['One click plays the comp'] },
+    ...thumb('10-after-effects'),
+  }),
+  entry('11-own-design-system', 'Design system', () => import('../slides/11-own-design-system'), 'Design system', {
+    presenter: { estimatedDuration: 90, cues: ['Press Next Theme two or three times'] },
+    ...thumb('11-own-design-system'),
+  }),
+  entry('12-closing', 'Closing', () => import('../slides/12-closing'), 'Close', {
+    presenter: { estimatedDuration: 30 },
+    ...thumb('12-closing'),
   }),
 ]
 
