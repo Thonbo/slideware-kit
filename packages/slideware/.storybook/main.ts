@@ -8,6 +8,8 @@ import { slidewareConfig } from '../vite'
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx|mdx)'],
   framework: { name: '@storybook/react-vite', options: {} },
+  // The engine's fonts.css loads /fonts/… (each deck serves the template's fonts there).
+  staticDirs: [{ from: '../../../decks/_template/public/fonts', to: '/fonts' }],
   viteFinal: async base => {
     const { plugins, resolve: r } = slidewareConfig(resolve(dirname(fileURLToPath(import.meta.url)), '../../../decks/_template'))
     return mergeConfig(base, { plugins: plugins?.filter((p: any) => p && p.name !== 'vite:react-babel'), resolve: r })

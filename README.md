@@ -9,7 +9,7 @@ come with a presenter view and a phone clicker.
 
 ![Slideware template deck playing through its slides](docs/img/demo.gif)
 
-**[▶ Try the live demo](https://slides.thonbo.com/slideware-template/)** · **[Start page](https://slides.thonbo.com/slideware/)** · **[Phone app](https://github.com/Thonbo/slideware-kit/releases/latest)**
+**[▶ Try the live demo](https://slides.thonbo.com/slideware-template/)** · **[Start page](https://slides.thonbo.com/slideware/)** · **[Design system](https://slides.thonbo.com/slideware/storybook/)** · **[Phone app](https://github.com/Thonbo/slideware-kit/releases/latest)**
 
 ## Start here
 1. Open your AI assistant: **Claude Code**, **Codex** or **GitHub Copilot**.
@@ -51,6 +51,7 @@ and never publishes anything without your yes.
 | ![Components](decks/_template/public/thumbs/07-components.jpg)<br>**Headlines and labels** | ![Full-bleed photo](decks/_template/public/thumbs/04-full-bleed-photo.jpg)<br>**Full-bleed photo** | ![Builds](decks/_template/public/thumbs/03-builds.jpg)<br>**Step-by-step reveal** | ![Morph](decks/_template/public/thumbs/08-morph.jpg)<br>**Morph between states** |
 | ![Chart](decks/_template/public/thumbs/09-chart-draw.jpg)<br>**Chart that draws in** | ![After Effects](decks/_template/public/thumbs/10-after-effects.jpg)<br>**After Effects motion** | ![Design system](decks/_template/public/thumbs/11-own-design-system.jpg)<br>**Your own look** | ![Closing](decks/_template/public/thumbs/12-closing.jpg)<br>**Closing** |
 
+- **A design system you can see.** Colours, type, spacing and every component in **[Storybook](https://slides.thonbo.com/slideware/storybook/)**. Switch the theme and everything follows; your brand becomes one more theme.
 - **Real slides, not screenshots.** Live text and diagrams that stay sharp on any screen.
 - **Motion.** Cinematic transitions between slides, and step-by-step animation inside a slide.
 - **A presenter view** with your notes, the next slide and a timer.
