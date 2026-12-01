@@ -1,6 +1,6 @@
 # DESIGN.md — Complete Design System Reference
 
-This is the single source of truth for every design decision in the default Slideware look — from the feeling of the thing down to individual pixel values. Written for humans and AI alike.
+Background notes on the default Slideware look, mainly for AI agents: the intent behind it, down to pixel values. **This file is not the design system.** The design system is the `@thonbo/slideware` package (`tokens.css`, `src/components/`), and Storybook is where it is seen and checked. When the two disagree, the package wins.
 
 ---
 

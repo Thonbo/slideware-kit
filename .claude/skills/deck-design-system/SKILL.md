@@ -5,22 +5,28 @@ description: Create or change a Slideware design system — Figma variables → 
 
 # Design system workflow
 
-**Figma → tokens → package theme → Storybook → slides.** Components are verified in Storybook before any slide uses them.
+**Figma → tokens → package theme → Storybook → slides.** The design system *is* the `@thonbo/slideware` package
+(themes in `tokens.css`, components in `src/components/`), and **Storybook is how it is seen and checked**. A Markdown
+file is never the design system: write notes only as an aid for agents, never as the deliverable.
+Components are verified in Storybook before any slide uses them.
 
 ## A new theme (brand look)
-1. **Source.** Figma variables (Figma MCP `get_variable_defs`) or a brand guide. Save `design-systems/<name>/tokens.json` (W3C DTCG) and a `DESIGN.md`: feel, palette with roles, type pair, motion, do/don't.
+1. **Source.** Figma variables (Figma MCP `get_variable_defs`) or a brand guide. Save `design-systems/<name>/tokens.json` (W3C DTCG), the raw input for the theme.
 2. **Theme class.** Add one `html.theme-<id> { … }` block to `packages/slideware/src/styles/tokens.css`. It overrides the **semantic layer only**:
    - surfaces, text ×3, border ×2, emphasis ×2, accent tint
    - card background, border, shadow, radius
    - `--stage-background` and `--cover-text-*`. **The stage must contrast with the card surface.** The cover sits on the stage, and the stage frames every card. Use a dark stage behind light cards, or the reverse.
    - font families (`--font-display`, `--font-sans`, `--font-ghost*`)
 3. **Fonts.** Free faces as woff2 in `public/fonts` with `@font-face` in `fonts.css`. Never commit licensed fonts; name the free fallback.
-4. **Register** it in the deck's `theme-registry.ts` and set `DEFAULT_THEME_ID`.
-5. **Check** cover + statement + big number + photo slides with `?preview=`, and contrast on the accent: an accent too light for text must not be used for text.
+4. **Storybook.** Add the id to `THEMES` in `packages/slideware/.storybook/preview.tsx`, run `npm run storybook`, and switch
+   to it with the paintbrush: every story (Foundation/Theme tokens, Slides, Components, UI) must hold up. This is the review
+   the owner signs off, not a document.
+5. **Register** it in the deck's `theme-registry.ts` and set `DEFAULT_THEME_ID`.
+6. **Check** cover + statement + big number + photo slides with `?preview=`, and contrast on the accent: an accent too light for text must not be used for text.
 
 Type scale stays at four sizes ≥ 28 px unless the system says otherwise (`rules/layout-and-type.md`).
 
-When the owner wants to *choose* a look: offer three complete systems on one page (palette, type pair, scale, sample slides).
+When the owner wants to *choose* a look: build three themes and show them side by side in Storybook and on the template deck's sample slides.
 
 ## A new component
 1. Figma: `get_design_context` + `get_screenshot` for the component node.
