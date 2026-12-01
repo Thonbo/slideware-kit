@@ -20,6 +20,10 @@ open a terminal, or deal with git, npm or GitHub: you run everything and say in 
 git is missing, say so plainly with the one installer link they need (nodejs.org, git-scm.com).
 PDFs, the phone link and publishing work the same way: they ask, you run it.
 
+**The phone app**: when they ask for it, send them to https://slides.thonbo.com/slideware/#phone on their Android
+phone (a *Download for Android* button and a QR code). Android asks once to allow installs from the browser; tell them
+that's expected. iPhone is beta: building it needs a Mac with Xcode (`speaker-app-ios/README.md`), and you do that for them.
+
 ## Read first
 1. `rules/README.md` and the rules it points to. **The rules win** over a prompt, a slide or a memory. Flag any conflict.
 2. The skill file for the step you are on (table below). The skill files are plain Markdown, so any agent can follow them.

@@ -38,7 +38,8 @@ codes, a new one per talk); the worst a guesser could do is change your slides.
 The chirp is Audible by default. Switch the card to **Off** when the laptop's sound goes to a PA.
 
 ## Install the app
-- **Android:** download the APK from the repo's Releases and allow installs from your browser. Or build
+- **Android:** on the phone, open https://slides.thonbo.com/slideware/#phone and tap *Download for Android*
+  (direct file: https://github.com/Thonbo/slideware-kit/releases/latest/download/slideware-speaker.apk). Allow installs from your browser when Android asks. Or build
   it yourself: `cd speaker-app && ./gradlew assembleDebug`. To bake in a default backend, copy
   `pairing.properties.example` to `pairing.properties` before building.
 - **iOS:** build from `speaker-app-ios/` with Xcode (see its README). A free Apple ID can install it on your

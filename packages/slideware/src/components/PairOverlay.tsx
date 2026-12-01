@@ -138,6 +138,12 @@ export function PairOverlay({ code, status, phone, onClose, onNewCode, direct = 
           Open <strong style={{ color: '#efebe5', fontWeight: 500 }}>Slideware Speaker</strong> near the laptop and it pairs by sound,
           or scan the QR, or type the code. Works on any network.
         </p>
+        <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.5, color: '#9a948c' }}>
+          No app yet? Get it at{' '}
+          <a href="https://slides.thonbo.com/slideware/#phone" target="_blank" rel="noreferrer" style={{ color: '#efebe5', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            slides.thonbo.com/slideware
+          </a>
+        </p>
         <div
           aria-live="polite"
           style={{

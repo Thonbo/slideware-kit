@@ -9,7 +9,7 @@ come with a presenter view and a phone clicker.
 
 ![Slideware template deck playing through its slides](docs/img/demo.gif)
 
-**[▶ Try the live demo](https://slides.thonbo.com/slideware-template/)** · **[Start page](https://slides.thonbo.com/slideware/)** · **[Design system](https://slides.thonbo.com/slideware/storybook/)** · **[Phone app](https://github.com/Thonbo/slideware-kit/releases/latest)**
+**[▶ Try the live demo](https://slides.thonbo.com/slideware-template/)** · **[Start page](https://slides.thonbo.com/slideware/)** · **[Design system](https://slides.thonbo.com/slideware/storybook/)** · **[Phone app](https://slides.thonbo.com/slideware/#phone)**
 
 ## Start here
 1. Open your AI assistant: **Claude Code**, **Codex** or **GitHub Copilot**.
@@ -74,9 +74,13 @@ and never publishes anything without your yes.
 | F | Full screen |
 | Q | Connect your phone |
 
-**The phone app.** Download it from the **[releases page](https://github.com/Thonbo/slideware-kit/releases/latest)**
-onto your Android phone, press **Q** in the deck, and scan the code. Hold *Point* in the app and turn
-your wrist to aim the laser.
+**The phone app.** On your Android phone, open **[slides.thonbo.com/slideware](https://slides.thonbo.com/slideware/#phone)**
+and tap *Download for Android* (or download the **[app file](https://github.com/Thonbo/slideware-kit/releases/latest/download/slideware-speaker.apk)** directly). Android asks once to allow
+installs from your browser, because the app isn't in the Play Store. Then press **Q** in the deck and scan the code. Hold *Point* in the app and turn your
+wrist to aim the laser.
+
+**iPhone:** the app is in beta and not in the App Store yet. Ask your assistant to *"install the phone app on my iPhone"*;
+it needs a Mac with Xcode, and it will walk you through it.
 
 ## Good to know
 - **Your words stay yours.** Text is copied word for word, typos included; your assistant lists them so you can fix them in your original.
