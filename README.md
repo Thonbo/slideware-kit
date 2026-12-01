@@ -50,8 +50,8 @@ Phone: `docs/phone-link.md`.
   and full-image slides crop to fill.
 - **Time.** Every slide carries an estimated duration. Plan for about 85% of your slot.
 - **The phone link needs a meeting point.** On the same network the phone and laptop talk directly
-  (WebRTC, no server). Across networks they meet in a pairing room: the shared default server, your own
-  free Supabase project, or `npm run relay` on a shared Wi-Fi. Test with your real phone in the real room.
+  (WebRTC, no server). Across networks they meet in a pairing room: your own free Supabase project
+  (five minutes, `docs/phone-link.md`), or `npm run relay` on a shared Wi-Fi. Test with your real phone in the real room.
 - **iOS is beta.** The iPhone app builds and pairs, but has had far less stage time than Android.
 - **Fonts and images.** Licensed fonts are never committed; you add them to your own deck. Generated images
   go through whichever image tool you use, named in the deck's `CLAUDE.md`.
