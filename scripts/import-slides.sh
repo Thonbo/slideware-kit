@@ -23,4 +23,4 @@ pdftoppm -jpeg -jpegopt quality=86 -scale-to-x 1920 -scale-to-y -1 "$PDF" "$TMP/
 i=0; for f in $(ls "$TMP"/p-*.jpg | sort -V); do i=$((i+1)); NN=$(printf '%02d' $i); mv "$f" "$OUT/$PREFIX-$NN.jpg"
   pdftotext -f $i -l $i -layout "$PDF" "$OUT/$PREFIX-text/$NN.txt"; done
 rm -rf "$TMP"
-echo "✓ $i pages → $OUT/$PREFIX-NN.jpg (+ text). Next: the deck-import skill."
+echo "✓ $i pages → $OUT/$PREFIX-NN.jpg (+ text). Next: the deck-content skill."

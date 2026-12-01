@@ -11,7 +11,7 @@ already approved. Keep reports short and don't explain craft.
 ## Before writing anything
 1. `AGENTS.md` (boundaries, done means) and `rules/README.md` with the rules it points to.
 2. The deck's `CLAUDE.md`: source of truth, design system, notes language.
-3. `.claude/skills/deck-content-fast/SKILL.md`. It is your method. Add `deck-builds` for builds and `deck-import` for imports.
+3. `.claude/skills/deck-content/SKILL.md`. It is your method. Add `deck-builds` for builds.
 4. The deck's `slide-registry.ts`, `speaker-notes.ts` and one or two existing slides, to match conventions.
 
 ## What is different for you

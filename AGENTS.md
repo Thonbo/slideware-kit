@@ -41,14 +41,10 @@ Then:
 
 | What you were given or asked | Read and follow (`.claude/skills/<name>/SKILL.md`) |
 |---|---|
-| No deck yet | `deck-new` |
-| `.pptx`, `.key`, `.pdf` | `deck-import` (`bash scripts/import-slides.sh <file> <deck>`; Keynote needs a Mac, PowerPoint needs LibreOffice) |
-| A figma.com link | `deck-import`, Figma path. Needs a Figma connection; without one, ask for a PDF export |
-| Manuscript, notes, transcript, outline | `deck-content-fast` |
-| Just an idea | `deck-content-fast`, with you drafting the outline; flag everything you wrote yourself |
+| No deck yet, or any source: `.pptx`, `.key`, `.pdf`, a figma.com link, a manuscript, notes, a transcript, an outline, just an idea | `deck-content` (it creates the deck, brings the source in, outlines, writes slides and notes) |
 | "Animate", "build", "reveal", an After Effects `.json` | `deck-builds` |
 | "New look", "our brand", tokens, a component | `deck-design-system` |
-| Notes, manuscript into notes, timing | `deck-speaker-notes` |
+| Notes, manuscript into notes, timing | `deck-content` §4 and `rules/speaker-notes.md` |
 | Present, phone, clicker, PDF, publish | `deck-ship` |
 | Unsure where code belongs | `deck-structure` |
 
