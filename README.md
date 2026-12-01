@@ -23,9 +23,12 @@ npm install
 npm run new -- my-talk "My Talk" default     # themes: default, dark-orange, modernist
 npm run dev -w deck-my-talk                  # http://localhost:5199
 ```
-Then open Claude Code in this folder and say what you want: *"Turn `~/Downloads/talk.pptx` into
-the my-talk deck"*, *"Make ten slides from these notes"*, *"Build this diagram up one step at a time"*.
-The `slideware` skill is the entry point; Claude routes to the detailed skills from there.
+Then open Claude Code in this folder and talk to the **deck-master** agent (`@deck-master`, or just ask):
+*"Turn `~/Downloads/talk.pptx` into a deck"*, *"Use my Figma deck: <link>"*, *"Make ten slides from these
+notes"*, *"Build this diagram up one step at a time"*. It works out the source, creates the deck if there is
+none, asks its questions once (source, theme, slot length, languages), shows an outline, then writes,
+previews and reports. It never publishes without your yes. The `slideware` skill holds the same method
+if you'd rather work without the agent.
 
 The engine and design system are the workspace package `@thonbo/slideware` in `packages/slideware`.
 You use them by cloning this repo: every deck imports them from the workspace. They are not published to npm.
@@ -67,7 +70,7 @@ Phone: `docs/phone-link.md`.
 | `decks/_template/` | What `npm run new` copies: brand, cover and example patterns |
 | `rules/` | The craft rules every deck follows. Start at `rules/README.md` |
 | `.claude/skills/` | `slideware` (start here) · `deck-new` · `deck-import` · `deck-content-fast` · `deck-builds` · `deck-speaker-notes` · `deck-design-system` · `deck-structure` · `deck-ship` |
-| `.claude/agents/deck-producer.md` | A content agent for batches of slides |
+| `.claude/agents/` | `deck-master` (start here: any source → finished deck) · `deck-producer` (batches of slides) |
 | `speaker-app/` · `speaker-app-ios/` | The phone apps (Android in Kotlin, iOS in SwiftUI) |
 | `relay/` | The local same-Wi-Fi relay |
 | `scripts/` | New deck, import, After Effects → GSAP, site build, PDFs, covers |
