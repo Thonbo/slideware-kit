@@ -28,8 +28,8 @@ android {
         applicationId = "com.thonbo.slideware.speaker"
         minSdk = 26
         targetSdk = 33
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
         buildConfigField("String", "PAIR_SUPABASE_URL", "\"${pairing("PAIR_SUPABASE_URL")}\"")
         buildConfigField("String", "PAIR_SUPABASE_KEY", "\"${pairing("PAIR_SUPABASE_KEY")}\"")
         buildConfigField("String", "PAIR_LINK_HOST", "\"${pairing("PAIR_LINK_HOST")}\"")

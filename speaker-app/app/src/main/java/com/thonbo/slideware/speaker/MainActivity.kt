@@ -286,8 +286,10 @@ class MainActivity : ComponentActivity() {
      * Anything else (another QR) is ignored.
      */
     private fun handlePairUri(data: Uri): Boolean {
-        val host = BuildConfig.PAIR_LINK_HOST
-        val isPair = (host.isNotEmpty() && data.scheme == "https" && data.host == host && data.path?.startsWith("/pair") == true) ||
+        // Any deck's pairing page (https://<its domain>/pair/?c=…), from the in-app scanner or an App Link,
+        // and the slideware:// deep link. The link only ever carries a room code, the room's public
+        // backend and a direct-link offer, so accepting it from any domain is safe.
+        val isPair = (data.scheme == "https" && data.path?.startsWith("/pair") == true && data.getQueryParameter("c") != null) ||
             (data.scheme == "slideware" && data.host == "pair")
         if (!isPair) return false
         val code = RelayClient.normalizeCode(data.getQueryParameter("c") ?: return false)
