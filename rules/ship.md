@@ -7,7 +7,7 @@
 - [ ] Builds step forward and back cleanly, and Back from the next slide lands on the built state
 
 ## Thumbnails
-`public/thumbs/NN.jpg` are 480x310 screenshots of the live slide at a 1728x1117 window via `?preview=<id>`.
+`public/thumbs/<slide-id>.jpg`, 640x360 screenshots of the live slide via `?preview=<id>` (the registry's `thumb()` reads them).
 Regenerate them when slides change. Never re-shoot parked slides, because their `?preview` is an error page.
 
 ## Before the talk

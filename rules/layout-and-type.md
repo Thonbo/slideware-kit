@@ -2,12 +2,6 @@
 
 ## The canvas
 - Slides are designed at **1920x1080** and scaled to the card. The card can be wider or taller than 16:9; `useSlideArea()` gives its real size in slide units.
-- **Images that touch an edge reach the card's real edge**, not the 1920x1080 frame. Size and place them with
-  `useSlideArea()` (overhang `(area.w - 1920) / 2` and `(area.h - 1080) / 2`), crop with `object-fit: cover`,
-  and stop two things from clipping them: no `overflow: hidden` on the slide's wrapper (the card clips at its
-  real edge) and `maxWidth`/`maxHeight: 'none'` on the image (the global `img` rule caps it). Patterns:
-  `decks/_template` slides 04 (full-bleed) and 06 (image + text). Check at 2000x860 and 800x700 in the full
-  deck, not only `?preview=`. A framed image inside the slide needs none of this.
 - Default slide padding is 120 px. The logo sits **40 px from the outer slide edge**, bottom-left, not from the padding box.
 - Keep titles in design-area pixels. Never use `vw` or `clamp()` inside a slide.
 
@@ -37,11 +31,11 @@ a geometric sans (Montserrat or Poppins).
 - One accent per slide. The accent marks the single thing to look at.
 
 ## Full-image slides
-They must fill the card at **any** window shape. No bars, no white edges. There are two patterns:
-1. **Photo slides**: keep the designed box and grow it in fill mode about a pivot, only as far as the card needs. Place the picture at `((1920 - area.w)/2, (1080 - area.h)/2)` with size `area.w x area.h` (see `decks/_template/src/slides/04-full-bleed-photo.tsx`).
+Images that touch an edge reach the **card's real edge** at any window shape, not the 1920x1080 frame. No bars, no white edges.
+1. **Photo slides**: place the picture at `((1920 - area.w)/2, (1080 - area.h)/2)` with size `area.w x area.h` from `useSlideArea()`, and crop with `object-fit: cover`. Two things clip it if you let them: `overflow: hidden` on the slide's wrapper (the card clips at its real edge; keep the wrapper `visible`), and the global `img` max-width (set `maxWidth`/`maxHeight: 'none'`). Patterns: `decks/_template` slides 04 (full-bleed) and 06 (image + text).
 2. **Whole-frame slides** (Figma exports, chapter fronts): scale the frame uniformly to fit, and fill the rest of the card with the slide's background colour.
 
-Test every image slide at 16:9, 2000x860 and 800x700 with `?preview=<id>`.
+A framed image inside the slide needs none of this. Test every image slide at 16:9, 2000x860 and 800x700 in the full deck, not only `?preview=`, and resize the window while it is open.
 
 ## The cover and the stage
 The cover is not a card. It sits directly on the **stage**, the field behind every card,

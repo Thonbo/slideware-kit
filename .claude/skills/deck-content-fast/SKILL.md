@@ -12,7 +12,7 @@ From the material, produce a table and stop for one confirmation. Skip this step
 
 | # | Chapter | Pattern | Headline (the point, not the topic) | Notes gist | Time |
 
-Budget about 85% of the slot. One idea per slide. A heavy idea becomes one slide with builds, not three slides.
+Budget about 85% of the slot. One idea per slide (`rules/content.md`).
 
 ## 2. Patterns (pick one per slide)
 | Pattern | Use | Build from |
@@ -23,12 +23,18 @@ Budget about 85% of the slot. One idea per slide. A heavy idea becomes one slide
 | **Big number** | one figure | `02-big-number.tsx` |
 | **Builds / list** | 2–4 points revealed in turn | `03-builds.tsx` + `useInSlideNavigation` |
 | **Full-bleed photo** | an image carries it | `04-full-bleed-photo.tsx` (fills any window shape) |
+| **Framed image** | a picture in a frame, with a caption | `05-framed-image.tsx` |
+| **Image + text** | picture on one side, words on the other | `06-image-text.tsx` |
+| **Components** | label, statement, numbered callouts | `07-components.tsx` |
+| **Morph** | one object through states | `08-morph.tsx` (`deck-builds` §3) |
+| **Chart** | numbers that draw in | `09-chart-draw.tsx` |
+| **After Effects motion** | signature motion | `10-after-effects.tsx` (`deck-builds` §4) |
 | **Spec slide** | cards/columns from data | `SpecSlide` + a spec object (see `components/spec.ts`) |
 | **Diagram** | a process or system | live SVG, step-by-step builds (`deck-builds`) |
 | **Quote** | a voice from outside | Header + large display text + credit at label size |
 | **Screenshot** | product evidence | image in a card with `Lightbox` to zoom |
 
-Can't find a fit? Make a new pattern **once** as a package component, and add an example to `decks/_template`.
+All of these are in `decks/_template/src/slides/`. Can't find a fit? Make a new pattern **once** as a package component, and add an example to `decks/_template`.
 
 ## 3. Write each slide in one pass
 For every slide, in the same edit batch:
@@ -42,7 +48,7 @@ Use `entry()` in the registry. Number files in presentation order. Renumbering i
 ## 4. Check in batch
 - `npm run build` once for the whole batch.
 - `?preview=<id>` each new slide. Image slides at 16:9, 2000x860 and 800x700.
-- Shoot thumbnails at 1728x1117 → 480x310 into `public/thumbs/NN.jpg`.
+- Shoot thumbnails into `public/thumbs/<slide-id>.jpg` (see `rules/ship.md`).
 - Hand-off: list typos found in the source, the quoted lines you guessed in the notes, and the total time against the slot.
 
 ## Speed rules

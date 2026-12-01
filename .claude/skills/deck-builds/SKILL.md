@@ -28,7 +28,7 @@ Use this when a step is a choreographed sequence:
 Use this when Figma has a `BUILD - name` group with `01 - …`, `02 - …` frames:
 - One registry entry with `buildSteps`. Each Figma child is a state.
 - Give every element a stable semantic key across states (bubble, label, connector, actor).
-- Tween matching keys for 850 ms ease-in-out. Use ease-out for entrances and linear for fades. Headlines crossfade; connectors come in last.
+- Timings and easing: `rules/builds-and-motion.md`. The template's `08-morph.tsx` is a working example.
 - Implement with Motion's `layoutId` per key (or GSAP Flip): render the state for `step`, and let the library tween matching keys.
 
 ## 4. After Effects → GSAP

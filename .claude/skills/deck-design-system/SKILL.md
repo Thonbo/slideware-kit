@@ -5,13 +5,17 @@ description: Create or change a Slideware design system — Figma variables → 
 
 # Design system workflow
 
-**Figma → tokens → package theme → Storybook → slides.** The design system *is* the `@thonbo/slideware` package
-(themes in `tokens.css`, components in `src/components/`), and **Storybook is how it is seen and checked**. A Markdown
-file is never the design system: write notes only as an aid for agents, never as the deliverable.
+**Figma → tokens → package theme → Storybook → slides.** A design system has two halves, and an agent needs both:
+- **Soft context, `DESIGN.md`**: the look and feel, the soft values and the intent. What it is, how it should feel,
+  the principles, then colour, type, spacing and motion with their roles. The default look's is
+  `packages/slideware/src/design-system/DESIGN.md`; follow its structure.
+- **Hard context, the package and Storybook**: the theme class in `tokens.css` and the components, seen and checked
+  in Storybook (`npm run storybook`).
+
 Components are verified in Storybook before any slide uses them.
 
 ## A new theme (brand look)
-1. **Source.** Figma variables (Figma MCP `get_variable_defs`) or a brand guide. Save `design-systems/<name>/tokens.json` (W3C DTCG), the raw input for the theme.
+1. **Source.** Figma variables (Figma MCP `get_variable_defs`) or a brand guide. Save `design-systems/<name>/tokens.json` (W3C DTCG) and write its soft context, `design-systems/<name>/DESIGN.md`, in the same structure as the default's: vision and personality, how it should feel, principles, then colour, type, spacing and motion with roles, plus do and don't.
 2. **Theme class.** Add one `html.theme-<id> { … }` block to `packages/slideware/src/styles/tokens.css`. It overrides the **semantic layer only**:
    - surfaces, text ×3, border ×2, emphasis ×2, accent tint
    - card background, border, shadow, radius
@@ -20,7 +24,7 @@ Components are verified in Storybook before any slide uses them.
 3. **Fonts.** Free faces as woff2 in `public/fonts` with `@font-face` in `fonts.css`. Never commit licensed fonts; name the free fallback.
 4. **Storybook.** Add the id to `THEMES` in `packages/slideware/.storybook/preview.tsx`, run `npm run storybook`, and switch
    to it with the paintbrush: every story (Foundation/Theme tokens, Slides, Components, UI) must hold up. This is the review
-   the owner signs off, not a document.
+   the owner signs off, together with the DESIGN.md.
 5. **Register** it in the deck's `theme-registry.ts` and set `DEFAULT_THEME_ID`.
 6. **Check** cover + statement + big number + photo slides with `?preview=`, and contrast on the accent: an accent too light for text must not be used for text.
 

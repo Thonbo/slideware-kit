@@ -55,7 +55,7 @@ Engine aliases: `@engine/*`, `@components/*`, `@styles/*`, `@design-system/*`.
 | A theme | `styles/tokens.css` + `design-systems/<name>/` + the deck's theme-registry |
 | Key bindings, presenter, pen, relay protocol | `components/DeckStage.tsx`, `engine/presenter-sync.ts` |
 
-Engine changes reach every deck at once. Build `decks/_template` **and** each live deck before calling it done (`npm run build:all`).
+Engine changes reach every deck at once. Build `decks/_template` **and** each live deck before calling it done (`npm run build:site`).
 
 ## Routes (relative to base)
 `/` deck · `/notes` presenter window · `/export` capture view · `?preview=<id>` one slide · `?lang=da` · `?relay=host:port` phone link.

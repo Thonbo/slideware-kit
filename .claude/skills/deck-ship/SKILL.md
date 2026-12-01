@@ -15,30 +15,13 @@ cd decks/<name> && npm run dev     # or: npm run build && npm run preview  (offl
 A presenter remote paired to the laptop works with no setup: it sends PageDown/PageUp/`.`.
 
 ## Phone: speaker view + clicker
-The phone app (`speaker-app/` Android, `speaker-app-ios/` iOS) shows notes, the next slide, the timer
-and the clock. Volume down is next, volume up is back. Setup of the backend: `docs/phone-link.md`.
+The phone app (`speaker-app/` Android, `speaker-app-ios/` iOS, beta) shows notes, the next slide, the timer and
+the clock. Volume down is next, volume up is back. Hold **Point** to aim the laser.
 
-1. In the deck press **Q**. A card shows a QR code, a 6-character code, and plays a short chirp.
-2. **First time on a phone:** scan the QR with the camera. The QR also carries your backend, which the app
-   remembers. **After that:** just open the app near the laptop. It listens on its connect screen and pairs
-   when it hears the chirp. Or type the code.
-3. The card closes itself when the phone connects.
-
-Sound settings on the card: **Audible** (default, most reliable), **Ultrasonic** (opt-in, ~15–19.5 kHz; some
-people hear it as a painful whine, and projector/PA systems usually filter it), **Off** (QR or code only — use it
-when the laptop's sound goes to a room PA). The codec is ggwave (MIT), encoding `SLW:<CODE>`.
-
-**No internet at the venue:** `npm run relay` on the laptop (same Wi-Fi), open the deck with
-`?relay=localhost:8787`, and in the app choose the local relay and enter the address it prints.
-`PIN=4821 npm run relay` on shared Wi-Fi. On Android there is also a Bluetooth-keyboard clicker mode (no notes).
-
-### How the link stays robust (don't regress this)
-- The deck is the **only writer** of state. The phone sends commands; deck and projector cannot disagree.
-- Deck: joins its room with `self: true` and probes itself every 1 s. No echo for 3 s → it cannot hear the room → rejoin.
-- Phone: every command has an id and is resent until the deck **acks** it. A click older than 5 s is dropped,
-  never played late. No ack for 4 s → rejoin. The deck dedupes the last 50 ids.
-- Each deck keys its pairing state by its base path, so switching decks in one browser never re-joins the old room.
-- Test the link on a **real phone with real sound**, not only a simulated client.
+Press **Q** in the deck and scan the code with the phone. On the same network they connect directly; across
+networks they need a pairing room (a free Supabase project in `.env`) or `npm run relay` on a shared Wi-Fi.
+Setup, the sound chirp, offline use and the protocol: **`docs/phone-link.md`**. Why the link is built the way it
+is (acks, resends, self-probes): `docs/lessons.md`, "Phone link". Don't regress those.
 
 ## Publish: one static site, one folder per deck
 ```bash
@@ -55,8 +38,8 @@ an SPA fallback to `/<deck>/index.html`).
 - A deploy replaces the whole site, so always build and deploy everything together.
 - Before deploying: no source maps, `.env` files, keys or local `/Users/` paths in `site/public`.
 - Confidential decks go behind your host's password protection (or stay unpublished). The password never goes in the repo.
-- PDF hand-out: `node scripts/render-pdfs.mjs` renders each built deck, builds included, to `<deck>/deck.pdf`.
+- PDF hand-out: `npm run pdfs` renders each built deck, builds included, to `<deck>/deck.pdf`.
 
 ## Every deck has the full feature set
-Clicker keys (→ ← Space PageDown PageUp, `.`/B blank), presenter window (S), mouse laser (P or L; scroll or Shift+↑↓ for power),
-pen (Shift+P, E clears), page burn (Shift+X), slide map (M), fullscreen (F), wake lock, `?preview=<id>`, builds, and the phone link (Q). New decks get all of it from the engine.
+Clicker keys, presenter window, mouse laser, pen, page burn, slide map, fullscreen, wake lock, `?preview=<id>`,
+builds and the phone link all come from the engine. The key list is in `deck-structure` ("Keys").

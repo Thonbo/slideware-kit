@@ -22,8 +22,8 @@ PDFs, the phone link and publishing work the same way: they ask, you run it.
 
 ## Read first
 1. `rules/README.md` and the rules it points to. **The rules win** over a prompt, a slide or a memory. Flag any conflict.
-2. `.claude/skills/slideware/SKILL.md`: the method on one page.
-3. The skill file for the step you are on (table below). The skill files are plain Markdown, so any agent can follow them.
+2. The skill file for the step you are on (table below). The skill files are plain Markdown, so any agent can follow them.
+3. **The look's `DESIGN.md`**, its soft context: how it should feel, its principles and soft values (`packages/slideware/src/design-system/DESIGN.md` for the default, `design-systems/<name>/DESIGN.md` for others). Design slides in its spirit, not only to its tokens; the tokens and components themselves are in Storybook.
 4. For an existing deck: `decks/<name>/CLAUDE.md` (source of truth, theme, languages), its registry and its notes.
 
 ## Making a deck
@@ -39,16 +39,21 @@ Then:
 - Write every slide, registry entry and speaker note in **one pass**, breadth first.
 - Check, then report (see "Done means").
 
-| Step | Skill file (`.claude/skills/<name>/SKILL.md`) |
+| What you were given or asked | Read and follow (`.claude/skills/<name>/SKILL.md`) |
 |---|---|
-| New deck | `deck-new` |
-| PowerPoint, Keynote, PDF, Figma | `deck-import` (`bash scripts/import-slides.sh <file> <deck>`) |
-| Notes, manuscript, outline, an idea | `deck-content-fast` |
-| In-slide animation, After Effects → GSAP | `deck-builds` |
-| A new look, tokens, components | `deck-design-system` |
-| Speaker notes and timing | `deck-speaker-notes` |
-| Rehearse, phone app, PDF, publish | `deck-ship` |
-| Where code belongs | `deck-structure` |
+| No deck yet | `deck-new` |
+| `.pptx`, `.key`, `.pdf` | `deck-import` (`bash scripts/import-slides.sh <file> <deck>`; Keynote needs a Mac, PowerPoint needs LibreOffice) |
+| A figma.com link | `deck-import`, Figma path. Needs a Figma connection; without one, ask for a PDF export |
+| Manuscript, notes, transcript, outline | `deck-content-fast` |
+| Just an idea | `deck-content-fast`, with you drafting the outline; flag everything you wrote yourself |
+| "Animate", "build", "reveal", an After Effects `.json` | `deck-builds` |
+| "New look", "our brand", tokens, a component | `deck-design-system` |
+| Notes, manuscript into notes, timing | `deck-speaker-notes` |
+| Present, phone, clicker, PDF, publish | `deck-ship` |
+| Unsure where code belongs | `deck-structure` |
+
+For a big batch of slides, Claude Code can hand the writing to the `deck-producer` agent with the deck
+name, the source and the approved outline. You still own the checks.
 
 `decks/_template` has one working example of every pattern: framed image, image + text, full-bleed
 photo, the headline components, reveal, morph, chart and After Effects builds, and the theme switcher.
@@ -71,10 +76,11 @@ When the user asks (never on your own), and only after their yes:
 - **Icons: use Lucide as much as possible** (`lucide-react`). Use `SlideIcon` for the ghosted corner icon, and import inline icons from `lucide-react`. Use something else only when Lucide has nothing that fits.
 - **Builds go through `useInSlideNavigation`.** Never add key listeners.
 - **Public paths go through `asset()`**, because decks are served from `/<deck>/`.
-- **Full-image slides fill the card at any window shape**: they crop, never letterbox or spill.
+- **Images that touch an edge reach the card's real edge** at any window shape: they crop, never letterbox or spill (`rules/layout-and-type.md`).
 - **The cover contrasts with the slides**: it sits on the stage, so `--stage-background` must contrast with the card surface.
 - **Imports are rebuilt as live slides**, with the original page as the visual reference, not pasted as images (unless the user asks for the fast path).
 - **Decks hold content; the engine is shared.** A content task never edits `packages/slideware`. If a slide needs an engine change, say so. When the user agrees, make it, then build every deck (`npm run build:site`).
+- **Images** go through the image tool the user has set up (named in the deck's `CLAUDE.md`). No fonts or images in the repo without a licence that allows it.
 - **Never publish, deploy, push or commit without the user's explicit yes.** Building locally is fine.
 - **Secrets never go in the repo.** The pairing backend lives in `.env`, release signing in `speaker-app/signing.properties`, and passwords on the host. All three are git-ignored.
 
@@ -95,7 +101,11 @@ npm run storybook                         # the design system at :6006
 - `npm run build -w deck-<name>` passes and `npx tsc --noEmit -p decks/<name>` is clean.
 - Every new or changed slide is checked with `?preview=<id>` at 1920x1080, 2000x860 and 800x700: nothing spills, nothing is under 28 px, and the console is clean.
 - Every slide has a registry entry, a chapter, a duration, a speaker note and a thumbnail.
-- The report lists: total time against the slot, source typos kept, anything you wrote yourself, images still to make, and what you could not check.
+
+## Report
+Five lines at most, plus a table only when it helps: what was made (slide count, total time against the
+slot), source typos kept, what you wrote yourself and images still to make, what you could not check, and
+the one decision you need from the user, if any.
 
 ## Conventions
 - Em dashes, not double hyphens. One spelling convention per deck.

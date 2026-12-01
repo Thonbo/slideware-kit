@@ -10,7 +10,7 @@ import { SPEAKER_NOTES } from './speaker-notes'
  *   1. create src/slides/NN-name.tsx (default export a component)
  *   2. add an entry below, in presentation order
  *   3. add its note to speaker-notes.ts under the same id
- *   4. (optional) add a thumbnail at public/thumbs/NN.jpg for the M slide map
+ *   4. add a thumbnail at public/thumbs/<id>.jpg for the M slide map (rules/ship.md)
  *
  * Use `parked: true` to hide a slide without deleting it.
  * `chapter` groups slides in the M map; a new chapter starts where the value changes.

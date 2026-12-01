@@ -1,6 +1,8 @@
 # DESIGN.md — Complete Design System Reference
 
-Background notes on the default Slideware look, mainly for AI agents: the intent behind it, down to pixel values. **This file is not the design system.** The design system is the `@thonbo/slideware` package (`tokens.css`, `src/components/`), and Storybook is where it is seen and checked. When the two disagree, the package wins.
+The **soft context** of the default Slideware look: what it is, how it should feel, the principles and soft values behind it, down to the values they become. Written for humans and AI alike, so an agent designs in the spirit of the system and not only to its numbers.
+
+Its pair is the **hard context**: the tokens and components in `@thonbo/slideware`, seen and checked in Storybook. Together they are the design system. When a value here and the code disagree, the code is current; update this file.
 
 ---
 
