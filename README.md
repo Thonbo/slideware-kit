@@ -27,6 +27,9 @@ Then open Claude Code in this folder and say what you want: *"Turn `~/Downloads/
 the my-talk deck"*, *"Make ten slides from these notes"*, *"Build this diagram up one step at a time"*.
 The `slideware` skill is the entry point; Claude routes to the detailed skills from there.
 
+The engine and design system are the workspace package `@thonbo/slideware` in `packages/slideware`.
+You use them by cloning this repo: every deck imports them from the workspace. They are not published to npm.
+
 Publish: `npm run build:site`, then deploy `site/public/` to any static host.
 Phone: `docs/phone-link.md`.
 
