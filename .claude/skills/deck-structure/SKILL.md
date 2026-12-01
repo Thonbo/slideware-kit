@@ -62,7 +62,7 @@ Engine changes reach every deck at once. Build `decks/_template` **and** each li
 Decks are served from `/<deck>/`, so every public path must go through `asset('img/x.jpg')`.
 
 ## Keys
-→ ↓ Space PageDown next · ← ↑ PageUp back · S presenter · M map · B or . blank · P pen (E clears) · F fullscreen · Esc.
+→ ↓ Space PageDown next · ← ↑ PageUp back · S presenter · M map · B or . blank · P (or L) mouse laser, scroll or Shift+↑↓ for power · Shift+P pen (E clears) · Shift+X burn the page · F fullscreen · Esc.
 
 ## Presenter link
 The deck window is the **only writer** of state (`DeckState`: displayIndex, total, blanked, timer). Every other screen sends `Command`s (next, prev, goto, blank, timer).

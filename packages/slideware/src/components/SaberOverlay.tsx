@@ -48,11 +48,29 @@ export function SaberOverlay({
   subscribe,
   suspended,
   onLoop,
+  onGrow,
+  onLeave,
+  resetKey,
+  burnPage,
+  onBurnPage,
+  onPaper,
 }: {
   subscribe: (fn: (m: PointerMessage) => void) => () => void
   suspended: boolean
   /** A closed loop was burnt through at cutting power: its outline, 0..1 of the window. */
-  onLoop?: (poly: Array<[number, number]>) => void
+  onLoop?: (poly: Array<[number, number]>) => { id: number; box: [number, number, number, number] } | undefined
+  /** A burning hole edge has burnt further: hole `id` now has this outline (0..1 of the window). */
+  onGrow?: (id: number, poly: Array<[number, number]>) => void
+  /** The slide is changing: the burnt card's char (an image covering it, or null) for the card to carry away. Returns that card. */
+  onLeave?: (charUrl: string | null) => HTMLElement | undefined
+  /** Changes on every slide change: the fire fades out, the card carries its char away. */
+  resetKey?: unknown
+  /** The page burn: changes each time the whole page should be set alight (from a random corner or side). */
+  burnPage?: number
+  /** The card to burn (its box, 0..1 of the window), or undefined when there is no paper card. */
+  onBurnPage?: () => [number, number, number, number] | undefined
+  /** The paper still standing during a page burn, as an image for the card's mask. */
+  onPaper?: (url: string) => void
 }) {
   const glRef = useRef<HTMLCanvasElement>(null)
   const sparkRef = useRef<HTMLCanvasElement>(null)
@@ -61,6 +79,58 @@ export function SaberOverlay({
   suspendedRef.current = suspended
   const onLoopRef = useRef(onLoop)
   onLoopRef.current = onLoop
+  const onGrowRef = useRef(onGrow)
+  onGrowRef.current = onGrow
+  const onLeaveRef = useRef(onLeave)
+  onLeaveRef.current = onLeave
+  const onBurnPageRef = useRef(onBurnPage)
+  onBurnPageRef.current = onBurnPage
+  const onPaperRef = useRef(onPaper)
+  onPaperRef.current = onPaper
+  const burnRef = useRef<(() => void) | null>(null)
+  // Forgets the blade's recent path (its scorch line is redrawn from it every frame).
+  const forgetRef = useRef<(() => void) | null>(null)
+  useEffect(() => { if (burnPage) burnRef.current?.() }, [burnPage])
+  const fxRef = useRef<SaberFx | null>(null)
+  // A new slide: put every fire out.
+  // A new slide: the burnt card flies off carrying its char (baked onto it). The flames, smoke and
+  // sparks are drawn over the window, so while they die out they ride along with that card (the
+  // same move and scale, frame by frame), then everything is cleared.
+  const fadeRef = useRef(0)
+  const followRef = useRef(0)
+  useEffect(() => {
+    const fx = fxRef.current
+    if (!fx) return
+    const box = fx.burnBox
+    const card = onLeaveRef.current?.(fx.charImage())
+    const layers = [glRef.current, sparkRef.current, glowRef.current].filter((c): c is HTMLCanvasElement => !!c)
+    const reset = () => { for (const c of layers) { c.style.transition = 'none'; c.style.opacity = ''; c.style.transform = ''; c.style.transformOrigin = '' } }
+    cancelAnimationFrame(followRef.current)
+    clearTimeout(fadeRef.current)
+    // The deck's transition: ~0.6 s pushing back, then the next slide comes in front. The live fire is
+    // drawn over every slide, so it can't go behind that one: it rides along and dies out first, and
+    // the card carries its hole and char (on the card itself) the rest of the way.
+    for (const c of layers) { c.style.transition = 'opacity .3s ease-out'; c.style.opacity = '0'; c.style.transformOrigin = '0 0' }
+    if (card && box) {
+      const vw = window.innerWidth, vh = window.innerHeight
+      const ox = box[0] * vw, oy = box[1] * vh, ow = (box[2] - box[0]) * vw, oh = (box[3] - box[1]) * vh
+      const follow = () => {
+        const r = card.getBoundingClientRect()
+        const sx = r.width / ow, sy = r.height / oh
+        const tf = `translate(${r.left - ox * sx}px, ${r.top - oy * sy}px) scale(${sx}, ${sy})`
+        for (const c of layers) c.style.transform = tf
+        followRef.current = requestAnimationFrame(follow)
+      }
+      follow()
+    }
+    fadeRef.current = window.setTimeout(() => {
+      cancelAnimationFrame(followRef.current)
+      fx.clear()
+      forgetRef.current?.() // else the laser's scorch line comes straight back over the new slide
+      reset()
+    }, 320)
+  }, [resetKey])
+  useEffect(() => () => { clearTimeout(fadeRef.current); cancelAnimationFrame(followRef.current) }, [])
 
   useEffect(() => {
     const glCanvas = glRef.current
@@ -73,6 +143,7 @@ export function SaberOverlay({
       if (fx || broken) return fx
       try {
         fx = new SaberFx(glCanvas, sparkCanvas, glowRef.current ?? undefined)
+        fxRef.current = fx
       } catch (e) {
         broken = true
         console.warn('saber pointer disabled:', e)
@@ -98,6 +169,8 @@ export function SaberOverlay({
     let dragSpeed = 0
     // The last three samples actually received (not the curve points between them).
     let raw: SaberPoint[] = []
+    let lastGrow = 0
+    let lastPaper = 0
     // This stroke's fresh samples, for spotting a closed loop.
     let stroke: Array<[number, number]> = []
     const findLoop = (): Array<[number, number]> | null => {
@@ -199,7 +272,12 @@ export function SaberOverlay({
             if (stroke.length > LOOP_HISTORY) stroke.splice(0, stroke.length - LOOP_HISTORY)
             if (onLoopRef.current && shown >= LOOP_POWER && stroke.length > LOOP_MIN_SAMPLES) {
               const loop = findLoop()
-              if (loop) { onLoopRef.current(loop); stroke = [stroke[stroke.length - 1]] }
+              if (loop) {
+                // Only a hole that was really cut (a paper card) catches fire along its edge.
+                const hole = onLoopRef.current(loop)
+                if (hole) fx.igniteAlong(loop, hole.id, hole.box)
+                stroke = [stroke[stroke.length - 1]]
+              }
             }
           }
           gapNext = false
@@ -216,12 +294,32 @@ export function SaberOverlay({
       if (first) trail = trail.slice(first)
       if (trail.length === 1 && now - trail[0].t > keep) trail = []
 
+      // Burnt-through edges open the hole up, ~10 times a second (the mask is an image: not every frame).
+      if (onGrowRef.current && now - lastGrow > 100) {
+        lastGrow = now
+        for (const g of fx.burntOutlines()) onGrowRef.current(g.id, g.poly)
+      }
+      // A page burn's paper mask, ~20 times a second (a small image), so the paper opens under the flames.
+      if (now - lastPaper > 45) {
+        lastPaper = now
+        const url = fx.pagePaper()
+        if (url) onPaperRef.current?.(url)
+      }
       if (fx.frame(now, dt, trail, tip, life, shown)) raf = requestAnimationFrame(frame)
       else lastFrame = 0
     }
 
     const wake = () => {
       if (!raf) raf = requestAnimationFrame(frame)
+    }
+    // The page burn: no blade, just a fire in the corner that eats the whole card (see page-burn.ts).
+    forgetRef.current = () => { trail = []; stroke = []; raw = [] }
+    burnRef.current = () => {
+      const fx = ensure()
+      const box = fx && onBurnPageRef.current?.()
+      if (!fx || !box) return
+      fx.ignitePage(box)
+      wake()
     }
 
     const unsubscribe = subscribe(m => {

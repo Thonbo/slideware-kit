@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * DrawOverlay — a pen over the whole screen. P turns it on and off.
+ * DrawOverlay — a pen over the whole screen. Shift+P turns it on and off (P alone is the mouse laser).
  *
  * It sits on the browser window, not on the moving slide, so a stroke stays put
  * while you talk and is wiped when the slide changes, the pen is switched off,
@@ -16,6 +16,10 @@ type Stroke = Point[]
 const INK = '#E5232E'
 const WIDTH = 5
 
+/** Canvas pixels: the screen's own, capped (a 4K TV gains nothing past this for pen strokes). */
+const MAX_W = 2560
+const penScale = () => Math.min(window.devicePixelRatio || 1, MAX_W / Math.max(1, window.innerWidth))
+
 export function DrawOverlay({ resetKey, suspended }: { resetKey: number; suspended: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const strokes = useRef<Stroke[]>([])
@@ -28,7 +32,7 @@ export function DrawOverlay({ resetKey, suspended }: { resetKey: number; suspend
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const dpr = window.devicePixelRatio || 1
+    const dpr = penScale()
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -68,7 +72,7 @@ export function DrawOverlay({ resetKey, suspended }: { resetKey: number; suspend
     const fit = () => {
       const canvas = canvasRef.current
       if (!canvas) return
-      const dpr = window.devicePixelRatio || 1
+      const dpr = penScale()
       canvas.width = Math.round(window.innerWidth * dpr)
       canvas.height = Math.round(window.innerHeight * dpr)
       paint()
@@ -89,7 +93,7 @@ export function DrawOverlay({ resetKey, suspended }: { resetKey: number; suspend
       const t = e.target as HTMLElement
       if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.key === 'p' || e.key === 'P') {
+      if ((e.key === 'p' || e.key === 'P') && e.shiftKey) {
         e.preventDefault()
         setOn(v => !v)
         return
@@ -164,7 +168,7 @@ export function DrawOverlay({ resetKey, suspended }: { resetKey: number; suspend
             pointerEvents: 'none',
           }}
         >
-          Pen on — E clears, P stops
+          Pen on — E clears, Shift+P stops
         </div>
       )}
     </>

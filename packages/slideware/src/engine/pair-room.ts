@@ -60,9 +60,13 @@ export function storePairCode(code: string | null): void {
   }
 }
 
-/** The QR carries the deck's backend too, so a phone that has never seen it can join. */
-export const pairLink = (code: string) =>
-  `${PAIR_LINK_BASE}?c=${code}&u=${encodeURIComponent(PAIR_SUPABASE_URL)}&k=${encodeURIComponent(PAIR_SUPABASE_KEY)}`
+/**
+ * The QR carries the deck's backend too, so a phone that has never seen it can join,
+ * plus `direct`: the deck's WebRTC offer (direct-link.ts), when it has one.
+ */
+export const pairLink = (code: string, direct?: string | null) =>
+  `${PAIR_LINK_BASE}?c=${code}&u=${encodeURIComponent(PAIR_SUPABASE_URL)}&k=${encodeURIComponent(PAIR_SUPABASE_KEY)}` +
+  (direct ? `&d=${encodeURIComponent(direct)}` : '')
 /** "K7QM2P" → "K7Q M2P" for reading aloud / off a screen. */
 export const formatPairCode = (code: string) => `${code.slice(0, 3)} ${code.slice(3)}`
 

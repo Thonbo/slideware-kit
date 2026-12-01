@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The phone's side of the direct link (DirectPeer.kt). WebRTC runs here, in a hidden
+     WebView, so the app needs no native WebRTC library. The codec is the engine's own
+     (direct-link.js), so deck and phone always agree on the token format. -->
+<script src="direct-link.js"></script>
+<script>
+  var pc = null, dc = null
+  function closeAll() {
+    try { dc && dc.close() } catch (e) {}
+    try { pc && pc.close() } catch (e) {}
+    dc = null; pc = null
+  }
+  // Called by Kotlin with the deck's offer token (the QR's d parameter).
+  window.answer = function (offer) {
+    closeAll()
+    var me = pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] })
+    me.ondatachannel = function (e) {
+      dc = e.channel
+      dc.onopen = function () { Android.onOpen() }
+      dc.onclose = function () { if (pc === me) Android.onClose() }
+      dc.onmessage = function (m) { Android.onMessage(String(m.data)) }
+    }
+    me.onconnectionstatechange = function () {
+      if (pc === me && (me.connectionState === 'failed' || me.connectionState === 'closed')) Android.onClose()
+    }
+    var sdp
+    try { sdp = DL.decodeSdp(offer, 'offer') } catch (e) { Android.onError(String(e)); return }
+    me.setRemoteDescription({ type: 'offer', sdp: sdp })
+      .then(function () { return me.createAnswer() })
+      .then(function (a) { return me.setLocalDescription(a) })
+      .then(function () {
+        return new Promise(function (resolve) {
+          if (me.iceGatheringState === 'complete') return resolve()
+          me.onicegatheringstatechange = function () { if (me.iceGatheringState === 'complete') resolve() }
+          setTimeout(resolve, 1800)
+        })
+      })
+      .then(function () { if (pc === me) Android.onAnswer(DL.ANSWER_PREFIX + DL.encodeSdp(me.localDescription.sdp)) })
+      .catch(function (e) { Android.onError(String(e)) })
+  }
+  window.send = function (text) {
+    if (dc && dc.readyState === 'open') { try { dc.send(text); return true } catch (e) {} }
+    return false
+  }
+  window.closeLink = closeAll
+</script>

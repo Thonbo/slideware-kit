@@ -1,5 +1,7 @@
 package com.thonbo.slideware.speaker.ui
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.DisposableEffect
@@ -112,7 +114,8 @@ fun SpeakerScreen(relay: RelayClient, pointer: AirPointer?, onHaptic: () -> Unit
         BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp)) {
             val wide = maxWidth > maxHeight && maxWidth > 600.dp
             Column(Modifier.fillMaxSize()) {
-                TopBar(status, state, index, total, now, current, slideEnteredAt, isRoom, onLeave)
+                TopBar(status, state, index, total, now, current, slideEnteredAt, isRoom, onLeave,
+                    onTimer = { cmd -> relay.timer(cmd); onHaptic() })
                 Spacer(Modifier.height(12.dp))
                 if (wide) {
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -174,6 +177,7 @@ private fun TopBar(
     slideEnteredAt: Long,
     isRoom: Boolean,
     onLeave: () -> Unit,
+    onTimer: (String) -> Unit,
 ) {
     val dot = when (status) {
         RelayClient.Status.Connected -> Palette.Ok
@@ -210,11 +214,20 @@ private fun TopBar(
             )
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text(
-                state?.let { formatElapsed(it.elapsedMs(now)) } ?: "--:--",
-                color = if (state?.running == true) Palette.Text else Palette.Muted,
-                fontSize = 30.sp, fontWeight = FontWeight.Medium,
-            )
+            // Timer controls: bare icons on the timer's own line (no button shape), full-size touch targets.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val running = state?.running == true
+                BareIcon(if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (running) "Pause timer" else "Start timer") {
+                    onTimer(if (running) "pause" else "start")
+                }
+                BareIcon(Icons.Filled.Refresh, "Reset timer") { onTimer("reset") }
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    state?.let { formatElapsed(it.elapsedMs(now)) } ?: "--:--",
+                    color = if (state?.running == true) Palette.Text else Palette.Muted,
+                    fontSize = 30.sp, fontWeight = FontWeight.Medium,
+                )
+            }
             Text(
                 "slide ${formatElapsed(onSlideMs)}" + (current?.durationSec?.let { " / ~${formatElapsed(it * 1000L)}" } ?: "") +
                     "  ·  " + SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(now)),
@@ -305,11 +318,6 @@ private fun NextCard(next: SlideInfo?, modifier: Modifier) {
 @Composable
 private fun Controls(relay: RelayClient, state: DeckState?, onHaptic: () -> Unit, onList: () -> Unit, pointer: AirPointer?) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        val running = state?.running == true
-        IconChip(if (running) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (running) "Pause" else "Start") {
-            relay.timer(if (running) "pause" else "start"); onHaptic()
-        }
-        IconChip(Icons.Filled.Refresh, "Reset") { relay.timer("reset"); onHaptic() }
         Spacer(Modifier.weight(1f, fill = true))
         val blanked = state?.blanked == true
         IconChip(if (blanked) Icons.Filled.Visibility else Icons.Filled.VisibilityOff, if (blanked) "Show" else "Blank") {
@@ -322,7 +330,7 @@ private fun Controls(relay: RelayClient, state: DeckState?, onHaptic: () -> Unit
             Row(
                 Modifier.clip(RoundedCornerShape(12.dp))
                     .background(if (on) Laser else Palette.Raised)
-                    .clickable { if (on) pointer.release() else pointer.press(); onHaptic() }
+                    .clickable { if (on) pointer.release() else { pointer.setPower(0f); pointer.press() }; onHaptic() } // every switch-on starts at 0
                     .padding(horizontal = 8.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -358,6 +366,8 @@ private fun DialPanel(pointer: AirPointer, onHaptic: () -> Unit, onTuning: () ->
     val s by pointer.settings.collectAsState()
     // Never leave the pointer lit behind a closed screen.
     DisposableEffect(pointer) { onDispose { pointer.release() } }
+    // The way out: Back turns the laser off (as does tapping the Laser chip again).
+    BackHandler { pointer.release(); onHaptic() }
     Column(
         modifier.clip(RoundedCornerShape(20.dp))
             .background(Color(0xFF393939)).padding(16.dp),
@@ -366,9 +376,7 @@ private fun DialPanel(pointer: AirPointer, onHaptic: () -> Unit, onTuning: () ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("LASER", color = Laser, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp, modifier = Modifier.weight(1f))
-            IconChip(Icons.Filled.Tune, "Tune", onTuning)
-            Spacer(Modifier.width(8.dp))
-            IconChip(Icons.Filled.Close, "Off") { pointer.release(); onHaptic() }
+            BareIcon(Icons.Filled.Tune, "Tune the laser", onClick = onTuning)
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             val side = minOf(maxWidth, maxHeight) * 0.92f
@@ -381,7 +389,6 @@ private fun DialPanel(pointer: AirPointer, onHaptic: () -> Unit, onTuning: () ->
         }
         Text("Laser power ${(s.power * 100).toInt()}%",
             color = Color(0xFFEFEFEF), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-        Text("Turn your wrist to point · switch off and on to re-centre", color = Color(0xFF9A9A9A), fontSize = 13.sp)
     }
 }
 
@@ -461,6 +468,15 @@ private fun TuneSwitch(label: String, on: Boolean, onChange: (Boolean) -> Unit) 
     }
 }
 
+
+/** An icon with no button shape: just the glyph, on a full 44dp touch target. */
+@Composable
+private fun BareIcon(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, contentDescription = label, tint = Palette.Secondary, modifier = Modifier.size(24.dp)) }
+}
 
 @Composable
 private fun IconChip(icon: ImageVector, label: String, onClick: () -> Unit) {

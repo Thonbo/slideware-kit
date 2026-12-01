@@ -5,6 +5,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Sound pairing only: listens for the deck's chirp, nothing is recorded or sent. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The connect screen's QR viewfinder; asked for only when the camera is first switched on. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- Pocket mode: keep the deck link alive with the screen off. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

@@ -89,6 +89,47 @@ class RelayClient(private val deviceId: String) {
     private var resendJob: Job? = null
     private var cmdSeq = 0
 
+    /**
+     * The direct link (DirectPeer), when the deck's QR offered one. It runs alongside
+     * the room: words go out on both and the deck drops the duplicate by id; the air
+     * pointer goes direct only. If it dies, the room carries on by itself.
+     */
+    @Volatile private var direct: DirectPeer? = null
+    private val directOpen get() = direct?.isOpen == true
+
+    fun attachDirect(peer: DirectPeer) {
+        direct = peer
+        peer.onMessage = { handle(it) }
+        peer.onPhase = { phase -> sendMessage(JSONObject().put("kind", "direct").put("phase", phase)) }
+        // With the room up, the answer goes back through it and no second QR is needed.
+        // Only if the link has not opened 4 s later does the phone show its code for the webcam.
+        peer.onAnswerReady = { token ->
+            scope.launch {
+                // The room joins at about the same moment the answer is ready: give it 3 s —
+                // unless the phone has no internet at all, then the code goes up at once.
+                var waited = 0
+                val online = peer.hasInternet()
+                if (!online) log("direct: no internet, showing the code at once")
+                while (online && target is Target.Room && !joined && waited < 3000) { delay(100); waited += 100 }
+                if (target is Target.Room && joined) {
+                    log("direct: answer sent through the room")
+                    sendMessage(JSONObject().put("kind", "direct").put("answer", token))
+                    delay(4000)
+                    if (!directOpen && !peer.roomOnly) peer.showAnswer(token)
+                } else if (!peer.roomOnly) peer.showAnswer(token)
+            }
+        }
+        peer.onOpenChanged = { open ->
+            log("direct ${if (open) "open" else "closed"}")
+            if (open) {
+                if (target != null) status.value = Status.Connected
+                sendMessage(JSONObject().put("kind", "hello"))
+            } else if (target is Target.Room) {
+                open() // make sure the room is fresh to carry on alone
+            }
+        }
+    }
+
     val status = MutableStateFlow(Status.Idle)
     val error = MutableStateFlow<String?>(null)
     private val _state = MutableStateFlow<DeckState?>(null)
@@ -97,6 +138,20 @@ class RelayClient(private val deviceId: String) {
     val meta: StateFlow<DeckMeta?> = _meta
     /** What we are connected to, for the UI ("Paired · K7Q M2P"). */
     val current = MutableStateFlow<Target?>(null)
+    /**
+     * Confirmed both ways: the deck's state reached us AND the deck acknowledged us (on the
+     * local relay, which never acknowledges, state alone). The app only enters the speaker view
+     * once this is true, so it never shows notes for a link that cannot click. Reset on every
+     * new pairing; a drop mid-talk does not reset it (the speaker view stays, showing the status).
+     */
+    private val _linked = MutableStateFlow(false)
+    val linked: StateFlow<Boolean> = _linked
+    @Volatile private var heardState = false
+    @Volatile private var heardAck = false
+    private fun checkLinked() {
+        if (_linked.value) return
+        if (heardState && (heardAck || target is Target.Local)) { log("linked both ways"); _linked.value = true }
+    }
 
     /** Pair with the 6-character code the deck shows. */
     fun pair(code: String) = start(Target.Room(normalizeCode(code)))
@@ -109,6 +164,9 @@ class RelayClient(private val deviceId: String) {
         disconnect()
         target = t
         current.value = t
+        _linked.value = false
+        heardState = false
+        heardAck = false
         error.value = null
         _state.value = null
         _meta.value = null
@@ -120,9 +178,11 @@ class RelayClient(private val deviceId: String) {
 
     fun disconnect() {
         log("disconnect")
+        direct?.close()
         generation++
         target = null
         current.value = null
+        _linked.value = false
         reconnectJob?.cancel()
         heartbeatJob?.cancel()
         watchdogJob?.cancel()
@@ -136,7 +196,7 @@ class RelayClient(private val deviceId: String) {
 
     private fun open() {
         val t = target ?: return
-        status.value = Status.Connecting
+        status.value = if (directOpen) Status.Connected else Status.Connecting
         joined = false
         joinRef = null
         pendingBeat = null
@@ -243,7 +303,7 @@ class RelayClient(private val deviceId: String) {
             status.value = if (error.value != null) Status.Failed else Status.Idle
             return
         }
-        status.value = Status.Connecting
+        status.value = if (directOpen) Status.Connected else Status.Connecting
         reconnectJob?.cancel()
         reconnectJob = scope.launch {
             delay(1500)
@@ -284,7 +344,7 @@ class RelayClient(private val deviceId: String) {
     private fun resender() = scope.launch {
         while (target != null) {
             delay(500)
-            if (target !is Target.Room || !joined) continue
+            if (target !is Target.Room || !(joined || directOpen)) continue
             val now = System.currentTimeMillis()
             pending.removeAll { now - it.at > CLICK_TTL_MS }
             pending.filter { now - it.sentAt > 900 }.forEach { p ->
@@ -303,6 +363,8 @@ class RelayClient(private val deviceId: String) {
         val msg = try { JSONObject(text) } catch (_: Exception) { return }
         when (msg.optString("kind")) {
             "ack" -> {
+                heardAck = true
+                checkLinked()
                 awaitingSince = 0L
                 val id = msg.optString("id")
                 if (id.isNotEmpty()) pending.removeAll { it.id == id }
@@ -312,8 +374,12 @@ class RelayClient(private val deviceId: String) {
                 lastStateAt = System.currentTimeMillis()
                 _state.value = DeckState.from(msg.getJSONObject("state"), lastStateAt)
                 if (status.value == Status.NoDeck) status.value = Status.Connected
+                heardState = true
+                checkLinked()
             }
             "meta" -> _meta.value = DeckMeta.from(msg.getJSONObject("meta"))
+            // The deck offers a direct link through the room (we came in by sound or code).
+            "direct-offer" -> msg.optString("token").takeIf { it.isNotEmpty() }?.let { direct?.answer(it, viaRoom = true) }
         }
     }
 
@@ -334,9 +400,10 @@ class RelayClient(private val deviceId: String) {
      * latency), 2 through the hosted room (~30 messages a second keeps the
      * deck and a notes window well inside its rate limit).
      */
-    fun pointerBatch(): Int = if (target is Target.Local) 1 else 2
+    fun pointerBatch(): Int = if (target is Target.Local || directOpen) 1 else 2
 
     fun pointer(msg: JSONObject) {
+        if (directOpen) return direct!!.send(msg.put("from", deviceId).toString())
         val ws = socket ?: return
         when (val t = target) {
             is Target.Room -> if (joined) phx(ws, topic(t), "broadcast", JSONObject()
@@ -355,6 +422,10 @@ class RelayClient(private val deviceId: String) {
 
     private fun sendMessage(msg: JSONObject) {
         val kind = msg.optString("kind")
+        if (target is Target.Room && directOpen) {
+            if (kind != "hello" && awaitingSince == 0L) awaitingSince = System.currentTimeMillis()
+            direct?.send(msg.put("from", deviceId).toString())
+        }
         val ws = socket ?: return log("drop $kind: no socket")
         if (kind != "ping" && kind != "hello") log("send $kind ${msg.optJSONObject("command")} joined=$joined status=${status.value}")
         if (target is Target.Room && !joined) return log("drop $kind: not joined")

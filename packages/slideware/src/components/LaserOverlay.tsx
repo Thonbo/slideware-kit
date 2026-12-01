@@ -24,6 +24,9 @@ const FADE_OUT_MS = 220
 const QUIET_MS = 700
 /** Samples allowed to wait; beyond that jump to the newest (a late position is worth nothing). */
 const MAX_QUEUE = 2
+/** Canvas pixels: the screen's own, capped (a 4K TV gains nothing past this for a dot and its trail). */
+const MAX_W = 2560
+const scaleOf = () => Math.min(window.devicePixelRatio || 1, MAX_W / Math.max(1, window.innerWidth))
 
 type Sample = { x: number; y: number; t: number }
 
@@ -63,7 +66,7 @@ export function LaserOverlay({
     let lastFrame = 0
 
     const fit = () => {
-      const dpr = window.devicePixelRatio || 1
+      const dpr = scaleOf()
       for (const c of [canvas, glowCanvas]) {
         c.width = Math.round(window.innerWidth * dpr)
         c.height = Math.round(window.innerHeight * dpr)
@@ -87,7 +90,7 @@ export function LaserOverlay({
       level += (levelTarget - level) * (1 - Math.exp(-dt / 400))
       const W = window.innerWidth
       const H = window.innerHeight
-      const dpr = window.devicePixelRatio || 1
+      const dpr = scaleOf()
       for (const g of [ctx, gctx]) {
         g.setTransform(dpr, 0, 0, dpr, 0, 0)
         g.clearRect(0, 0, W, H)

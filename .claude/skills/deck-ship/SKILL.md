@@ -58,5 +58,5 @@ an SPA fallback to `/<deck>/index.html`).
 - PDF hand-out: `node scripts/render-pdfs.mjs` renders each built deck, builds included, to `<deck>/deck.pdf`.
 
 ## Every deck has the full feature set
-Clicker keys (→ ← Space PageDown PageUp, `.`/B blank), presenter window (S), pen (P, E clears), slide map (M),
-fullscreen (F), wake lock, `?preview=<id>`, builds, and the phone link (Q). New decks get all of it from the engine.
+Clicker keys (→ ← Space PageDown PageUp, `.`/B blank), presenter window (S), mouse laser (P or L; scroll or Shift+↑↓ for power),
+pen (Shift+P, E clears), page burn (Shift+X), slide map (M), fullscreen (F), wake lock, `?preview=<id>`, builds, and the phone link (Q). New decks get all of it from the engine.

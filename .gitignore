@@ -13,3 +13,6 @@ decks/*/dist-*
 speaker-app/pairing.properties
 speaker-app-ios/**/xcuserdata
 release/
+speaker-app/signing.properties
+*.jks
+*.keystore

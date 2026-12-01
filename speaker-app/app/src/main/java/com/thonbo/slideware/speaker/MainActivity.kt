@@ -17,6 +17,7 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.thonbo.slideware.speaker.ui.DirectAnswerOverlay
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -56,6 +57,12 @@ class MainActivity : ComponentActivity() {
     /** App in front: sound pairing only listens then (mic off in background, always). */
     private val resumedState = mutableStateOf(false)
     private val micAllowedState = mutableStateOf(false)
+    private val cameraAllowedState = mutableStateOf(false)
+    private val cameraOnState = mutableStateOf(true)
+    private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        cameraAllowedState.value = granted
+        setCameraOn(granted)
+    }
     private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micAllowedState.value = granted
     }
@@ -82,9 +89,14 @@ class MainActivity : ComponentActivity() {
                 // The speaker screen shows whenever we are connected to something —
                 // so a QR deep link (handled below) jumps straight to it.
                 val current by relay.current.collectAsState()
-                val showSpeaker = current != null
+                val linked by relay.linked.collectAsState()
+                // Only into the speaker view once the link is confirmed both ways (deck state in,
+                // our words acknowledged): never notes on a link that cannot click.
+                val showSpeaker = current != null && linked
                 val resumed by resumedState
                 val micAllowed by micAllowedState
+                val cameraAllowed by cameraAllowedState
+                val cameraOn by cameraOnState
                 val inClicker by clickerMode.collectAsState()
                 clickerActive = showSpeaker || inClicker
 
@@ -123,6 +135,16 @@ class MainActivity : ComponentActivity() {
                             prefs.edit().putString("address", address).putString("pin", pin).apply()
                             relay.connect(address, pin)
                         },
+                        cameraOn = cameraOn,
+                        cameraAllowed = cameraAllowed,
+                        // Camera permission is asked for only when the camera is first switched on.
+                        onCameraToggle = { on ->
+                            if (on && !cameraAllowedState.value) cameraPermission.launch(Manifest.permission.CAMERA)
+                            else setCameraOn(on)
+                        },
+                        onScan = { text -> handlePairUri(Uri.parse(text)) },
+                        pairing = current != null,
+                        onCancelPairing = { relay.disconnect() },
                     )
                 } else {
                     SpeakerScreen(
@@ -132,12 +154,18 @@ class MainActivity : ComponentActivity() {
                         onLeave = { app.pointer.release(); relay.disconnect() },
                     )
                 }
+                // The direct link's answer, for the laptop's webcam to read. Over everything.
+                val answer by app.direct.answer.collectAsState()
+                answer?.let { DirectAnswerOverlay(text = it, onSkip = { app.direct.skip() }) }
             }
         }
         handlePairLink(intent)
 
         // Hands-free sound pairing needs the mic: ask once, on first launch.
         micAllowedState.value = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        cameraAllowedState.value = checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        // Default on, once allowed; the switch remembers an "off".
+        cameraOnState.value = cameraAllowedState.value && prefs.getBoolean("camera", true)
         if (!micAllowedState.value && !prefs.getBoolean("askedMic", false)) {
             prefs.edit().putBoolean("askedMic", true).apply()
             micPermission.launch(Manifest.permission.RECORD_AUDIO)
@@ -201,6 +229,8 @@ class MainActivity : ComponentActivity() {
         app.pointer.rotationDeg = displayRotationDeg()
         resumedState.value = true
         micAllowedState.value = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        cameraAllowedState.value = checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        if (!cameraAllowedState.value) cameraOnState.value = false
         if (relay.current.value != null || clickerMode.value) setPocketLock(true)
         if (clickerMode.value) clicker.refreshComputers()
     }
@@ -240,13 +270,28 @@ class MainActivity : ComponentActivity() {
      * u and k are the deck's own Supabase project; the app keeps them for sound pairing later.
      */
     private fun handlePairLink(intent: Intent?) {
-        val data: Uri = intent?.data ?: return
+        handlePairUri(intent?.data ?: return)
+    }
+
+    private fun setCameraOn(on: Boolean) {
+        cameraOnState.value = on
+        getSharedPreferences("speaker", Context.MODE_PRIVATE).edit().putBoolean("camera", on).apply()
+    }
+
+    /**
+     * A pairing link, from a deep link or the in-app scanner:
+     *   slideware://pair?c=K7QM2P&u=<supabase url>&k=<publishable key>&d=<webrtc offer>
+     *   https://<PAIR_LINK_HOST>/pair/?c=…        (optional App Link, see pairing.properties)
+     * u and k are the deck's own backend; the app keeps them for sound pairing later.
+     * Anything else (another QR) is ignored.
+     */
+    private fun handlePairUri(data: Uri): Boolean {
         val host = BuildConfig.PAIR_LINK_HOST
         val isPair = (host.isNotEmpty() && data.scheme == "https" && data.host == host && data.path?.startsWith("/pair") == true) ||
             (data.scheme == "slideware" && data.host == "pair")
-        if (!isPair) return
-        val code = RelayClient.normalizeCode(data.getQueryParameter("c") ?: return)
-        if (code.length != 6) return
+        if (!isPair) return false
+        val code = RelayClient.normalizeCode(data.getQueryParameter("c") ?: return false)
+        if (code.length != 6) return false
         val prefs = getSharedPreferences("speaker", Context.MODE_PRIVATE).edit().putString("code", code)
         val u = data.getQueryParameter("u"); val k = data.getQueryParameter("k")
         if (u != null && k != null && u.startsWith("https://")) {
@@ -255,7 +300,11 @@ class MainActivity : ComponentActivity() {
         }
         prefs.apply()
         relay.pair(code)
+        // The deck's QR may carry a WebRTC offer: answer it, and show the answer QR for
+        // the laptop's webcam. The room joins regardless, so this only ever adds a path.
+        data.getQueryParameter("d")?.takeIf { it.isNotBlank() }?.let { app.direct.answer(it) }
         tick()
+        return true
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {

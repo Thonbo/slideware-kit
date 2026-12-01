@@ -5,6 +5,8 @@ import android.app.Application
 /** Holds the relay connection, the Bluetooth clicker and the air pointer, so they survive rotation and activity recreation. */
 class SpeakerApp : Application() {
     val relay by lazy { RelayClient(deviceId()) }
+    /** The direct (WebRTC) link; created on the main thread on first use. */
+    val direct by lazy { DirectPeer(this).also { relay.attachDirect(it) } }
     val clicker by lazy { BluetoothClicker(this) }
     /** Hold "Point" to steer a laser dot on the deck with the gyroscope. */
     val pointer by lazy { AirPointer(this, relay) }

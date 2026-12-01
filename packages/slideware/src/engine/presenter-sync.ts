@@ -19,6 +19,7 @@
  */
 
 import { PairRoom, storedPairCode, storePairCode } from './pair-room'
+import { DirectLink, type DirectStatus } from './direct-link'
 
 /** BroadcastChannel name, and the localStorage key prefix for the fallback. */
 /**
@@ -71,7 +72,9 @@ export type Command =
    *  owns the popup handle — so the button posts and the deck acts. */
   | { type: 'swap-displays' }
   /** From the notes window: show / regenerate / close the pairing card. */
-  | { type: 'pair'; action: 'show' | 'new' | 'close' }
+  | { type: 'pair'; action: 'show' | 'new' | 'close' | 'direct' }
+  /** The phone's direct-link answer, read by the webcam in the notes window. */
+  | { type: 'direct-answer'; token: string }
 
 /** Static deck info for remote screens (the Android speaker app) that cannot
  *  import the registry. Sent on connect and on every `hello`. */
@@ -96,7 +99,7 @@ export type Message =
   | { kind: 'meta'; meta: DeckMeta }
   /** Deck → notes window ONLY (local channel, never the room or relay): the pairing card,
    *  shown in the notes window instead of on the projector while that window is open. */
-  | { kind: 'pair'; pair: { code: string | null; status: 'off' | 'connecting' | 'joined'; phone: boolean; show: boolean } }
+  | { kind: 'pair'; pair: { code: string | null; status: 'off' | 'connecting' | 'joined'; phone: boolean; show: boolean; direct?: string | null; waiting?: boolean } }
   | { kind: 'command'; command: Command }
   /** "I just opened — publish, please." Answered with a state message. */
   | { kind: 'hello' }
@@ -203,6 +206,11 @@ export class PresenterBus {
   onRoomStatus: ((status: 'connecting' | 'joined' | 'closed') => void) | null = null
   /** A remote screen spoke in the room (hello or a command) — the phone is there. */
   onRoomPeer: (() => void) | null = null
+  /** The direct (WebRTC) link, alongside the room. See direct-link.ts. */
+  private direct: DirectLink | null = null
+  onDirectStatus: ((s: DirectStatus) => void) | null = null
+  /** The phone is showing its answer QR ('showing') or gave up on it ('skipped'). */
+  onDirectPhase: ((phase: 'showing' | 'skipped') => void) | null = null
 
   /**
    * `remote: false` for the notes window: local channel only. A popup gets a
@@ -288,42 +296,7 @@ export class PresenterBus {
     this.peerAt = 0
     this.room = new PairRoom(
       code,
-      payload => {
-        const m = payload as Message & { from?: string }
-        const kind = (m as { kind?: string } | null)?.kind
-        if (kind !== 'hello' && kind !== 'command' && kind !== 'ping' && kind !== 'pointer') return // only phones speak in the room
-        const from = m.from ?? 'anonymous'
-        if (this.roomOwner === null) this.roomOwner = from
-        else if (from !== this.roomOwner) return // not our phone
-        this.peerAt = Date.now()
-        // The air pointer is a stream: no ack (that would double the traffic), no
-        // de-duplication. See PointerMessage.
-        if (kind === 'pointer') {
-          this.emit(m)
-          return
-        }
-        // Every word from the phone is acknowledged, so the phone knows we hear it: it
-        // resends an unacknowledged click and rejoins if nothing is acknowledged.
-        const id = (m as { id?: string }).id
-        this.room?.send({ kind: 'ack', id: id ?? null })
-        if (kind === 'ping') return // the phone's "still here", every 5 s
-        if (id) {
-          if (this.seenIds.includes(id)) return // a resend of a click we already did
-          this.seenIds = [...this.seenIds.slice(-49), id]
-        }
-        // The phone repeats hello every 2 s while it gets no state from us. Hearing it
-        // three times in 10 s means our side of the room is not delivering: rejoin.
-        if (m.kind === 'hello') {
-          const now = Date.now()
-          this.hellos = [...this.hellos.filter(t => now - t < 10_000), now]
-          if (this.hellos.length >= 3) {
-            this.hellos = []
-            this.room?.refresh()
-          }
-        }
-        this.onRoomPeer?.()
-        this.emit(m)
-      },
+      payload => this.fromPhone(payload, reply => this.room?.send(reply)),
       () => {
         this.roomJoinedAt = Date.now()
         this.onRelayOpen?.()
@@ -342,6 +315,113 @@ export class PresenterBus {
       }, 5000)
     }
   }
+  /**
+   * One way in for everything the phone says, from the room or the direct link:
+   * the owner check, the ack (on the transport it came by), de-duplication of
+   * resent clicks, and the rejoin-on-repeated-hello rule. A click that arrives on
+   * both transports is done once.
+   */
+  private fromPhone(payload: unknown, reply: (m: object) => void): void {
+    const m = payload as Message & { from?: string }
+    const kind = (m as { kind?: string } | null)?.kind
+    if (kind !== 'hello' && kind !== 'command' && kind !== 'ping' && kind !== 'pointer' && kind !== 'direct') return // only phones speak
+    const from = m.from ?? 'anonymous'
+    if (this.roomOwner === null) this.roomOwner = from
+    else if (from !== this.roomOwner) return // not our phone
+    this.peerAt = Date.now()
+    // The air pointer is a stream: no ack (that would double the traffic), no
+    // de-duplication. See PointerMessage.
+    if (kind === 'pointer') {
+      this.emit(m)
+      return
+    }
+    // Every word from the phone is acknowledged, so the phone knows we hear it: it
+    // resends an unacknowledged click and rejoins if nothing is acknowledged.
+    const id = (m as { id?: string }).id
+    reply({ kind: 'ack', id: id ?? null })
+    if (kind === 'ping') return // the phone's "still here", every 5 s
+    if (kind === 'direct') {
+      // The phone shows its answer QR: keep the card and webcam up until the link opens.
+      const { phase, answer } = m as { phase?: string; answer?: string }
+      // With the room up, the phone's answer comes back through it: no second QR needed.
+      if (answer) void this.direct?.accept(answer)
+      if (phase === 'showing' || phase === 'skipped') this.onDirectPhase?.(phase)
+      return
+    }
+    if (id) {
+      if (this.seenIds.includes(id)) return // a resend, or the same click by the other transport
+      this.seenIds = [...this.seenIds.slice(-49), id]
+    }
+    // The phone repeats hello every 2 s while it gets no state from us. Hearing it
+    // three times in 10 s over the room means our side of the room is not delivering: rejoin.
+    if (m.kind === 'hello' && !this.direct?.open) {
+      const now = Date.now()
+      this.hellos = [...this.hellos.filter(t => now - t < 10_000), now]
+      if (this.hellos.length >= 3) {
+        this.hellos = []
+        this.room?.refresh()
+      }
+    }
+    // A phone that came in by the room (sound, typed code, or QR) gets a direct link
+    // offered through the room: it builds itself in the background, nothing to show.
+    if (m.kind === 'hello') void this.offerViaRoom()
+    this.onRoomPeer?.()
+    this.emit(m)
+  }
+
+  private directToken: string | null = null
+  private offeredAt = 0
+  private async offerViaRoom(): Promise<void> {
+    if (!this.room || this.direct?.open) return
+    // A QR offer still waiting: reuse it, so a phone answering the QR is not cut off.
+    if (this.direct && this.directToken && this.direct.status === 'offering') {
+      this.room.send({ kind: 'direct-offer', token: this.directToken })
+      return
+    }
+    if (Date.now() - this.offeredAt < 20_000) return
+    this.offeredAt = Date.now()
+    const token = await this.startDirect()
+    if (token) this.room?.send({ kind: 'direct-offer', token })
+  }
+
+  /**
+   * Start a direct link: returns the offer token for the pairing QR, or null where
+   * WebRTC is missing. The phone's answer comes back through acceptDirect().
+   */
+  async startDirect(): Promise<string | null> {
+    this.direct?.close()
+    const link = new DirectLink(
+      payload => this.fromPhone(payload, reply => link.send(reply)),
+      s => {
+        if (s === 'open') this.onRelayOpen?.() // same as a fresh join: send meta + state
+        // The direct channel died mid-talk: make sure the room is fresh to carry on.
+        if (s === 'closed' && this.direct === link) this.room?.refresh()
+        this.onDirectStatus?.(s)
+      },
+    )
+    this.direct = link
+    this.directToken = null
+    const token = await link.offer()
+    if (this.direct === link) this.directToken = token
+    return token
+  }
+
+  acceptDirect(answer: string): Promise<boolean> {
+    return this.direct?.accept(answer) ?? Promise.resolve(false)
+  }
+
+  /** Drops a direct link that never opened (card closed). An open one stays. */
+  abandonDirect(): void {
+    if (this.direct && !this.direct.open) {
+      this.direct.close()
+      this.direct = null
+    }
+  }
+
+  get directOpen(): boolean {
+    return !!this.direct?.open
+  }
+
   private hellos: number[] = []
   private seenIds: string[] = []
   private roomJoinedAt = 0
@@ -351,6 +431,8 @@ export class PresenterBus {
   stopPairing(): void {
     this.room?.close()
     this.room = null
+    this.direct?.close()
+    this.direct = null
     storePairCode(null)
   }
 
@@ -367,6 +449,7 @@ export class PresenterBus {
       this.socket.send(JSON.stringify(message))
     }
     this.room?.send(message)
+    this.direct?.send(message)
     if (this.channel) {
       this.channel.postMessage(message)
       return
@@ -417,6 +500,8 @@ export class PresenterBus {
     if (this.roomTimer !== null) window.clearInterval(this.roomTimer)
     this.room?.close()
     this.room = null
+    this.direct?.close()
+    this.direct = null
     if (this.socketTimer !== null) window.clearTimeout(this.socketTimer)
     this.socket?.close()
     this.socket = null

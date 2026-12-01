@@ -1,5 +1,16 @@
 package com.thonbo.slideware.speaker.ui
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +66,14 @@ fun ConnectScreen(
     /** No network at all: switch to the Bluetooth clicker. */
     onUseClicker: () -> Unit,
     onConnectLocal: (address: String, pin: String) -> Unit,
+    /** The QR viewfinder: switched on, camera permission granted, and what to do with a scanned QR. */
+    cameraOn: Boolean = false,
+    cameraAllowed: Boolean = false,
+    onCameraToggle: (Boolean) -> Unit = {},
+    onScan: (String) -> Unit = {},
+    /** A pairing is under way but not yet confirmed both ways. */
+    pairing: Boolean = false,
+    onCancelPairing: () -> Unit = {},
 ) {
     var code by remember { mutableStateOf(initialCode) }
     var soundState by remember { mutableStateOf<String?>(null) } // "listening" | "error: …" | null
@@ -78,7 +97,14 @@ fun ConnectScreen(
                 "In the deck, press Q. Hold the phone near the laptop and it pairs by sound on its own, or scan the QR, or type the code. Works on any network.",
                 color = Palette.Secondary, fontSize = 15.sp, lineHeight = 21.sp,
             )
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
+            QrCard(
+                active = cameraOn && cameraAllowed && listen, // only while the app is in front
+                on = cameraOn && cameraAllowed,
+                onToggle = onCameraToggle,
+                onScan = onScan,
+            )
+            Spacer(Modifier.height(16.dp))
             ListeningPill(
                 listening = listen && soundState == "listening",
                 needsPermission = !micAllowed,
@@ -104,6 +130,13 @@ fun ConnectScreen(
                 keyboardActions = KeyboardActions(onGo = { if (codeOk) onPair(code) }),
                 modifier = Modifier.fillMaxWidth(),
             )
+            if (pairing) {
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Connecting to the deck…", color = Palette.Secondary, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                    Text("Cancel", color = Palette.Secondary, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onCancelPairing).padding(8.dp))
+                }
+            }
             if (error != null && status == RelayClient.Status.Failed) {
                 Spacer(Modifier.height(12.dp))
                 Text(error, color = Palette.Over, fontSize = 14.sp)
@@ -156,5 +189,35 @@ fun ConnectScreen(
                 ) { Text("Connect to local relay") }
             }
         }
+    }
+}
+
+
+/**
+ * A compact scanner card: a small live viewfinder that pairs as soon as it sees the
+ * deck's QR, and a switch to turn the camera on and off. Kept small on purpose.
+ */
+@Composable
+private fun QrCard(active: Boolean, on: Boolean, onToggle: (Boolean) -> Unit, onScan: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.Surface).padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(104.dp).clip(RoundedCornerShape(12.dp)).background(Color.Black),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (active) QrViewfinder(onText = onScan, modifier = Modifier.fillMaxSize())
+            else Icon(Icons.Filled.QrCodeScanner, contentDescription = null, tint = Palette.Muted, modifier = Modifier.size(36.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text("Scan the QR", color = Palette.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                if (on) "Point at the deck's pairing card" else "Camera off",
+                color = Palette.Muted, fontSize = 13.sp,
+            )
+        }
+        Switch(checked = on, onCheckedChange = onToggle)
     }
 }

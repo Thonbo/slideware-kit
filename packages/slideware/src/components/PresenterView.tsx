@@ -48,7 +48,7 @@ export function PresenterView() {
   const [now, setNow] = useState(() => Date.now())
   const [jumpOpen, setJumpOpen] = useState(false)
   /** The pairing card, mirrored from the deck — shown HERE, never on the projector. */
-  const [pair, setPair] = useState<{ code: string | null; status: 'off' | 'connecting' | 'joined'; phone: boolean; show: boolean } | null>(null)
+  const [pair, setPair] = useState<{ code: string | null; status: 'off' | 'connecting' | 'joined'; phone: boolean; show: boolean; direct?: string | null; waiting?: boolean } | null>(null)
   // Read inside the retry interval, which is set up once and must not capture
   // a stale lastSeen.
   const lastSeenRef = useRef(0)
@@ -221,6 +221,10 @@ export function PresenterView() {
           phone={pair.phone}
           onClose={() => send({ type: 'pair', action: 'close' })}
           onNewCode={() => send({ type: 'pair', action: 'new' })}
+          direct={pair.direct ?? null}
+          waiting={!!pair.waiting}
+          onCameraReady={() => send({ type: 'pair', action: 'direct' })}
+          onAnswer={token => send({ type: 'direct-answer', token })}
         />
       )}
 

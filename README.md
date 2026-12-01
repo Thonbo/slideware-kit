@@ -8,10 +8,13 @@ What you get, in every deck:
 - **Real slides, not screenshots.** Live text and diagrams that scale to any screen and stay sharp.
 - **Cinematic card transitions**, plus **step-by-step builds** inside a slide (reveal, morph between states,
   or motion designed in After Effects and converted).
-- **Presenter window** (S) with notes, the next slide and a timer. Also: pen (P), slide map (M), blank (B),
+- **Presenter window** (S) with notes, the next slide and a timer. Also: slide map (M), blank (B),
   fullscreen (F), and any presenter remote.
-- **A phone app as speaker view and clicker**, for Android (APK) and iOS. Volume keys change slides,
-  and it pairs by QR code, a typed code, or a short sound.
+- **Pointers.** A mouse laser (P) with a power dial (scroll), a pen (Shift+P), and a lightsaber that
+  burns through the slide. Burn a whole page away with Shift+X.
+- **A phone app as speaker view and clicker**, for Android (APK) and iOS (beta). Volume keys change slides,
+  it pairs by QR code, a typed code, or a short sound, and hold-to-point turns your wrist into the laser
+  or the saber.
 - **A PDF of every deck**, builds included, and one static site with every talk at `/<talk>/`.
 
 ## Quick start
@@ -46,8 +49,10 @@ Phone: `docs/phone-link.md`.
 - **Window shapes.** Projectors and laptops differ. Every slide is checked at 16:9, ultra-wide and nearly square,
   and full-image slides crop to fill.
 - **Time.** Every slide carries an estimated duration. Plan for about 85% of your slot.
-- **The phone link needs a meeting point.** Use a free Supabase project for any network, or `npm run relay`
-  on a shared Wi-Fi. Test with your real phone in the real room.
+- **The phone link needs a meeting point.** On the same network the phone and laptop talk directly
+  (WebRTC, no server). Across networks they meet in a pairing room: the shared default server, your own
+  free Supabase project, or `npm run relay` on a shared Wi-Fi. Test with your real phone in the real room.
+- **iOS is beta.** The iPhone app builds and pairs, but has had far less stage time than Android.
 - **Fonts and images.** Licensed fonts are never committed; you add them to your own deck. Generated images
   go through whichever image tool you use, named in the deck's `CLAUDE.md`.
 - **Confidential talks.** Use your host's password protection, or don't publish. Never put a password in the repo.
@@ -66,7 +71,8 @@ Phone: `docs/phone-link.md`.
 | `docs/` | `phone-link.md` (setup and protocol) and `lessons.md` (why the rules exist) |
 
 ## Keys
-→ / Space / PageDown next · ← / PageUp back · S presenter · M map · B or . blank · P pen (E clears) ·
+→ / Space / PageDown next · ← / PageUp back · S presenter · M map · B or . blank ·
+P (or L) mouse laser, scroll or Shift+↑↓ for power · Shift+P pen (E clears) · Shift+X burn the page ·
 F fullscreen · Q pair a phone. URL: `?preview=<slide-id>` · `?relay=host:port`.
 
-MIT licence.
+MIT licence. Bundled fonts are SIL OFL 1.1 (`decks/_template/public/fonts/OFL.txt`); see `THIRD_PARTY.md`.

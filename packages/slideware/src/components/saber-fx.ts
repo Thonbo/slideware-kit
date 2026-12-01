@@ -25,6 +25,9 @@
  */
 
 /** `gap`: the blade was lifted before this point, so it starts a new cut. */
+import { PageBurn } from './page-burn'
+import { HoleFires } from './hole-fire'
+
 export type SaberPoint = { x: number; y: number; t: number; gap?: boolean; w?: number }
 
 /** The blade's colour (the contact glow); the wound itself glows like molten metal. */
@@ -38,9 +41,17 @@ const BURST_MS = 550
 export const CHAR_FACTOR = 2.2
 /** The cut opens this fast behind the tip (ms) before it starts to close. */
 const OPEN_MS = 90
-/** Mask/sim resolution: share of the window's device pixels, capped. */
+/** Fire/smoke simulation resolution: share of the window's device pixels, capped (it is soft anyway). */
 const SCALE = 0.5
 const MAX_SIM_W = 1400
+/**
+ * Output resolution (the canvas, the masks, the cut, char and hole edges): at least one pixel per
+ * CSS pixel, so a 1x screen (most Windows machines, projectors) is as sharp as a retina one, capped.
+ * Never below the simulation's.
+ */
+const MAX_OUT_W = 2560
+/** A slow GPU steps the output down between burns: this share of the full output, then this. */
+const QUALITY_STEPS = [1, 0.75, 0.5]
 
 const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`
 
@@ -59,6 +70,9 @@ const SIM = `precision highp float;
   uniform vec2 px;
   uniform float t, aspect, k;   // k = frame time in 60 Hz frames
   uniform float fireMix;        // 0: the source only smokes (paint burning), 1: it burns as flame
+  uniform vec4 calm[6];         // burning paper edges (x, y, radius in uv, strength): their flames burn calmer
+  uniform vec2 wind;            // a draft (px per frame): a page burn's flames stream the way it creeps
+  uniform float cool;           // how fast flame cools per frame: slower = longer tongues
   ${NOISE}
   void main(){
     vec2 q = vec2(uv.x * aspect, uv.y) * 22.;                        // finer eddies (was 9)
@@ -69,12 +83,19 @@ const SIM = `precision highp float;
     vec2 dC = field(q * 2.3 + dB * 2.2 + vec2(3.2, -.8) * t * 1.6 + 37.3);  // fine, fast
     vec2 dD = field(mat2(.6, .8, -.8, .6) * q * 4.1 - vec2(1.3, 4.5) * t + 71.9); // flicker
     vec2 d = dA + dB * .7 + dC * .5 + dD * .3;
-    vec2 off = (d * vec2(12., 9.) + vec2(0., 1.6)) * px * k;         // turbulence + upward draft
+    // Around a burning paper edge the air is calmer: steadier, lazier flames (the laser's stay wild).
+    float cz = 0.;
+    for (int i = 0; i < 6; i++) {
+      float dist = length((uv - calm[i].xy) * vec2(aspect, 1.));
+      cz = max(cz, calm[i].w * (1. - smoothstep(calm[i].z * .8, calm[i].z * 1.3, dist)));
+    }
+    d *= 1. - .5 * cz;
+    vec2 off = (d * vec2(12., 9.) + vec2(0., 1.6) + wind) * px * k;  // turbulence + upward draft + wind
     vec2 s = uv - off;
     vec2 c = texture2D(prev, s).rg * .4
            + (texture2D(prev, s + vec2(px.x, 0.)).rg + texture2D(prev, s - vec2(px.x, 0.)).rg
            +  texture2D(prev, s + vec2(0., px.y)).rg + texture2D(prev, s - vec2(0., px.y)).rg) * .15;
-    float temp = max(c.r * pow(.93, k) - .004 * k, 0.);
+    float temp = max(c.r * pow(cool, k) - .004 * k, 0.);
     float smoke = max(c.g * pow(.988, k) - .001 * k, 0.) + c.r * .07 * k;   // fire leaves smoke as it cools
     float b = texture2D(src, uv).b;
     temp += b * .8 * fireMix;
@@ -113,6 +134,16 @@ const SHOW = `precision highp float;
     }
     return c;
   }
+  // The smoke, softened (centre plus two rings of taps); the flame stays crisp.
+  float smokeOf(float centre){
+    float g = centre * .2;
+    for (int i = 0; i < 8; i++){
+      float ang = float(i) * .7854 + .39;
+      vec2 o = vec2(cos(ang), sin(ang)) * px;
+      g += texture2D(fire, uv + o * 4.).g * (.45 / 8.) + texture2D(fire, uv + o * 9.).g * (.35 / 8.);
+    }
+    return g;
+  }
   // Layered burn, like scorched paper: yellowing, scorch, dark brown, black char.
   // Each band has its own noise scale (long slow waves outside, short tight ones at
   // the char) and its own contrast (soft outside, hard at the char). Premultiplied.
@@ -120,7 +151,8 @@ const SHOW = `precision highp float;
     float c = charOf();
     if (c < .01) return vec4(0.);
     vec2 p = uv * a;
-    float n1 = fbm(p * 9.), n2 = fbm(p * 22. + 3.1), n3 = fbm(p * 55. + 7.7);
+    vec2 q = p + field(p * 5.) * .32; // a swirl that pushes the brown waves around (turbulence and displacement)
+    float n1 = fbm(q * 10.), n2 = fbm(q * 25. + 3.1), n3 = fbm(p * 55. + 7.7);
     vec4 acc = vec4(0.);
     float b1 = smoothstep(.06, .30, c * (.55 + .9 * n1)) * .30;
     acc = vec4(vec3(.75, .54, .29) * b1, b1) + acc * (1. - b1);
@@ -163,7 +195,7 @@ const SHOW = `precision highp float;
     float T = fs.r;
     vec3 flame = vec3(1.8, .78, .24) * smoothstep(.02, .45, T) + vec3(.5, .55, .45) * smoothstep(.45, 1., T);
     flame *= T * 2. * smoothstep(.06, .28, T);   // the thin cooling tail is smoke, not flame
-    float sa = smoothstep(.0, .6, fs.g) * .7 * (1. - smoothstep(.1, .5, T));
+    float sa = smoothstep(.0, .6, smokeOf(fs.g)) * .7 * (1. - smoothstep(.1, .5, T));
     vec3 smokeCol = vec3(.3, .27, .25);   // lit from below by the fire, so it reads on dark slides too
 
     // The contact point: white-hot core in the blade's colour, flickering.
@@ -190,11 +222,13 @@ type Particle = {
   size: number; px: number; py: number
 }
 
+
 export class SaberFx {
   private gl: WebGLRenderingContext
   private maskCanvas = document.createElement('canvas')
   /** The char mask: the burnt line, kept longer than the glow (CHAR_FACTOR), so the brown burn outlives it. */
   private charCanvas = document.createElement('canvas')
+  /** Scratch canvas for a burning edge's region (the pushed outline minus the hole). */
   private charCtx: CanvasRenderingContext2D
   private charTex: WebGLTexture
   private mask: CanvasRenderingContext2D
@@ -208,8 +242,16 @@ export class SaberFx {
   private fbA!: WebGLFramebuffer
   private fbB!: WebGLFramebuffer
   private flip = false
+  /** Output size (px): the canvas, masks, and every drawing coordinate. */
   private W = 0
   private H = 0
+  /** Fire/smoke simulation size (px). */
+  private simW = 0
+  private simH = 0
+  /** Index into QUALITY_STEPS; frames that ran slow while burning. */
+  private quality = 0
+  private slowFrames = 0
+  private fastFrames = 0
   private parts: Particle[] = []
   private lastTip: { x: number; y: number } | null = null
   private t0 = performance.now()
@@ -218,6 +260,13 @@ export class SaberFx {
   private lastPower = 0
   private contact: { core: number; r: number; white: number } | null = null
   private burstUntil = 0
+  /** The fires a laser cut leaves burning round its hole (see hole-fire.ts). */
+  private holes = new HoleFires()
+  /** The whole card burning away from a corner or side, in raster (see page-burn.ts). */
+  private page: PageBurn | null = null
+
+  /** The laser holes' burnt-through outlines that grew since the last call (0..1 of the window), for the cut-out to open up. */
+  burntOutlines() { return this.holes.burntOutlines() }
   readonly ok: boolean
 
   private glowCtx: CanvasRenderingContext2D | null
@@ -281,29 +330,40 @@ export class SaberFx {
   /** Match the window. Call on resize. */
   fit() {
     const dpr = window.devicePixelRatio || 1
-    let w = Math.round(window.innerWidth * dpr * SCALE)
-    let h = Math.round(window.innerHeight * dpr * SCALE)
-    if (w > MAX_SIM_W) { h = Math.round((h * MAX_SIM_W) / w); w = MAX_SIM_W }
+    const vw = window.innerWidth, vh = window.innerHeight
+    let sw = Math.round(vw * dpr * SCALE)
+    let sh = Math.round(vh * dpr * SCALE)
+    if (sw > MAX_SIM_W) { sh = Math.round((sh * MAX_SIM_W) / sw); sw = MAX_SIM_W }
+    sw = Math.max(2, sw); sh = Math.max(2, sh)
+    const q = QUALITY_STEPS[this.quality]
+    let w = Math.round(vw * Math.max(1, dpr * SCALE) * q)
+    let h = Math.round(vh * Math.max(1, dpr * SCALE) * q)
+    if (w > MAX_OUT_W) { h = Math.round((h * MAX_OUT_W) / w); w = MAX_OUT_W }
+    if (w < sw) { w = sw; h = sh }
     w = Math.max(2, w); h = Math.max(2, h)
-    this.sparkCanvas.width = Math.round(window.innerWidth * dpr)
-    this.sparkCanvas.height = Math.round(window.innerHeight * dpr)
+    // Sparks and glow: device pixels, but capped like the output (a 4K TV gains nothing past it).
+    const sd = Math.min(dpr, MAX_OUT_W / vw)
+    this.sparkCanvas.width = Math.round(vw * sd)
+    this.sparkCanvas.height = Math.round(vh * sd)
     if (this.glowCanvas) {
       this.glowCanvas.width = this.sparkCanvas.width
       this.glowCanvas.height = this.sparkCanvas.height
     }
-    if (w === this.W && h === this.H) return
+    if (w === this.W && h === this.H && sw === this.simW && sh === this.simH) return
     const gl = this.gl
     this.W = w; this.H = h
+    this.simW = sw; this.simH = sh
     this.glCanvas.width = w; this.glCanvas.height = h
     this.maskCanvas.width = w; this.maskCanvas.height = h
     this.charCanvas.width = w; this.charCanvas.height = h
+    this.holes.fit(w, h)
     for (const t of [this.texA, this.texB]) if (t) gl.deleteTexture(t)
     for (const f of [this.fbA, this.fbB]) if (f) gl.deleteFramebuffer(f)
     gl.deleteTexture(this.maskTex)
     this.maskTex = this.texture(w, h)
     gl.deleteTexture(this.charTex)
     this.charTex = this.texture(w, h)
-    this.texA = this.texture(w, h); this.texB = this.texture(w, h)
+    this.texA = this.texture(sw, sh); this.texB = this.texture(sw, sh)
     this.fbA = this.framebuffer(this.texA); this.fbB = this.framebuffer(this.texB)
     this.clearSim()
   }
@@ -317,8 +377,76 @@ export class SaberFx {
     }
   }
 
+  /**
+   * A hole was cut: its edge catches fire. Where and how fast it burns outward is
+   * read from a turbulence map as it goes. `loop` is the hole's outline in 0..1 of the window.
+   */
+  igniteAlong(loop: Array<[number, number]>, holeId: number, box: [number, number, number, number] = [0, 0, 1, 1]) {
+    if (loop.length < 3) return
+    this.cardBox = box
+    this.holes.ignite(loop, holeId, box)
+  }
+
+  /** Set the card (`box`, 0..1 of the window) alight from a random corner or side: the page burn (Shift+X). */
+  ignitePage(box: [number, number, number, number]) {
+    const { W, H } = this
+    this.cardBox = box
+    this.page = new PageBurn([box[0] * W, box[1] * H, box[2] * W, box[3] * H], H)
+  }
+
+  /** The paper still standing during a page burn, as an image for the card's mask; null when none is burning. */
+  pagePaper(): string | null {
+    const p = this.page
+    if (!p) return null
+    const url = p.paperUrl()
+    if (p.done) this.page = null // the last one: nothing is left
+    return url
+  }
+
   /** Wipe everything at once (blank screen). */
+  /** The card the paper fires are burning on (0..1 of the window). */
+  private cardBox: [number, number, number, number] | null = null
+  /** Where the burning card was (0..1 of the window), or null when nothing burnt. */
+  get burnBox() { return this.cardBox }
+
+  /**
+   * The char and scorch on the card, as a picture of their own in the burn's browns, covering the
+   * card: when the slide changes the card carries it away (the char here is drawn over the window,
+   * so it would stay hanging in the air). Null when nothing is charred.
+   */
+  charImage(): string | null {
+    const b = this.cardBox
+    if (!b) return null
+    const x0 = Math.max(0, Math.round(b[0] * this.W)), y0 = Math.max(0, Math.round(b[1] * this.H))
+    const w = Math.min(this.W, Math.round(b[2] * this.W)) - x0, h = Math.min(this.H, Math.round(b[3] * this.H)) - y0
+    if (w < 2 || h < 2) return null
+    const src = this.charCtx.getImageData(x0, y0, w, h).data
+    const cv = document.createElement('canvas')
+    cv.width = w; cv.height = h
+    const ctx = cv.getContext('2d')!
+    const img = ctx.createImageData(w, h), d = img.data
+    // The char mask's value → the burn's bands: faint yellowing, light brown, dark brown, black char.
+    const bands: Array<[number, number, number, number, number]> = [[0.08, 191, 138, 74, 0], [0.3, 191, 138, 74, 80], [0.45, 138, 84, 41, 150], [0.62, 59, 31, 15, 230], [1, 18, 8, 4, 250]]
+    let any = false
+    for (let p = 0; p < d.length; p += 4) {
+      const v = src[p] / 255
+      if (v < bands[0][0]) continue
+      any = true
+      let k = 1
+      while (k < bands.length - 1 && v > bands[k][0]) k++
+      const [va, ra, ga, ba, aa] = bands[k - 1], [vb, rb, gb, bb, ab] = bands[k]
+      const t = Math.min(1, Math.max(0, (v - va) / (vb - va)))
+      d[p] = ra + (rb - ra) * t; d[p + 1] = ga + (gb - ga) * t; d[p + 2] = ba + (bb - ba) * t; d[p + 3] = aa + (ab - aa) * t
+    }
+    if (!any) return null
+    ctx.putImageData(img, 0, 0)
+    return cv.toDataURL()
+  }
+
   clear() {
+    this.page = null
+    this.cardBox = null
+    this.holes.clear()
     this.parts = []
     this.lastTip = null
     this.warmUntil = 0
@@ -404,6 +532,12 @@ export class SaberFx {
       mask.fillRect(tip.x * W - r, tip.y * H - r, r * 2, r * 2)
       this.warmUntil = now + 2600
     }
+    const dts = Math.min(0.05, dtMs / 1000)
+    // The laser holes' lingering fires: they spread, and their flame goes into the mask.
+    this.holes.step(mask, dts, full)
+    if (this.holes.burning) this.warmUntil = now + 2600
+    // Burnt-out fires keep their char but not the loop (once their halo has faded).
+    if (this.holes.alive) alive = true
     // Flames lick along the freshest part of the cut.
     for (let i = 1; i < trail.length; i++) {
       const age = now - trail[i].t
@@ -442,7 +576,22 @@ export class SaberFx {
       cc.lineTo(b.x * W + 0.01, b.y * H)
       cc.stroke()
     }
+    // The cut's own scorch, too, only lands on paper that is still there.
+    if (charAlive && this.holes.hasHoles) {
+      cc.globalCompositeOperation = 'source-over'
+      cc.fillStyle = '#000'
+      this.holes.fillHoles(cc)
+    }
+    // Where the laser holes' fires have burnt, the paper is charred, and it stays charred.
+    this.holes.drawChar(cc, full)
     if (charAlive) alive = true
+    // The page burn: its flames into the fire mask, its char and scorch into the char mask.
+    if (this.page) {
+      this.page.step(dts)
+      this.page.draw(mask, cc)
+      this.warmUntil = now + 2600
+      alive = true
+    }
 
     const gl = this.gl
     gl.activeTexture(gl.TEXTURE2)
@@ -471,14 +620,22 @@ export class SaberFx {
       gl.useProgram(this.simP)
       bindQuad(this.simP)
       gl.bindFramebuffer(gl.FRAMEBUFFER, writeFb)
-      gl.viewport(0, 0, W, H)
+      gl.viewport(0, 0, this.simW, this.simH)
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, read)
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.maskTex)
       const u = (n: string) => gl.getUniformLocation(this.simP, n)
       gl.uniform1i(u('prev'), 0); gl.uniform1i(u('src'), 1)
-      gl.uniform2f(u('px'), 1 / W, 1 / H)
+      gl.uniform2f(u('px'), 1 / this.simW, 1 / this.simH)
       gl.uniform1f(u('t'), t); gl.uniform1f(u('aspect'), aspect); gl.uniform1f(u('k'), k)
-      gl.uniform1f(u('fireMix'), Math.max(fire, burst))
+      gl.uniform1f(u('fireMix'), Math.max(fire, burst, this.holes.burning || this.page ? 1 : 0))
+      // Where the paper is burning: centre and radius (the hole plus its furthest reach), in sim uv.
+      const calm = new Float32Array(24)
+      this.holes.calmZones(full, 5).forEach((z, i) => calm.set(z, i * 4))
+      // A page burn is paper fire too: calmer air over the whole card (the last slot), so its flames swirl less.
+      if (this.page) { const p = this.page; calm.set([(p.x0 + p.bw / 2) / W, 1 - (p.y0 + p.bh / 2) / H, Math.hypot(p.bw, p.bh) / 2 / H, 1], 20) }
+      gl.uniform4fv(u('calm'), calm)
+      gl.uniform2f(u('wind'), this.page ? 1.1 * this.page.dirX : 0, this.page ? 0.9 : 0) // a gentle lift, leaning the way the page burn travels
+      gl.uniform1f(u('cool'), this.page ? 0.97 : 0.93)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       this.flip = !this.flip
     }
@@ -495,8 +652,10 @@ export class SaberFx {
     gl.uniform1i(s('mask'), 0); gl.uniform1i(s('fire'), 1)
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.charTex); gl.activeTexture(gl.TEXTURE0)
     gl.uniform1i(s('charm'), 2)
-    gl.uniform1f(s('charAmt'), scorch)
-    gl.uniform2f(s('px'), 1 / W, 1 / H)
+    gl.uniform1f(s('charAmt'), Math.max(scorch, this.holes.any || this.page ? 1 : 0))
+    // Blur and softness radii in simulation pixels, as they always were: the same size on screen,
+    // just drawn at the output's sharper resolution.
+    gl.uniform2f(s('px'), 1 / this.simW, 1 / this.simH)
     gl.uniform2f(s('tip'), tip ? tip.x : -9, tip ? 1 - tip.y : -9)
     gl.uniform1f(s('t'), t); gl.uniform1f(s('aspect'), aspect)
     // The tip fades in over the laser's fade-out (LaserOverlay), so the handover is a crossfade.
@@ -519,8 +678,19 @@ export class SaberFx {
     // 4. Sparks and embers.
     this.particles(now, k, trail, tip, burnMs, sparks + burst * 0.5, embers)
 
+    // A GPU that can't keep up: note it while things burn (a frame well past 60 Hz), and step the
+    // output resolution down once they have stopped (never mid-burn: a resize clears the fire).
+    if (!document.hidden && dtMs < 250) { if (dtMs > 24) this.slowFrames++; else this.fastFrames++ }
     if (!warm && !alive && !tip && !this.parts.length) {
+      // Burnt-out fires leave their scorch on screen: the last frame stays up and the loop rests.
+      if (this.holes.any) { this.clearSim(); this.lastTip = null; return false }
       this.clear()
+      // Nothing on screen any more: a safe moment to step the output resolution down.
+      if (this.slowFrames > 30 && this.slowFrames > this.fastFrames * 0.2 && this.quality < QUALITY_STEPS.length - 1) {
+        this.quality++
+        this.fit()
+      }
+      this.slowFrames = 0; this.fastFrames = 0
       return false
     }
     return true

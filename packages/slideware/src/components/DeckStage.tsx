@@ -20,6 +20,7 @@ import { CutoutLayer, type CutoutHandle } from './CutoutLayer'
 import { PairOverlay } from './PairOverlay'
 import { usePresenterHost } from './usePresenterHost'
 import TitleSlide from '@slides/cover'
+import { SlideContext } from './SlideContext'
 
 /**
  * DeckStage — the React wrapper around the GSAP deck engine.
@@ -53,6 +54,7 @@ export function DeckStage() {
   // B blacks the screen out, the way a projector's blank key does — for a break,
   // a question, or anything that should pull every eye off the wall.
   const [blanked, setBlanked] = useState(false)
+  const [burnPage, setBurnPage] = useState(0) // The page burn: Shift+X sets the slide alight from a random corner or side
   const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
   const [engineState, setEngineState] = useState<DeckEngineState>({
     activeIndex: 0,
@@ -283,6 +285,14 @@ export function DeckStage() {
       // up. Must stay inside the keydown call stack — a window.open behind an
       // await has lost the gesture and the pop-up blocker takes it.
       // Q shows / hides the "pair your phone" card (starting a pairing if none is live).
+      // Shift+X: the page burn (Shift, so a stray X can't set a slide alight).
+      if ((e.key === 'x' || e.key === 'X') && e.shiftKey) {
+        const t = e.target as HTMLElement
+        if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return
+        e.preventDefault()
+        setBurnPage(n => n + 1)
+        return
+      }
       if (e.key === 'q' || e.key === 'Q') {
         const t = e.target as HTMLElement
         if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return
@@ -575,22 +585,24 @@ export function DeckStage() {
       <DrawOverlay resetKey={displayIndex} suspended={blanked} />
       {/* The phone's air pointer: hold Point in the speaker app. */}
       <LaserOverlay subscribe={presenter.subscribePointer} suspended={blanked} />
-      {/* EXPERIMENT: a loop burnt through a paper card (slide 2 and up) is cut out and falls */}
+      {/* A loop burnt through a paper card (slide 2 and up) is cut out and falls */}
+      {/* Keyed on where the deck is HEADING (presentedIndex), so the burn reacts the moment a slide
+          change starts, not when its ~1.2 s animation ends; nothing is cut mid-transition. */}
       <CutoutLayer
         ref={cutoutRef}
-        resetKey={displayIndex}
-        getCard={() => (onTitle || blanked || displayIndex < 1
+        resetKey={presentedIndex}
+        getCard={() => (onTitle || blanked || displayIndex < 1 || presentedIndex !== displayIndex
           ? null
           : document.querySelector<HTMLElement>(`[data-card-index="${engineState.activeIndex}"]`))}
       />
-      <SaberOverlay subscribe={presenter.subscribePointer} suspended={blanked} onLoop={poly => cutoutRef.current?.cut(poly)} />
+      <SaberOverlay subscribe={presenter.subscribePointer} suspended={blanked} onLoop={poly => cutoutRef.current?.cut(poly)} onGrow={(id, poly) => cutoutRef.current?.grow(id, poly)} onLeave={url => cutoutRef.current?.bake(url)} resetKey={presentedIndex} burnPage={burnPage} onBurnPage={() => cutoutRef.current?.pageBox()} onPaper={url => cutoutRef.current?.paper(url)} />
       {mouseLaser.active && (
         <div aria-live="polite" style={{
           position: 'fixed', left: 16, bottom: 16, zIndex: 303, pointerEvents: 'none',
           padding: '8px 12px', borderRadius: 10, background: 'rgba(10,10,12,.72)', color: '#efebe5',
           font: '500 13px/1 var(--font-sans, system-ui)',
         }}>
-          {mouseLaser.dragging ? 'Mouse pointing · the phone sets the laser · release to hand back' : mouseLaser.yielded ? 'Phone has the pointer · L to stop' : `Laser · power ${Math.round(mouseLaser.power * 100)}% · scroll for power · L to stop`}
+          {mouseLaser.dragging ? 'Mouse pointing · the phone sets the laser · release to hand back' : mouseLaser.yielded ? 'Phone has the pointer · P to stop' : `Laser · power ${Math.round(mouseLaser.power * 100)}% · scroll or Shift+↑↓ for power · P to stop`}
         </div>
       )}
       {presenter.pairCardOnDeck && presenter.pair.code && (
@@ -600,6 +612,10 @@ export function DeckStage() {
           phone={presenter.pair.phone}
           onClose={presenter.hidePairing}
           onNewCode={() => presenter.startPairing(true)}
+          direct={presenter.directOffer}
+          waiting={presenter.directWaiting}
+          onCameraReady={presenter.startDirect}
+          onAnswer={presenter.acceptDirect}
         />
       )}
 
@@ -694,12 +710,17 @@ const DESIGN_H = 1080
 function TitleBackground({ onTitle }: { onTitle: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
+  // The whole stage in slide units, so a full-bleed cover can fill any window shape
+  // with useSlideArea() — the cover is not a card and is not clipped to 16:9.
+  const [area, setArea] = useState({ w: DESIGN_W, h: DESIGN_H })
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const update = () => {
-      setScale(Math.min(el.clientWidth / DESIGN_W, el.clientHeight / DESIGN_H))
+      const s = Math.min(el.clientWidth / DESIGN_W, el.clientHeight / DESIGN_H)
+      setScale(s)
+      if (s > 0) setArea({ w: Math.round(el.clientWidth / s), h: Math.round(el.clientHeight / s) })
     }
     update()
     const observer = new ResizeObserver(update)
@@ -730,7 +751,9 @@ function TitleBackground({ onTitle }: { onTitle: boolean }) {
         transform: `scale(${scale})`,
         transformOrigin: 'center center',
       }}>
-        <TitleSlide />
+        <SlideContext.Provider value={{ isActive: onTitle, area }}>
+          <TitleSlide />
+        </SlideContext.Provider>
       </div>
     </div>
   )

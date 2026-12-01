@@ -11,10 +11,10 @@ import type { PointerMessage } from '@engine/presenter-sync'
  *   is taken: the laser stays exactly as the phone's dial set it (style, power,
  *   trail), and the wheel changes nothing. Let go and it goes back to the phone. With no phone pointing, the mouse never lights a laser by
  *   itself: moving, clicking and dragging do what they always did.
- * - L latches it on (L or Esc turns it off). Latched, the phone wins: while the
+ * - P (or L) latches it on (P, L or Esc turns it off). Latched, the phone wins: while the
  *   phone is pointing the mouse keeps quiet, and takes over again when it lets go.
  *
- * The scroll wheel is the power dial while either is on, like the phone's: at
+ * The scroll wheel (or Shift+up/down, in 10% steps) is the power dial while either is on, like the phone's: at
  * zero it is the classic laser dot, scrolling up walks through the saber's
  * stages (it sets power instead of changing slides). The power is kept between
  * uses. It feeds the same PointerMessage stream as the phone, so LaserOverlay
@@ -51,7 +51,10 @@ export function useMouseLaser(host: Host, suspended: boolean) {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return
-      if (e.key === 'l' || e.key === 'L') { e.preventDefault(); setLatched(a => !a) }
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      // P (without Shift: Shift+P is the pen) or L: the mouse is the laser.
+      const k = e.key.toLowerCase()
+      if (k === 'l' || (k === 'p' && !e.shiftKey)) { e.preventDefault(); setLatched(a => !a) }
       if (e.key === 'Escape') setLatched(false)
     }
     let start: { x: number; y: number } | null = null
@@ -131,13 +134,9 @@ export function useMouseLaser(host: Host, suspended: boolean) {
       placed = true
       send()
     }
-    const onWheel = (e: WheelEvent) => {
-      // Ours while the mouse laser is on: power, not slides.
-      e.preventDefault()
-      e.stopPropagation()
-      if (draggingRef.current) return // a takeover: only the phone's dial sets the power
+    const setP = (next: number) => {
       const was = style()
-      let v = Math.min(1, Math.max(0, p() - e.deltaY * WHEEL_STEP))
+      let v = Math.min(1, Math.max(0, next))
       if (v < LASER_BELOW) v = 0
       powerRef.current = v
       // Back down to the laser: put the burn away. (Up from the laser needs nothing: the dot fades out by itself.)
@@ -145,9 +144,26 @@ export function useMouseLaser(host: Host, suspended: boolean) {
       setPower(v)
       send()
     }
+    const onWheel = (e: WheelEvent) => {
+      // Ours while the mouse laser is on: power, not slides.
+      e.preventDefault()
+      e.stopPropagation()
+      if (draggingRef.current) return // a takeover: only the phone's dial sets the power
+      setP(p() - e.deltaY * WHEEL_STEP)
+    }
+    // Shift+up/down: power in 10% steps, like the phone's dial (ours, not the deck's, while on).
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.shiftKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return
+      e.preventDefault()
+      e.stopPropagation()
+      if (draggingRef.current) return
+      const step = e.key === 'ArrowUp' ? 0.1 : -0.1
+      setP(Math.round((p() + step) * 10) / 10)
+    }
     const keepAlive = window.setInterval(send, KEEPALIVE_MS)
     window.addEventListener('mousemove', onMove)
     window.addEventListener('wheel', onWheel, { capture: true, passive: false })
+    window.addEventListener('keydown', onKey, { capture: true })
     const prevCursor = document.body.style.cursor
     document.body.style.cursor = 'none'
     // No text selection while the mouse is the laser.
@@ -159,6 +175,7 @@ export function useMouseLaser(host: Host, suspended: boolean) {
       window.clearInterval(keepAlive)
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('wheel', onWheel, { capture: true })
+      window.removeEventListener('keydown', onKey, { capture: true })
       document.body.style.cursor = prevCursor
       document.body.style.userSelect = prevSelect
       setYielded(false)

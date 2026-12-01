@@ -7,6 +7,14 @@ val pairing = Properties().apply {
 }
 fun pairing(key: String) = pairing.getProperty(key) ?: System.getenv(key) ?: ""
 
+// Release signing (optional): speaker-app/signing.properties (git-ignored, see signing.properties.example)
+// or the same names as env vars. Without them the release APK is signed with the debug key.
+val signing = Properties().apply {
+    rootProject.file("signing.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun signing(key: String): String? = signing.getProperty(key) ?: System.getenv(key)
+val releaseStore = signing("SLIDEWARE_KEYSTORE")?.takeIf { it.isNotBlank() }
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -28,10 +36,19 @@ android {
         manifestPlaceholders["pairLinkHost"] = pairing("PAIR_LINK_HOST").ifEmpty { "pair.invalid" }
     }
 
+    signingConfigs {
+        if (releaseStore != null) create("release") {
+            storeFile = file(releaseStore)
+            storePassword = signing("SLIDEWARE_KEYSTORE_PASSWORD")
+            keyAlias = signing("SLIDEWARE_KEY_ALIAS")
+            keyPassword = signing("SLIDEWARE_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug") // sideload build; set up a real key before Play
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -58,4 +75,11 @@ dependencies {
     implementation("androidx.webkit:webkit:1.7.0")
     implementation("androidx.media:media:1.6.0")
     implementation("org.json:json:20230618")
+    // In-app QR scanning on the connect screen: CameraX + ML Kit's bundled barcode model (works offline).
+    implementation("androidx.camera:camera-camera2:1.2.3")
+    implementation("androidx.camera:camera-lifecycle:1.2.3")
+    implementation("androidx.camera:camera-view:1.2.3")
+    implementation("com.google.mlkit:barcode-scanning:17.1.0")
+    // Encodes the direct-link answer as a QR for the laptop's webcam (core only, no Android UI).
+    implementation("com.google.zxing:core:3.5.2")
 }

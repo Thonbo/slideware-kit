@@ -1,0 +1,9 @@
+# Copy to signing.properties (git-ignored) to sign release APKs with your own key.
+# Create the key once, keep the .jks file and both passwords in your password manager, never in the repo:
+#   keytool -genkeypair -v -keystore ~/keys/slideware-release.jks -alias slideware \
+#     -keyalg RSA -keysize 4096 -validity 10000
+# Lose it and installed apps can't be updated: users must uninstall and reinstall.
+SLIDEWARE_KEYSTORE=/absolute/path/to/slideware-release.jks
+SLIDEWARE_KEYSTORE_PASSWORD=
+SLIDEWARE_KEY_ALIAS=slideware
+SLIDEWARE_KEY_PASSWORD=

@@ -4,14 +4,21 @@ The phone app (Android: `speaker-app/`, iOS: `speaker-app-ios/`) shows your note
 the talk timer and the clock, and works as a clicker: volume down is next, volume up is back.
 
 The deck runs in a browser, and a browser can't accept incoming connections, so the deck and the
-phone need a place to meet. There are two:
+phone first need a place to meet. After that they try to talk directly.
 
-| | Internet room (Supabase Realtime) | Local relay |
-|---|---|---|
-| Network | anything: venue Wi-Fi, 4G, different networks | laptop and phone on the same Wi-Fi |
-| Setup | a free Supabase project, two lines in `.env` | `npm run relay` |
-| Pairing | **Q** in the deck: QR, typed code, or sound | type the address the relay prints |
-| Fails when | no internet at all | the Wi-Fi isolates devices from each other (common at venues) |
+| | Direct link (WebRTC) | Pairing room (Supabase Realtime) | Local relay |
+|---|---|---|---|
+| Network | laptop and phone can reach each other (same Wi-Fi, a phone hotspot) | anything: venue Wi-Fi, 4G, different networks | laptop and phone on the same Wi-Fi |
+| Setup | none | none with the shared default server, or your own free Supabase project in `.env` | `npm run relay` |
+| Pairing | built through the room in the background; with no internet, hold the phone's answer QR up to the laptop's webcam | **Q** in the deck: QR, typed code, or sound | type the address the relay prints |
+| Fails when | the network isolates devices (common at venues): the room carries on | no internet at all | the Wi-Fi isolates devices |
+
+The phone joins both the room and the direct link when it can, and the deck drops duplicates, so a
+dropped path never drops the talk. The app shows the speaker view only once it hears the deck both ways.
+The air pointer (laser and saber) runs over the direct link only, because it sends 60 updates a second.
+
+**The shared default server** is a small public room run by the author, free to use, with rate limits.
+For a talk that matters, or a team, bring your own Supabase project (below): it takes five minutes.
 
 ## Set up the internet room (5 minutes)
 1. Create a free project at supabase.com. You need nothing in it: no tables, no auth. Realtime

@@ -2,17 +2,20 @@ import { useEffect, useMemo, useState } from 'react'
 import qrcode from 'qrcode-generator'
 import { formatPairCode, pairLink, pairingConfigured } from '@engine/pair-room'
 import { loopPairSound, type PairSoundMode } from '@engine/pair-sound'
+import { ANSWER_PREFIX } from '@engine/direct-link'
+import { useWebcamQr } from './useWebcamQr'
 
 type SoundSetting = PairSoundMode | 'off'
-// v2: the default moved from Silent (near-ultrasound) to Audible on 27 Nov 2026 —
-// the ultrasonic chirp hurt some people's ears. A new key drops old saved choices.
-const SOUND_KEY = 'slideware:pair-sound-v2'
+// v3 (28 Nov 2026): the card opens silent, QR only; sound is opt-in. (v2 had made
+// Audible the default after the ultrasonic chirp hurt some people's ears.) A new key
+// drops old saved choices, so every browser starts at Off once.
+const SOUND_KEY = 'slideware:pair-sound-v3'
 const readSound = (): SoundSetting => {
   try {
     const v = localStorage.getItem(SOUND_KEY)
-    return v === 'silent' || v === 'off' ? v : 'audible'
+    return v === 'silent' || v === 'audible' ? v : 'off'
   } catch {
-    return 'audible'
+    return 'off'
   }
 }
 
@@ -22,6 +25,14 @@ interface PairOverlayProps {
   phone: boolean
   onClose: () => void
   onNewCode: () => void
+  /** The deck's direct-link offer, once made; it rides in the QR. */
+  direct?: string | null
+  /** The webcam is on (or refused): time to make the offer. */
+  onCameraReady?: () => void
+  /** The phone's answer, read off its screen by the webcam. */
+  onAnswer?: (token: string) => void
+  /** The phone is holding its answer QR up for the webcam. */
+  waiting?: boolean
 }
 
 /**
@@ -30,19 +41,29 @@ interface PairOverlayProps {
  * the code is there to type when a camera is not handy. Closes itself a beat
  * after the phone says hello, so the room sees it for as short as possible.
  */
-export function PairOverlay({ code, status, phone, onClose, onNewCode }: PairOverlayProps) {
+export function PairOverlay({ code, status, phone, onClose, onNewCode, direct = null, onCameraReady, onAnswer, waiting = false }: PairOverlayProps) {
   const svg = useMemo(() => {
-    const qr = qrcode(0, 'M')
-    qr.addData(pairLink(code))
+    // With the direct offer the link is longer; level L keeps the code coarse enough to scan.
+    const qr = qrcode(0, direct ? 'L' : 'M')
+    qr.addData(pairLink(code, direct))
     qr.make()
     return qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true })
-  }, [code])
+  }, [code, direct])
+
+  // The webcam reads the phone's answer QR. Only where the card can make a direct link.
+  const directWanted = !!onCameraReady && (!phone || waiting)
+  const cam = useWebcamQr(
+    directWanted,
+    v => v.startsWith(ANSWER_PREFIX),
+    v => onAnswer?.(v),
+    () => onCameraReady?.(),
+  )
 
   useEffect(() => {
-    if (!phone) return
+    if (!phone || waiting) return
     const t = window.setTimeout(onClose, 1800)
     return () => window.clearTimeout(t)
-  }, [phone, onClose])
+  }, [phone, waiting, onClose])
 
   // The chirp loops while the card is open and no phone has connected — the
   // Speaker app listens from launch, so it pairs on its own. Remembered per viewer.
@@ -142,6 +163,24 @@ export function PairOverlay({ code, status, phone, onClose, onNewCode }: PairOve
           />
           {line}
         </div>
+        {directWanted && (
+          // One video element for the card's whole life: it gets the stream while hidden.
+          <div style={{ display: cam.state === 'on' ? 'flex' : 'none', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 18 }}>
+            <video
+              ref={cam.videoRef}
+              muted
+              playsInline
+              aria-hidden="true"
+              style={{
+                width: 56, height: 56, borderRadius: '50%', objectFit: 'cover', transform: 'scaleX(-1)',
+                border: `2px solid ${direct ? '#a78bfa' : 'rgba(255,255,255,.16)'}`, background: '#000',
+              }}
+            />
+            <span style={{ fontSize: 13, lineHeight: 1.4, color: '#9a948c', textAlign: 'left', maxWidth: 220 }}>
+              {waiting ? 'Hold your phone up to the camera…' : direct ? 'Then hold your phone up to the camera — no network needed' : 'Preparing a direct link…'}
+            </span>
+          </div>
+        )}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 24 }}>
           <span style={{ fontSize: 13, color: '#9a948c', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <span aria-hidden="true" style={{ display: 'inline-block', width: 14, textAlign: 'center',
